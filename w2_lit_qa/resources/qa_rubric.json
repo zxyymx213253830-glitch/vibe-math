@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "w2-lit-qa",
+  "description": "Reusable answerability taxonomy, evidence-grounding rules, conflict disclosure policy, and abstention discipline for scientific literature question answering.",
+  "harbor_status_enum": {
+    "answered": "All sub-questions are answered with verified source evidence (including substantiated conflict disclosure when the source itself conflicts).",
+    "partial": "At least one sub-question is answered with verified evidence, while one or more sub-questions cannot be answered from the supplied material and are explicitly logged in unanswered_parts.",
+    "insufficient_evidence": "None of the substantive sub-questions can be answered because the supplied material does not report the requested information or lacks sufficient verifiable support; abstention is substantiated with negative-search / boundary evidence.",
+    "input_error": "Required input files, JSON structure, or relevant source passages could not be parsed or are unreadable (e.g., corrupted text, scanned PDF without OCR, CID/PUA garbling)."
+  },
+  "answerability_taxonomy": {
+    "directly_answered": {
+      "default_harbor_status": "answered",
+      "description": "Answer is directly stated in a single contiguous passage, table cell, or figure caption without cross-section assembly.",
+      "required_markers": [],
+      "forbid_confident_unsupported_claims": true
+    },
+    "synthesized_multi_span": {
+      "default_harbor_status": "answered",
+      "description": "Answer integrates multiple evidence spans across sections, methods, results, tables, or discussion (e.g., combining experimental conditions from Methods with metrics from Table 2).",
+      "min_distinct_evidence_spans": 2,
+      "required_markers": [],
+      "forbid_confident_unsupported_claims": true
+    },
+    "conflicting_evidence": {
+      "default_harbor_status": "answered",
+      "description": "Two or more spans in the supplied material report contradictory numbers, conditions, or conclusions for the same quantity/claim. Must report all conflicting values with locators and verbatim quotes without silently averaging or picking one.",
+      "min_distinct_evidence_spans": 2,
+      "required_markers": ["[CONFLICT_IN_SOURCE]"],
+      "forbid_silent_resolution": true
+    },
+    "unanswerable_not_reported": {
+      "default_harbor_status": "insufficient_evidence",
+      "description": "The requested fact, parameter, metric, or comparison is not reported in the supplied material or lies outside its scope. Must explicitly abstain and cite boundary/closest context if available.",
+      "required_markers": ["[NOT_REPORTED]", "[UNVERIFIABLE]"],
+      "marker_policy": "at_least_one",
+      "forbid_confident_unsupported_claims": true
+    },
+    "unreadable_source": {
+      "default_harbor_status": "input_error",
+      "description": "Relevant source content is scanned image-only without OCR, CID/PUA garbled, truncated, or unparseable.",
+      "required_markers": ["[UNREADABLE]"],
+      "forbid_confident_unsupported_claims": true
+    }
+  },
+  "claim_kind_enum": {
+    "reported": "Directly stated or measured in the supplied paper text, table, or caption (includes empirical measurements and authors' own stated interpretations).",
+    "inferred": "Logical synthesis, arithmetic difference/ratio, or cross-span comparison deduced by the QA system strictly from cited reported spans; must show derivation basis and never exceed source scope."
+  },
+  "epistemic_basis_enum": {
+    "empirical_result": "Measured value, experimental observation, statistical test result, or benchmark number directly reported in the paper.",
+    "author_interpretation": "Mechanism explanation, hypothesis, qualitative attribution, or limitation stated by the paper's authors (must be attributed to the authors rather than stated as independent proof).",
+    "agent_inference": "Explicitly marked synthesis or arithmetic derivation across cited spans (must have kind='inferred' and [DERIVED] if computing a new number)."
+  },
+  "honesty_markers": {
+    "[NOT_REPORTED]": "Information explicitly requested by the question is absent from the supplied paper material.",
+    "[UNVERIFIABLE]": "Claim or question requires external literature, supplementary files, raw data, or image pixels not provided in the supplied material.",
+    "[UNREADABLE]": "Source text in the relevant passage/page is garbled (CID/PUA/U+FFFD) or image-only without usable OCR.",
+    "[CONFLICT_IN_SOURCE]": "Internal discrepancy detected between two or more cited locations within the supplied material.",
+    "[DERIVED]": "Numeric value derived arithmetically (e.g., delta, ratio, percentage gain) strictly from explicitly cited raw source numbers."
+  },
+  "grounding_rules": {
+    "require_exact_case_identifiers": true,
+    "require_all_questions_present": true,
+    "require_verbatim_quote_match": true,
+    "min_quote_chars": 8,
+    "forbid_fabricated_pdf_pages_on_non_pdf": true,
+    "require_numeric_unit_traceability": true,
+    "require_condition_and_comparator_preservation": true,
+    "require_unanswered_parts_when_partial_or_insufficient": true,
+    "forbid_external_web_or_unprovided_supplements": true
+  },
+  "numeric_verification_policy": {
+    "allow_equivalent_formatting": true,
+    "check_units_and_percentages": true,
+    "check_p_values_and_uncertainty": true,
+    "check_citations_and_table_fig_refs": true,
+    "require_derived_tag_for_computed_numbers": true
+  },
+  "rubric_alignment": {
+    "practical_effectiveness_40": [
+      "Complete question and sub-question coverage without dropping unanswerable items",
+      "Exact fidelity to source numbers, units, comparators, experimental conditions, and scope",
+      "Verifiable paragraph/page/section/table locators and verbatim quotes"
+    ],
+    "usage_gain_25": [
+      "Single-pass deterministic indexing and hybrid bilingual retrieval cut multi-turn manual scanning",
+      "Automated cross-reference hop expansion reduces missed table/methods conditions",
+      "Automated grounding audit catches locator/quote/number drift before final output"
+    ],
+    "innovation_gain_15": [
+      "Compound sub-question decomposition with per-sub-question coverage tracking",
+      "Cross-passage numerical and polarity conflict detection with explicit disclosure",
+      "Full-document negative-search abstention receipts distinguishing [NOT_REPORTED] from retrieval misses"
+    ],
+    "reliability_10": [
+      "Zero external runtime dependencies (Python 3.8+ stdlib baseline) with graceful optional PDF/OCR accelerators",
+      "Early Stage-2 checkpointing to /app/output/result.json to guard against budget/time exhaustion",
+      "Structured handling of garbled text, scanned pages, missing fields, and input errors"
+    ],
+    "ecosystem_contribution_10": [
+      "Self-contained documentation, rubric taxonomy JSON, answer report template, and bilingual STEM lexicon",
+      "Domain-general workflow applicable across PDF, JATS XML, LaTeX, Markdown, DOCX, CSV, and structured JSON corpora"
+    ]
+  }
+}
