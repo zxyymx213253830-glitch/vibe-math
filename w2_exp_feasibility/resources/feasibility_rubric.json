@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0.0",
+  "rubric_name": "Experimental Protocol Feasibility Evaluation Rubric",
+  "description": "Reusable 7-axis (16-check) feasibility rubric, 4-state resource matrix, FMEA scoring thresholds, calibrated 5-tier verdict rules, and epistemic honesty markers for source-grounded versioned feasibility reviews.",
+  "epistemic_tags": {
+    "NOT_REPORTED": "[NOT_REPORTED]",
+    "ASSUMED_FOR_ESTIMATE": "[ASSUMED_FOR_ESTIMATE]",
+    "NEEDS_LAB_VERIFICATION": "[NEEDS_LAB_VERIFICATION]",
+    "UNREADABLE": "[UNREADABLE]",
+    "CONFLICT_IN_SOURCE": "[CONFLICT_IN_SOURCE]"
+  },
+  "epistemic_buckets": [
+    "source_grounded_facts",
+    "planning_assumptions",
+    "missing_information_blockers"
+  ],
+  "resource_availability_states": {
+    "available": {
+      "zh": "已具备",
+      "description": "Explicitly present in organizer/lab inventory with compatible specifications and available booking capacity."
+    },
+    "outsourceable": {
+      "zh": "可外协",
+      "description": "Not held in-house, but explicitly listed as available via core facility / external service contract within cost and turnaround limits."
+    },
+    "needs_procurement": {
+      "zh": "需采购",
+      "description": "Not currently in stock; requires purchasing with documented unit/pack cost and procurement lead time checked against budget and deadline."
+    },
+    "unavailable": {
+      "zh": "不具备",
+      "description": "Explicitly absent from inventory, out of service, decommissioned, overbooked beyond deadline, or outside required specification with no listed outsource option."
+    },
+    "unspecified": {
+      "zh": "未说明",
+      "description": "Not documented in any input file; NEVER assumed available. Triggers missing_info_gap and [NOT_REPORTED]."
+    }
+  },
+  "blocker_categories": {
+    "hard_blocker": {
+      "severity": 4,
+      "description": "Unmitigable or currently violated hard constraint: physical/instrument limit exceedance, finite parameter domain violation, unavailable irreplaceable equipment, hard budget or deadline overrun, or unapproved mandatory safety/ethics prerequisite blocking start."
+    },
+    "solvable_constraint": {
+      "severity": 3,
+      "description": "Material deficit resolvable via concrete protocol modification (e.g., adding missing controls/QC gates, fractional factorial reduction, reagent pack optimization, switching to available instrument, outsourcing, or increasing replicates within budget)."
+    },
+    "assumption_risk": {
+      "severity": 2,
+      "description": "Feasibility depends on unverified planning assumptions, tight margins (<10% budget or schedule slack), unstated tolerance justification, or single-point operational fragility."
+    },
+    "missing_info_gap": {
+      "severity": 1,
+      "description": "Essential protocol or resource contract specification absent from source files; must be labeled [NOT_REPORTED] and escalated for confirmation."
+    }
+  },
+  "axes": [
+    {
+      "axis_id": "A1_hypotheses_and_variables",
+      "title": "Hypotheses, Variables & Readout Criteria",
+      "zh_title": "假设与变量",
+      "checks": [
+        {
+          "check_id": "C01_testable_hypothesis",
+          "name": "Testable hypothesis & objective alignment",
+          "basis_sources": ["protocol", "task_spec", "literature"]
+        },
+        {
+          "check_id": "C02_variables_and_readouts",
+          "name": "Independent, dependent, nuisance variables & quantitative pass/fail readouts",
+          "basis_sources": ["protocol", "SOP", "literature"]
+        }
+      ]
+    },
+    {
+      "axis_id": "A2_controls_and_validation",
+      "title": "Controls, Replication & Statistical Power",
+      "zh_title": "对照组与统计效力",
+      "checks": [
+        {
+          "check_id": "C03_control_design",
+          "name": "Negative, positive, blank/vehicle, or baseline controls & QC gates",
+          "basis_sources": ["protocol", "SOP"]
+        },
+        {
+          "check_id": "C04_statistical_power_and_replicates",
+          "name": "Sample size n, biological vs technical replicates, randomization, and statistical power / MDE adequacy",
+          "basis_sources": ["protocol", "statistical_audit"]
+        }
+      ]
+    },
+    {
+      "axis_id": "A3_equipment_and_materials",
+      "title": "Equipment, Accessories & Materials Availability",
+      "zh_title": "设备材料",
+      "checks": [
+        {
+          "check_id": "C05_equipment_spec_and_state",
+          "name": "Instrument model, precision, accessories mapped to 4-state availability (available/outsourceable/needs_procurement/unavailable)",
+          "basis_sources": ["resource_contract", "equipment_manual"]
+        },
+        {
+          "check_id": "C06_reagents_and_lead_times",
+          "name": "Reagent/consumable quantities, pack rounding, stock, lot consistency, and procurement lead times",
+          "basis_sources": ["resource_contract", "price_contract"]
+        },
+        {
+          "check_id": "C07_sample_source_and_storage",
+          "name": "Sample source, available quantity/volume, cold-chain/storage stability vs schedule",
+          "basis_sources": ["protocol", "resource_contract", "SOP"]
+        }
+      ]
+    },
+    {
+      "axis_id": "A4_timeline_and_budget",
+      "title": "Resource Arithmetic, Budget & Critical-Path Schedule",
+      "zh_title": "时间成本",
+      "checks": [
+        {
+          "check_id": "C08_combinatorial_run_arithmetic",
+          "name": "Exact run/sample count arithmetic (factors x levels x replicates x batches + controls)",
+          "basis_sources": ["protocol", "arithmetic_engine"]
+        },
+        {
+          "check_id": "C09_budget_rollup_vs_cap",
+          "name": "Itemized cost rollup (reagents + booking + outsourcing + labor/fixed) vs stated budget cap",
+          "basis_sources": ["price_contract", "arithmetic_engine"]
+        },
+        {
+          "check_id": "C10_critical_path_vs_deadline",
+          "name": "Stepwise equipment occupancy, hands-on labor, booking queue, lead times, wait/turnaround vs deadline",
+          "basis_sources": ["booking_contract", "protocol", "arithmetic_engine"]
+        }
+      ]
+    },
+    {
+      "axis_id": "A5_parameter_domains_and_bounds",
+      "title": "Physical, Instrumental & Finite Parameter Bounds",
+      "zh_title": "参数范围",
+      "checks": [
+        {
+          "check_id": "C11_instrument_physical_bounds",
+          "name": "Operating parameters (temperature, pressure, RPM, voltage, VRAM, walltime, LOD/LOQ) vs instrument limits",
+          "basis_sources": ["equipment_manual", "resource_contract", "protocol"]
+        },
+        {
+          "check_id": "C12_finite_domain_and_tolerances",
+          "name": "Compliance with explicit finite parameter domains and documented tolerance provenance (SOP/manual/literature)",
+          "basis_sources": ["case_contract", "SOP", "literature"]
+        }
+      ]
+    },
+    {
+      "axis_id": "A6_risks_and_contingency",
+      "title": "Technical Bottlenecks, FMEA & Contingency Paths",
+      "zh_title": "风险与异常",
+      "checks": [
+        {
+          "check_id": "C13_single_point_failures_and_fmea",
+          "name": "Single-point failures, equipment downtime, lot variation, and FMEA RPN ranking",
+          "basis_sources": ["protocol", "resource_contract", "fmea_engine"]
+        },
+        {
+          "check_id": "C14_degradation_and_escalation_gates",
+          "name": "Executable fallback/degradation paths, parameter excursion handling, and human stop-go escalation nodes",
+          "basis_sources": ["protocol", "SOP"]
+        }
+      ]
+    },
+    {
+      "axis_id": "A7_ethics_and_safety",
+      "title": "Biosafety, Chemical Safety, Ethics & Data Compliance",
+      "zh_title": "伦理与安全",
+      "checks": [
+        {
+          "check_id": "C15_safety_hazard_and_bsl",
+          "name": "Biosafety level (BSL), hazardous/controlled chemicals, PPE/containment, waste disposal",
+          "basis_sources": ["ethics_safety_record", "SOP", "protocol"]
+        },
+        {
+          "check_id": "C16_ethics_irb_iacuc_privacy",
+          "name": "Animal (IACUC), human/clinical (IRB/consent), personal data compliance tier, required filings, and approval lead time",
+          "basis_sources": ["ethics_safety_record", "protocol"]
+        }
+      ]
+    }
+  ],
+  "thresholds": {
+    "budget_tight_utilization_ratio": 0.90,
+    "schedule_tight_utilization_ratio": 0.90,
+    "min_acceptable_power": 0.80,
+    "severe_underpower_threshold": 0.50,
+    "min_replicates_per_group_warning": 3,
+    "default_alpha_for_estimate": 0.05,
+    "default_effect_size_cohen_d_for_estimate": 0.8,
+    "fmea_high_rpn": 36,
+    "fmea_medium_rpn": 16
+  },
+  "verdict_rules": {
+    "allowed_verdicts": [
+      "feasible",
+      "feasible_with_modifications",
+      "high_risk_conditional",
+      "infeasible",
+      "insufficient_information"
+    ],
+    "decision_order": [
+      {
+        "verdict": "insufficient_information",
+        "condition": "Critical baseline inputs are missing (e.g., no evaluable protocol parameters or >= 3 core axes lack source specs so feasibility cannot be determined without fabrication)."
+      },
+      {
+        "verdict": "infeasible",
+        "condition": "One or more hard_blockers exist that violate physical/instrument limits, finite parameter domains, unavailable irreplaceable equipment, or severe (>15%) hard budget/deadline overrun with no in-scope parameter tweak that preserves the study objective."
+      },
+      {
+        "verdict": "high_risk_conditional",
+        "condition": "Severe operational/compliance gates block immediate start (e.g., pending/unfiled mandatory IRB/IACUC/BSL approval, severe underpower <0.50, moderate hard overrun 0-15% needing redesign, or >=2 high-RPN single-point failures)."
+      },
+      {
+        "verdict": "feasible_with_modifications",
+        "condition": "Zero unresolved hard_blockers, but >=1 solvable_constraint or actionable protocol/control/QC/resource modification is required before execution."
+      },
+      {
+        "verdict": "feasible",
+        "condition": "Zero hard_blockers, zero blocking solvable_constraints, all 7 axes grounded within verified contracts, and only routine pre-run confirmation checks remain."
+      }
+    ]
+  }
+}
