@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "rubric_name": "Evidence-Bounded Taxonomic Literature Review Rubric",
+  "rubric_name_zh": "证据有界型分类文献综述评分与自查规范",
+  "license": "MIT",
+  "intended_use": "Reusable self-audit and peer-review scoring specification for taxonomic literature reviews generated from bounded corpora.",
+  "dimensions": [
+    {
+      "id": "scope_and_corpus_transparency",
+      "name": "Scope & Corpus Transparency",
+      "name_zh": "研究范围、纳排协议与语料透明度",
+      "weight": 0.15,
+      "automated_checks": [
+        "review_corpus_intake.py:deduplication_log",
+        "review_corpus_intake.py:corpus_profile.scope_boundaries",
+        "taxonomy_synthesis_audit.py:MISSING_SCREENING_PROTOCOL",
+        "taxonomy_synthesis_audit.py:MISSING_SCOPE_BOUNDARY_DISCLOSURE",
+        "taxonomy_synthesis_audit.py:UNEXPLAINED_CORPUS_OMISSION"
+      ],
+      "criteria": [
+        "Prospective inclusion and exclusion criteria are stated before thematic synthesis.",
+        "Every raw record from /input/ is accounted for (deduplicated, included, included_with_caveat, or excluded with reason).",
+        "Temporal span, language coverage, and evidence-depth counts (full_text / abstract_only / metadata_only / unreadable) are stated accurately.",
+        "Explicitly disclaims global literature completeness or novelty outside the provided corpus."
+      ],
+      "scoring_anchors": {
+        "4": "Complete prospective protocol, 100% record accounting with deduplication log, exact temporal/depth breakdown, explicit bounded-scope statement.",
+        "3": "Clear screening rules and scope boundaries, minor omission of one screening rationale.",
+        "2": "Partial corpus summary; missing explicit exclusion reasons or evidence-depth breakdown.",
+        "1": "Vague scope; >20% of corpus papers omitted without screening rationale.",
+        "0": "No screening protocol or corpus boundaries; treats small input set as globally exhaustive."
+      }
+    },
+    {
+      "id": "taxonomic_organization",
+      "name": "Taxonomic Organization",
+      "name_zh": "主题归纳与概念分类轴",
+      "weight": 0.18,
+      "automated_checks": [
+        "taxonomy_synthesis_audit.py:INSUFFICIENT_TAXONOMIC_THEMES",
+        "taxonomy_synthesis_audit.py:SINGLETON_PAPER_PER_THEME_TAXONOMY",
+        "taxonomy_synthesis_audit.py:GENERIC_BOILERPLATE_HEADINGS"
+      ],
+      "criteria": [
+        "Organizes literature along >= 2 domain-specific conceptual, methodological, or empirical axes emergent from the corpus.",
+        "Avoids generic boilerplate-only headings (Background / Methods / Challenges / Future Work) ungrounded in corpus distribution.",
+        "Each theme defines clear inclusion boundaries and groups multiple papers (avoiding 1-paper-per-theme fragmentation)."
+      ],
+      "scoring_anchors": {
+        "4": "Themes organically mirror corpus methodology/findings with explicit theme boundaries and balanced multi-paper coverage.",
+        "3": "Clear domain themes covering corpus well, minor overlap between two themes.",
+        "2": "Partially generic structure with weak thematic grouping.",
+        "1": "Purely generic template headings or 1-paper-per-section listing.",
+        "0": "No thematic taxonomy; flat chronological or file-order dump."
+      }
+    },
+    {
+      "id": "comparative_synthesis_depth",
+      "name": "Comparative Synthesis Depth (Anti-Concatenation)",
+      "name_zh": "跨文献比较综合深度（反摘要拼接）",
+      "weight": 0.20,
+      "automated_checks": [
+        "taxonomy_synthesis_audit.py:SEQUENTIAL_ABSTRACT_CONCATENATION",
+        "taxonomy_synthesis_audit.py:ABSTRACT_CONCATENATION_COPY",
+        "taxonomy_synthesis_audit.py:LOW_CROSS_PAPER_SYNTHESIS_DENSITY",
+        "taxonomy_synthesis_audit.py:MISSING_COMPARISON_MATRIX"
+      ],
+      "thresholds": {
+        "max_consecutive_single_paper_leadins": 2,
+        "min_multi_paper_paragraph_ratio": 0.30,
+        "min_comparison_matrix_columns": 4,
+        "max_single_abstract_5gram_overlap": 0.54
+      },
+      "criteria": [
+        "Analytical paragraphs synthesize and contrast >= 2 studies across shared dimensions instead of chaining single-paper summaries.",
+        "Includes an explicit comparison matrix (Markdown table + synthesis_matrix.json) covering >= 3 shared dimensions plus study citation.",
+        "Missing dimensions in source studies are marked [NOT_REPORTED] rather than filled by speculation."
+      ],
+      "scoring_anchors": {
+        "4": "Rich cross-paper synthesis (>=50% multi-paper paragraphs), explicit shared-dimension matrix with locators, zero abstract stitching.",
+        "3": "Solid cross-paper comparisons and full comparison table, occasional single-study descriptive paragraph.",
+        "2": "Comparison table exists but narrative largely describes papers sequentially.",
+        "1": "Sequential 'Author (Year) proposed...' concatenation across >=3 consecutive paragraphs.",
+        "0": "Raw abstract copy-paste without synthesis or comparison table."
+      }
+    },
+    {
+      "id": "conflict_and_boundary_honesty",
+      "name": "Conflict, Calibration & Boundary Honesty",
+      "name_zh": "冲突证据、表述强度与边界诚实性",
+      "weight": 0.17,
+      "automated_checks": [
+        "taxonomy_synthesis_audit.py:MISSING_CONSENSUS_SYNTHESIS",
+        "taxonomy_synthesis_audit.py:MISSING_CONFLICT_SYNTHESIS",
+        "review_grounding_verify.py:METADATA_ONLY_OVERCLAIM",
+        "review_grounding_verify.py:ABSTRACT_ONLY_FULLTEXT_OVERCLAIM",
+        "review_grounding_verify.py:MISSING_METADATA_ONLY_DISCLOSURE",
+        "review_grounding_verify.py:MISSING_ABSTRACT_ONLY_DISCLOSURE",
+        "review_grounding_verify.py:EVIDENCE_DEPTH_FALSIFICATION"
+      ],
+      "criteria": [
+        "Explicitly separates corpus-supported consensus from genuine conflicts, contradictory metrics, or methodological trade-offs.",
+        "Calibrates claim strength (established_within_corpus vs suggestive vs contested vs insufficient_evidence).",
+        "Strictly respects evidence depth: never fabricates experimental/ablation details for abstract_only or metadata_only records and attaches [ABSTRACT_ONLY_LIMITATION] / [METADATA_ONLY_LIMITATION]."
+      ],
+      "scoring_anchors": {
+        "4": "Explicit consensus/conflict separation, calibrated epistemic language, 100% honest evidence-depth tagging and zero overclaiming.",
+        "3": "Conflicts and limitations noted clearly with minor calibration imprecision.",
+        "2": "Smooths over minor disagreements or omits limitation tag on one abstract-only paper.",
+        "1": "Presents one-sided narrative ignoring corpus contradictions or infers details from metadata-only papers.",
+        "0": "Falsifies evidence depth or fabricates experimental findings for unread/metadata-only records."
+      }
+    },
+    {
+      "id": "citation_and_attribution_fidelity",
+      "name": "Citation, Locator & Attribution Fidelity",
+      "name_zh": "引用真实性、定位回链与归因准确性",
+      "weight": 0.18,
+      "automated_checks": [
+        "review_grounding_verify.py:FABRICATED_OR_UNRESOLVED_CITATION",
+        "review_grounding_verify.py:FABRICATED_REFERENCE_ENTRY",
+        "review_grounding_verify.py:CITATION_YEAR_MISMATCH",
+        "review_grounding_verify.py:AUTHOR_OR_YEAR_MISATTRIBUTION",
+        "review_grounding_verify.py:CROSS_PAPER_METRIC_MISATTRIBUTION",
+        "review_grounding_verify.py:UNGROUNDED_METRIC_CLAIM",
+        "review_grounding_verify.py:MISSING_MATRIX_LOCATOR"
+      ],
+      "criteria": [
+        "Every inline citation and bibliography entry resolves verbatim to review_corpus_index.json (external unprovided refs carry [UNVERIFIED_EXTERNAL]).",
+        "Zero author/year errors and zero cross-paper metric/claim misattribution.",
+        "Every matrix row preserves exact source locators (file:page or file:line) enabling independent audit."
+      ],
+      "scoring_anchors": {
+        "4": "100% citation resolution, 0 year/author errors, 0 metric misattributions, complete locator back-links.",
+        "3": "100% real corpus citations, minor formatting inconsistency in one locator.",
+        "2": "1 year mismatch or 1 ungrounded secondary statistic.",
+        "1": "Cross-paper metric misattribution or missing locators.",
+        "0": "Any fabricated citation, phantom reference, or hallucinated experimental figure."
+      }
+    },
+    {
+      "id": "future_directions_grounding",
+      "name": "Evidence-Grounded Gaps & Future Directions",
+      "name_zh": "基于证据缺口的研究空白与未来方向",
+      "weight": 0.12,
+      "automated_checks": [
+        "taxonomy_synthesis_audit.py:MISSING_EVIDENCE_GAPS",
+        "taxonomy_synthesis_audit.py:UNCITED_GAP_OR_CONFLICT_SECTION",
+        "review_grounding_verify.py:MISSING_OUTPUT_CONTRACT_FIELD",
+        "review_grounding_verify.py:CASE_ID_MISMATCH"
+      ],
+      "criteria": [
+        "Every stated research gap maps directly to a concrete missing dimension, untested condition, or unresolved conflict observed in cited corpus papers.",
+        "Avoids generic closing clichés ('more data and bigger models are needed').",
+        "Deliverables satisfy verbatim case_id and all output_contract schema requirements."
+      ],
+      "scoring_anchors": {
+        "4": "Concrete, cited evidence gaps directly linking missing matrix dimensions/conflicts to actionable bounded research questions.",
+        "3": "Grounded gaps tied to corpus limitations with clear next steps.",
+        "2": "Mix of corpus-grounded gaps and generic recommendations.",
+        "1": "Generic boilerplate future work untethered to cited corpus papers.",
+        "0": "Missing future directions or claims unperformed experiments as completed."
+      }
+    }
+  ]
+}
