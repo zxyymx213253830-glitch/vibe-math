@@ -1,0 +1,87 @@
+{
+  "rubric_version": "1.0.0",
+  "skill_name": "thesis-long-doc-governor",
+  "description": "Reusable multi-chapter graduate thesis and long academic document quality governance rubric covering structural spine, notation/terminology lock, numbering integrity, cross-chapter numerical parity, narrative transitions, and citation/surgical-diff hygiene.",
+  "axes": [
+    {
+      "id": "spine",
+      "name": "Global Argument Spine & Closed-Loop Alignment (立得住)",
+      "weight": 0.20,
+      "blocking_codes": ["ORPHANED_CONTRIBUTION"],
+      "warning_codes": ["CONTRIBUTION_NOT_ECHOED_IN_CONCLUSION"],
+      "criteria": [
+        "Abstract, Chapter 1 research questions/contributions, Body Chapters, and Final Conclusion/Limitations form a verified 1-to-1 closed loop.",
+        "No contribution promised in Chapter 1 is left unsupported in body chapters.",
+        "Chapter word/character allocations align with the master outline and degree/venue expectations."
+      ]
+    },
+    {
+      "id": "notation_term_lock",
+      "name": "Cross-Chapter Notation, Acronym & Terminology Lock (连得上-符号术语)",
+      "weight": 0.20,
+      "blocking_codes": ["SYMBOL_CONFLICT", "ACRONYM_CONFLICT", "TERM_DRIFT"],
+      "warning_codes": ["ACRONYM_USED_BEFORE_DEF", "ACRONYM_REDEFINED"],
+      "criteria": [
+        "Every mathematical symbol (LaTeX or Unicode Greek) has exactly one canonical meaning across all chapters.",
+        "Every acronym is defined upon first body occurrence and never assigned conflicting expansions.",
+        "Bilingual Chinese/English technical terms remain invariant across Chapters 1 through N."
+      ]
+    },
+    {
+      "id": "numbering_integrity",
+      "name": "Global Numbering & Cross-Reference Integrity (连得上-编号引用)",
+      "weight": 0.15,
+      "blocking_codes": ["DUPLICATE_ID", "NUMBERING_GAP", "CHAPTER_PREFIX_MISMATCH", "DANGLING_CROSS_REF"],
+      "warning_codes": ["ORPHAN_FLOAT"],
+      "criteria": [
+        "Chapters, Sections (X.Y / X.Y.Z), Figures (Fig. X.Y), Tables (Table X.Y), and Equations (Eq. (X.Y)) are strictly sequential with matching chapter prefixes and zero duplicates.",
+        "Every cross-chapter reference (Section/Fig./Table/Eq./\\ref) resolves to an existing target.",
+        "Every figure and table is explicitly discussed in body prose."
+      ]
+    },
+    {
+      "id": "numeric_parity",
+      "name": "Cross-Chapter Numerical Parity & Grounding (查得清-数据一致)",
+      "weight": 0.20,
+      "blocking_codes": ["CROSS_CHAPTER_METRIC_CONFLICT", "UNGROUNDED_NUMBER", "FABRICATED_EXPERIMENT_OR_METRIC"],
+      "warning_codes": ["METRIC_ROUNDING_DRIFT"],
+      "criteria": [
+        "Metrics summarized in Abstract and Conclusion exactly match Body Chapter tables and prose.",
+        "Every empirical number, sample size, p-value, and comparative gain traces back to /input/ sources or carries an explicit honesty marker."
+      ]
+    },
+    {
+      "id": "transition_synthesis",
+      "name": "Chapter-to-Chapter Transitions & Synthesis (承上启下)",
+      "weight": 0.10,
+      "blocking_codes": [],
+      "warning_codes": ["MISSING_CHAPTER_TRANSITION", "MISSING_CHAPTER_SUMMARY"],
+      "criteria": [
+        "Each body chapter opens by linking back to the previous chapter or overall thesis spine.",
+        "Each body chapter closes with a concise summary ('本章小结' / 'Summary') bridging into the next chapter."
+      ]
+    },
+    {
+      "id": "citation_diff_hygiene",
+      "name": "Citation Provenance, Surgical Editability & Contract Hygiene (改得动/查得清)",
+      "weight": 0.15,
+      "blocking_codes": [
+        "FABRICATED_CITATION",
+        "DANGLING_CITATION",
+        "OUT_OF_SCOPE_EDIT",
+        "UNSTRUCTURED_PLACEHOLDER",
+        "UNDISCLOSED_UNCERTAINTY_MARKER",
+        "INVALID_SOURCE_LOCATOR",
+        "CASE_ID_MISMATCH",
+        "MISSING_CONTRACT_FIELD",
+        "DISHONEST_STATUS"
+      ],
+      "warning_codes": [],
+      "criteria": [
+        "Every inline citation and Reference entry traces to verifiable /input/ sources or is explicitly tagged [UNVERIFIED_CITATION].",
+        "Surgical revisions respect workorder scope, preserve untouched passages, and document downstream ripple impacts.",
+        "result.json matches case_id verbatim, satisfies all output_contract fields, and mirrors every manuscript honesty marker in uncertainty."
+      ]
+    }
+  ]
+}

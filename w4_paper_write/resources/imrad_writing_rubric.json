@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0.0",
+  "rubric_name": "grounded_imrad_academic_manuscript_rubric",
+  "description": "Machine-readable IMRaD writing rubric, cross-section coherence rules, citation style matrix, and anti-fabrication guardrails for grounded academic manuscript drafting and revision (EN & ZH).",
+  "canonical_uncertainty_markers": {
+    "missing_in_source": {
+      "pattern": "[MISSING_IN_SOURCE:<field>]",
+      "regex": "\\[MISSING_IN_SOURCE:[A-Za-z0-9_.:-]+\\]",
+      "when_to_use": "Required metric, sample size, error bar, hyperparameter, figure caption, bibliography field, or declaration is absent from /input/."
+    },
+    "needs_citation": {
+      "pattern": "[NEEDS_CITATION]",
+      "regex": "\\[NEEDS_CITATION(?:[:\\s][^\\]]+)?\\]",
+      "when_to_use": "Background or comparative claim requires a literature reference not present in /input/ bibliography."
+    },
+    "conflict_in_source": {
+      "pattern": "[CONFLICT_IN_SOURCE]",
+      "regex": "\\[CONFLICT_IN_SOURCE(?:[:\\s][^\\]]+)?\\]",
+      "when_to_use": "Two or more /input/ files disagree on a number, parameter, sample size, or methodological detail."
+    },
+    "unverified": {
+      "pattern": "[UNVERIFIED]",
+      "regex": "\\[UNVERIFIED(?:[:\\s][^\\]]+)?\\]",
+      "when_to_use": "External metadata (e.g., DOI, volume, page range, full-text claim support) could not be verified from provided files."
+    },
+    "unreadable": {
+      "pattern": "[UNREADABLE]",
+      "regex": "\\[UNREADABLE(?:[:\\s][^\\]]+)?\\]",
+      "when_to_use": "A source PDF page, scanned figure, or garbled formula could not be extracted cleanly with available tools."
+    }
+  },
+  "imrad_sections": [
+    {
+      "id": "title",
+      "required_default": true,
+      "aliases_en": ["title"],
+      "aliases_zh": ["标题", "题目"],
+      "max_words_en": 25,
+      "max_chars_zh": 45,
+      "requirements": [
+        "Specific to the exact method, object of study, and scope present in /input/.",
+        "No unsupported superlatives (e.g., 'best', 'revolutionary', 'first ever')."
+      ]
+    },
+    {
+      "id": "abstract",
+      "required_default": true,
+      "aliases_en": ["abstract", "summary"],
+      "aliases_zh": ["摘要", "内容提要"],
+      "word_ratio_range": [0.03, 0.22],
+      "max_words_en": 350,
+      "max_chars_zh": 650,
+      "requirements": [
+        "Structured flow: Background/Gap -> Objective/Method -> Key Quantitative Results (exact match to Results section) -> Conclusion/Scope.",
+        "Every metric, sample size, and delta in Abstract MUST appear verbatim (within rounding) in Results."
+      ]
+    },
+    {
+      "id": "introduction",
+      "required_default": true,
+      "aliases_en": ["introduction", "background"],
+      "aliases_zh": ["引言", "绪论", "背景与引言"],
+      "word_ratio_range": [0.10, 0.35],
+      "requirements": [
+        "Articulate the specific research problem and gap backed by verified citations from /input/ (or [NEEDS_CITATION]).",
+        "State explicit, enumerated research objectives or contributions that map 1-to-1 to Methods and Results."
+      ]
+    },
+    {
+      "id": "related_work",
+      "required_default": false,
+      "aliases_en": ["related work", "literature review", "prior work"],
+      "aliases_zh": ["相关工作", "文献综述", "研究现状"],
+      "requirements": [
+        "Include when requested by task.md/venue template or when /input/ provides structured literature notes.",
+        "Every cited paper must match author, year, and scope from /input/ bibliography."
+      ]
+    },
+    {
+      "id": "methods",
+      "required_default": true,
+      "aliases_en": ["methods", "methodology", "materials and methods", "experimental setup", "experimental design", "approach", "method"],
+      "aliases_zh": ["方法", "研究方法", "材料与方法", "实验设计", "实验设置", "模型与方法"],
+      "word_ratio_range": [0.15, 0.40],
+      "requirements": [
+        "Specify datasets/subjects, sample sizes, baselines, evaluation metrics, statistical tests, and hyperparameters directly from /input/.",
+        "Explicitly tag missing reproducibility details (e.g., random seed, hardware, IRB/ethics approval) with [MISSING_IN_SOURCE:<field>]."
+      ]
+    },
+    {
+      "id": "results",
+      "required_default": true,
+      "aliases_en": ["results", "experiments", "experimental results", "findings", "evaluation"],
+      "aliases_zh": ["结果", "实验结果", "研究结果", "结果与分析"],
+      "word_ratio_range": [0.15, 0.45],
+      "requirements": [
+        "Report exact source numbers, units, sample sizes (n), error bars (SD/SE/CI), and statistical significance (p-values) matching tables and figures.",
+        "Every Figure/Table referenced in text must have a grounded caption; never describe correlations as causal proof."
+      ]
+    },
+    {
+      "id": "discussion",
+      "required_default": true,
+      "aliases_en": ["discussion", "analysis", "results and discussion"],
+      "aliases_zh": ["讨论", "分析与讨论", "结果与讨论"],
+      "word_ratio_range": [0.08, 0.35],
+      "requirements": [
+        "Interpret empirical findings relative to cited prior work without introducing ungrounded new experimental numbers.",
+        "Address anomalies, trade-offs, cross-source conflicts (if any), and domain boundaries."
+      ]
+    },
+    {
+      "id": "limitations",
+      "required_default": true,
+      "aliases_en": ["limitations", "threats to validity", "limitations and future work"],
+      "aliases_zh": ["局限性", "研究局限", "不足与展望", "局限性与未来工作"],
+      "requirements": [
+        "State concrete, study-specific limitations (sample size, dataset scope, missing ablations, non-causal design, source gaps)."
+      ]
+    },
+    {
+      "id": "conclusion",
+      "required_default": true,
+      "aliases_en": ["conclusion", "conclusions", "concluding remarks", "conclusion and future work"],
+      "aliases_zh": ["结论", "总结", "结论与展望", "结语"],
+      "word_ratio_range": [0.04, 0.20],
+      "requirements": [
+        "Synthesize verified contributions consistent with Abstract and Results; zero new unverified numbers or unsubstantiated extrapolations."
+      ]
+    },
+    {
+      "id": "declarations",
+      "required_default": false,
+      "aliases_en": ["declarations", "data availability", "code availability", "ethics statement", "competing interests", "acknowledgments", "statements and declarations"],
+      "aliases_zh": ["声明", "数据可得性", "数据与代码可用性", "伦理声明", "利益冲突声明", "致谢"],
+      "requirements": [
+        "Include Data Availability, Code Availability, Ethics/IRB, Funding, and Competing Interests when requested by venue/task; mark absent details [MISSING_IN_SOURCE:<field>]."
+      ]
+    },
+    {
+      "id": "references",
+      "required_default": true,
+      "aliases_en": ["references", "bibliography", "works cited"],
+      "aliases_zh": ["参考文献", "引用文献"],
+      "requirements": [
+        "Every inline citation must resolve to a References entry backed by /input/ bibliography (no fabricated references, no orphan uncited entries)."
+      ]
+    }
+  ],
+  "cross_section_coherence_rules": [
+    {
+      "id": "title_abstract_conclusion_alignment",
+      "severity": "warning",
+      "description": "Core subject/method keywords from Title should appear consistently in Abstract, Introduction, and Conclusion."
+    },
+    {
+      "id": "intro_contributions_to_methods_results",
+      "severity": "error",
+      "description": "Every explicit contribution or objective claimed in Introduction must be substantiated in both Methods and Results."
+    },
+    {
+      "id": "abstract_results_numeric_parity",
+      "severity": "error",
+      "description": "Every metric, sample size, delta, or p-value quoted in Abstract or Conclusion must match Results/Tables without drift."
+    },
+    {
+      "id": "methods_results_setup_parity",
+      "severity": "warning",
+      "description": "Datasets, baselines, and evaluation metrics introduced in Methods should be reported in Results, and vice versa."
+    },
+    {
+      "id": "cross_reference_integrity",
+      "severity": "error",
+      "description": "All Table, Figure, and Equation mentions must resolve to defined captions/labels with sequential numbering and no dangling IDs."
+    },
+    {
+      "id": "citation_reference_bijection",
+      "severity": "error",
+      "description": "All inline citations must exist in References and trace to /input/ bibliography; citation style must be uniform throughout."
+    }
+  ],
+  "citation_styles": {
+    "APA": {
+      "inline_format": "(Author, Year) or (Author et al., Year)",
+      "reference_format": "Author, A. A., & Author, B. B. (Year). Title. Journal, Volume(Issue), Pages. https://doi.org/DOI",
+      "inline_family": "author_year"
+    },
+    "IEEE": {
+      "inline_format": "[1], [2], [1]-[3]",
+      "reference_format": "[1] A. Author and B. Author, \"Title,\" Journal, vol. V, no. I, pp. P, Year, doi: DOI.",
+      "inline_family": "numeric"
+    },
+    "Nature": {
+      "inline_format": "[1] or superscript 1",
+      "reference_format": "1. Author, A. & Author, B. Title. Journal Volume, Pages (Year). https://doi.org/DOI",
+      "inline_family": "numeric"
+    },
+    "GBT7714": {
+      "inline_format": "[1] or (作者, 年份)",
+      "reference_format": "[1] 作者. 题名[J]. 刊名, 年, 卷(期): 页码. DOI: ...",
+      "inline_family": "numeric_or_author_year"
+    },
+    "Chicago": {
+      "inline_format": "(Author Year) or (Author et al. Year)",
+      "reference_format": "Author, First. Year. \"Title.\" Journal Volume (Issue): Pages. https://doi.org/DOI.",
+      "inline_family": "author_year"
+    },
+    "BibTeX": {
+      "inline_format": "\\cite{key} or \\citep{key}",
+      "reference_format": "Standard .bib entry keyed by citekey",
+      "inline_family": "latex_key"
+    }
+  },
+  "prose_quality_patterns": {
+    "cliche_openers_en": [
+      "\\bin recent years\\b",
+      "\\bwith the rapid development of\\b",
+      "\\bwith the advent of\\b",
+      "\\bit is worth noting that\\b",
+      "\\bplays? a (?:pivotal|crucial|vital|paramount) role\\b",
+      "\\bdelve into\\b",
+      "\\bin today'?s fast-paced\\b",
+      "\\bneedless to say\\b",
+      "\\bhas attracted widespread attention\\b",
+      "\\bever-evolving landscape\\b"
+    ],
+    "cliche_openers_zh": [
+      "近年来[，,]?随着.{0,20}快速发展",
+      "众所周知",
+      "不可否认",
+      "发挥着至关重要的作用",
+      "引起了(?:学术界和工业界的)?广泛关注",
+      "综上所述[，,]?不难看出",
+      "具有重要(?:的)?理论意义和现实意义"
+    ],
+    "causal_overclaim_en": [
+      "\\bproves? (?:that|causality|a causal)\\b",
+      "\\bdemonstrates? causality\\b",
+      "\\bdirectly causes?\\b",
+      "\\bdefinitively causes?\\b",
+      "\\bguarantees? (?:that|higher|lower|improved|better)\\b",
+      "\\bundoubtedly (?:causes?|leads? to|drives?)\\b",
+      "\\bconclusively proves?\\b"
+    ],
+    "causal_overclaim_zh": [
+      "证明了.{0,10}因果(?:关系|效应)",
+      "直接导致了",
+      "必然导致",
+      "充分证明了",
+      "无可置疑地(?:说明|证明)",
+      "彻底解决了"
+    ],
+    "superlative_overclaim_en": [
+      "\\bstate-of-the-art\\b",
+      "\\bSOTA\\b",
+      "\\bunprecedented\\b",
+      "\\brevolutioniz(?:e|es|ed|ing)\\b",
+      "\\boutperforms? all existing\\b",
+      "\\bbest[- ]ever\\b",
+      "\\bgroundbreaking\\b"
+    ],
+    "superlative_overclaim_zh": [
+      "史无前例",
+      "颠覆性",
+      "全面超越(?:所有|一切)现有",
+      "达到(?:了)?最佳性能",
+      "首次彻底"
+    ],
+    "correlational_indicators": [
+      "\\bcorrelat(?:ion|ed|es)\\b",
+      "\\bassociat(?:ion|ed|es)\\b",
+      "\\bobservation(?:al)?\\b",
+      "\\bcross-sectional\\b",
+      "\\bretrospective\\b",
+      "\\bpearson\\b",
+      "\\bspearman\\b",
+      "\\br\\s*=\\s*-?0?\\.\\d+",
+      "\\brho\\s*=\\s*-?0?\\.\\d+",
+      "相关性",
+      "相关系数",
+      "观察性研究",
+      "横断面"
+    ],
+    "causal_design_indicators": [
+      "\\brandomized controlled trial\\b",
+      "\\bRCT\\b",
+      "\\bdouble-blind\\b",
+      "\\binterventional\\b",
+      "\\bdo-calculus\\b",
+      "\\binstrumental variable\\b",
+      "\\bdifference-in-differences\\b",
+      "\\bablation study\\b",
+      "随机对照试验",
+      "干预实验",
+      "消融实验"
+    ]
+  }
+}
