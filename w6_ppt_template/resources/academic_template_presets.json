@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "presets": {
+    "academic_16x9_navy": {
+      "label": "Institutional Academic 16:9 (Navy & Crimson)",
+      "aspect_ratio_label": "16:9",
+      "width_emu": 12192000,
+      "height_emu": 6858000,
+      "width_in": 13.3333,
+      "height_in": 7.5,
+      "colors": {
+        "dk1": "#1B2A4A",
+        "lt1": "#FFFFFF",
+        "dk2": "#334155",
+        "lt2": "#F4F6FA",
+        "accent1": "#1B365D",
+        "accent2": "#C8102E",
+        "accent3": "#2E6F95",
+        "accent4": "#4A7C59",
+        "accent5": "#B45309",
+        "accent6": "#64748B",
+        "hlink": "#1D4ED8",
+        "folHlink": "#6D28D9"
+      },
+      "fonts": {
+        "major_latin": "DejaVu Sans",
+        "minor_latin": "DejaVu Sans",
+        "major_ea": "Noto Sans CJK SC",
+        "minor_ea": "Noto Sans CJK SC"
+      },
+      "safe_margins_in": {
+        "left": 0.65,
+        "right": 0.65,
+        "top": 0.45,
+        "title_height": 0.85,
+        "body_top": 1.45,
+        "footer_top": 6.95,
+        "bottom": 0.55
+      },
+      "footer_default": "Academic Research Presentation"
+    },
+    "conference_16x9_clean": {
+      "label": "International Conference 16:9 (Slate & Teal)",
+      "aspect_ratio_label": "16:9",
+      "width_emu": 12192000,
+      "height_emu": 6858000,
+      "width_in": 13.3333,
+      "height_in": 7.5,
+      "colors": {
+        "dk1": "#111827",
+        "lt1": "#FFFFFF",
+        "dk2": "#374151",
+        "lt2": "#F9FAFB",
+        "accent1": "#0F766E",
+        "accent2": "#2563EB",
+        "accent3": "#D97706",
+        "accent4": "#059669",
+        "accent5": "#DC2626",
+        "accent6": "#6B7280",
+        "hlink": "#2563EB",
+        "folHlink": "#7C3AED"
+      },
+      "fonts": {
+        "major_latin": "Liberation Sans",
+        "minor_latin": "Liberation Sans",
+        "major_ea": "Noto Sans CJK SC",
+        "minor_ea": "Noto Sans CJK SC"
+      },
+      "safe_margins_in": {
+        "left": 0.6,
+        "right": 0.6,
+        "top": 0.4,
+        "title_height": 0.8,
+        "body_top": 1.35,
+        "footer_top": 7.0,
+        "bottom": 0.5
+      },
+      "footer_default": "Conference Technical Talk"
+    },
+    "symposium_4x3_classic": {
+      "label": "Classic Academic Symposium 4:3 (Oxford Blue & Gold)",
+      "aspect_ratio_label": "4:3",
+      "width_emu": 9144000,
+      "height_emu": 6858000,
+      "width_in": 10.0,
+      "height_in": 7.5,
+      "colors": {
+        "dk1": "#1E293B",
+        "lt1": "#FFFFFF",
+        "dk2": "#475569",
+        "lt2": "#F8FAFC",
+        "accent1": "#002147",
+        "accent2": "#9A6B26",
+        "accent3": "#2563EB",
+        "accent4": "#15803D",
+        "accent5": "#B91C1C",
+        "accent6": "#64748B",
+        "hlink": "#1D4ED8",
+        "folHlink": "#6D28D9"
+      },
+      "fonts": {
+        "major_latin": "DejaVu Serif",
+        "minor_latin": "DejaVu Sans",
+        "major_ea": "Noto Serif CJK SC",
+        "minor_ea": "Noto Sans CJK SC"
+      },
+      "safe_margins_in": {
+        "left": 0.55,
+        "right": 0.55,
+        "top": 0.4,
+        "title_height": 0.8,
+        "body_top": 1.35,
+        "footer_top": 6.95,
+        "bottom": 0.55
+      },
+      "footer_default": "Academic Symposium"
+    }
+  },
+  "font_fallback_chains": {
+    "latin_sans": [
+      "Arial",
+      "Calibri",
+      "Helvetica",
+      "Segoe UI",
+      "Liberation Sans",
+      "Noto Sans",
+      "DejaVu Sans",
+      "FreeSans"
+    ],
+    "latin_serif": [
+      "Times New Roman",
+      "Cambria",
+      "Georgia",
+      "Liberation Serif",
+      "Noto Serif",
+      "DejaVu Serif",
+      "FreeSerif"
+    ],
+    "latin_mono": [
+      "Consolas",
+      "Courier New",
+      "Liberation Mono",
+      "DejaVu Sans Mono",
+      "Noto Sans Mono"
+    ],
+    "cjk_sans": [
+      "Microsoft YaHei",
+      "PingFang SC",
+      "Source Han Sans SC",
+      "Noto Sans CJK SC",
+      "Noto Sans SC",
+      "WenQuanYi Micro Hei",
+      "SimHei",
+      "Droid Sans Fallback"
+    ],
+    "cjk_serif": [
+      "SimSun",
+      "Songti SC",
+      "Source Han Serif SC",
+      "Noto Serif CJK SC",
+      "Noto Serif SC",
+      "AR PL UMing CN",
+      "FangSong",
+      "KaiTi"
+    ]
+  },
+  "font_style_classification_hints": {
+    "serif_keywords": ["serif", "times", "cambria", "georgia", "garamond", "palatino", "song", "simsun", "ming", "fangsong", "kaiti"],
+    "mono_keywords": ["mono", "courier", "consolas", "menlo", "fira code", "jetbrains"],
+    "cjk_keywords": ["cjk", "sc", "tc", "jp", "kr", "yahei", "simhei", "simsun", "fangsong", "kaiti", "pingfang", "heiti", "songti", "source han", "wenquanyi", "微软雅黑", "黑体", "宋体", "楷体", "仿宋", "思源"]
+  }
+}

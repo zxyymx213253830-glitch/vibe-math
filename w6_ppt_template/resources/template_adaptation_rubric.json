@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "academic-ppt-template-adapter",
+  "topic_id": "ppt-710fbc72",
+  "six_required_elements": [
+    "paper_mainline",
+    "slide_structure",
+    "figure_table_references",
+    "speaker_notes_logic",
+    "template_constraints",
+    "export_rendering"
+  ],
+  "template_fidelity_thresholds": {
+    "slide_dimension_tolerance_emu": 25400,
+    "aspect_ratio_tolerance": 0.01,
+    "require_true_master_layout_inheritance": true,
+    "forbid_potx_mime_in_output": true,
+    "require_theme_color_match_when_template_supplied": true,
+    "require_explicit_font_substitution_tag": "[FONT_SUBSTITUTED]"
+  },
+  "geometry_and_layout_thresholds": {
+    "canvas_overflow_tolerance_in": 0.04,
+    "protected_zone_collision_tolerance_sq_in": 0.015,
+    "pairwise_shape_overlap_tolerance_sq_in": 0.03,
+    "text_height_overflow_ratio_max": 1.18,
+    "min_title_font_pt": 22.0,
+    "min_body_font_pt": 14.0,
+    "min_table_font_pt": 11.0,
+    "min_caption_font_pt": 10.5,
+    "min_footer_font_pt": 8.0,
+    "max_image_aspect_ratio_error": 0.03,
+    "wcag_contrast_normal_min": 4.5,
+    "wcag_contrast_large_min": 3.0,
+    "batch_title_top_jitter_max_in": 0.18,
+    "batch_title_left_jitter_max_in": 0.25,
+    "typography_ladder_pt": {
+      "cover_title": [34, 30, 26],
+      "cover_subtitle": [18, 16],
+      "section_title": [32, 28, 24],
+      "slide_title": [26, 24, 22],
+      "body": [18, 16, 15, 14],
+      "table_header": [14, 13, 12],
+      "table_cell": [13, 12, 11],
+      "caption": [12, 11],
+      "footer": [10, 9]
+    }
+  },
+  "content_conservation_thresholds": {
+    "require_100pct_source_deck_number_conservation": true,
+    "require_100pct_source_table_cell_conservation": true,
+    "require_zero_unlogged_dropped_slides": true,
+    "require_speaker_notes_conservation": true,
+    "require_figure_table_ref_grounding": true,
+    "require_per_slide_evidence_locator": true
+  },
+  "export_render_thresholds": {
+    "require_pdf_magic": "%PDF-",
+    "min_pdf_bytes": 1024,
+    "require_png_magic_hex": "89504e470d0a1a0a",
+    "min_png_width_px": 640,
+    "min_png_height_px": 360,
+    "require_non_blank_png_preview": true,
+    "require_preview_count_equals_slide_count": true
+  },
+  "honest_uncertainty_markers": {
+    "FONT_SUBSTITUTED": "Template font is not installed in the runtime environment; deterministic fallback font applied and logged.",
+    "PLACEHOLDER_FALLBACK": "Target slide layout lacked an expected placeholder; safe-zone content container synthesized inside template margins.",
+    "SLIDE_SPLIT_OVERFLOW": "Dense slide content exceeded safe-zone capacity at minimum readable font size (14pt); split into numbered continuation slides with zero data loss.",
+    "IMAGE_MISSING": "Referenced figure image path was missing or unreadable in /input; honest placeholder card inserted instead of fabricated graphics.",
+    "UNREADABLE": "Source PDF page or scanned region had garbled/empty text layer and could not be verified verbatim.",
+    "NOT_REPORTED": "Requested metadata or metric is absent from actual input files and not inferred from labels.",
+    "RENDER_FALLBACK": "LibreOffice soffice was unavailable; PDF/PNG previews were rendered directly from the generated OOXML package via Python vector renderer."
+  }
+}
