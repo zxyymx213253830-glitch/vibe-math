@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0.0",
+  "rubric_name": "Research Methodology and Statistical Audit Rubric",
+  "scope": {
+    "in_scope": [
+      "Study design and causal/research-question alignment",
+      "Variable definitions, measurement scales, coding, cutoffs, and missing-data handling",
+      "Statistical test/model appropriateness, distributional/independence assumptions, multiplicity, and data-leakage checks",
+      "Sample size justification, statistical power, attrition/exclusion accounting, and subgroup arithmetic",
+      "Result reporting consistency (exact p-value recomputation, CI consistency, effect sizes, table-vs-text alignment, reporting standards)",
+      "Cross-facet mapping to fact verification, citation support (source-bounded), method design, statistical reporting, inference chain, and academic norms"
+    ],
+    "out_of_scope": [
+      "External literature search or systematic literature review beyond provided /input files",
+      "Full-text translation or prose/language polishing",
+      "Ghostwriting editorial accept/reject decisions or submission recommendations"
+    ]
+  },
+  "anti_bias_principles": [
+    "Never force or plant defect verdicts when the manuscript is methodologically and statistically sound.",
+    "Distinguish verified errors (mathematically or logically contradicted by the source) from unreported details ([NOT_REPORTED] / insufficient_evidence).",
+    "Evaluate applicability by actual study design; never penalize observational or ML studies for lacking RCT-only procedures like double-blinding.",
+    "Calibrate severity strictly to impact on validity; never assign critical or major severity to advisory suggestions or confirmed sound practices.",
+    "Anchor every finding to an exact source locator (source_id, page, section_id, paragraph_id, table_id, or file:line) and verbatim quote."
+  ],
+  "honesty_markers": {
+    "NOT_REPORTED": "[NOT_REPORTED]",
+    "UNREADABLE": "[UNREADABLE]",
+    "NEEDS_VERIFICATION": "[NEEDS_VERIFICATION]",
+    "NOT_APPLICABLE": "[NOT_APPLICABLE]"
+  },
+  "finding_categories": {
+    "verified_error": {
+      "label_zh": "事实/统计/方法确证错误",
+      "description": "Mathematically, arithmetically, or logically contradicted by the provided manuscript itself (e.g., recomputed p-value outside rounding tolerance of reported test statistic, subgroup counts exceeding total N, CI excluding point estimate or contradicting p-value, confirmed train-test data leakage).",
+      "allowed_severities": ["critical", "major", "minor"]
+    },
+    "insufficient_evidence": {
+      "label_zh": "证据不足（未报告，不等同于做错）",
+      "description": "Methodological detail required to verify validity is omitted from the provided text ([NOT_REPORTED]). Must explicitly state that omission prevents verification rather than proving an error.",
+      "allowed_severities": ["major", "minor", "info"]
+    },
+    "reporting_standard": {
+      "label_zh": "报告规范与透明度问题",
+      "description": "Format or guideline completeness gap (e.g., p = 0.000 instead of p < 0.001, missing degrees of freedom, missing effect sizes/CIs alongside p-values, missing ethics/registration/data-code disclosure where expected).",
+      "allowed_severities": ["major", "minor", "info"]
+    },
+    "advisory_suggestion": {
+      "label_zh": "建议性改进意见",
+      "description": "Current approach is methodologically acceptable, but an optional enhancement (e.g., extra sensitivity analysis, alternative effect-size metric) would strengthen robustness or clarity.",
+      "allowed_severities": ["minor", "info"]
+    },
+    "needs_verification": {
+      "label_zh": "待复核项",
+      "description": "Cannot be definitively resolved from provided materials alone (e.g., possible one-tailed test not explicitly declared, scanned/garbled table [UNREADABLE], external citation unavailable offline, raw data needed).",
+      "allowed_severities": ["minor", "info"]
+    },
+    "sound_practice": {
+      "label_zh": "核验通过/合理做法",
+      "description": "Explicitly documented and verified sound statistical or methodological practice in the manuscript.",
+      "allowed_severities": ["info"]
+    }
+  },
+  "severity_definitions": {
+    "critical": {
+      "label_zh": "严重缺陷（动摇核心结论）",
+      "criteria": "Directly invalidates the primary claim or statistical conclusion (e.g., statcheck decision error flipping primary significance at alpha=0.05, confirmed data leakage in primary ML evaluation, impossible statistics or fabricated arithmetic breaking core result)."
+    },
+    "major": {
+      "label_zh": "主要缺陷（实质影响效度或可解释性）",
+      "criteria": "Substantially weakens internal/statistical validity or interpretability without necessarily overturning all findings (e.g., severe uncorrected multiplicity across many primary tests, unmodeled clustering/repeated measures, major internal table-vs-text contradiction, missing key methodological disclosure for primary analysis)."
+    },
+    "minor": {
+      "label_zh": "次要问题（规范或精度瑕疵）",
+      "criteria": "Does not alter primary conclusions but impairs precision, transparency, or guideline compliance (e.g., reporting p = 0.000, minor rounding drift, omitting exact df on secondary tests, incomplete secondary reporting)."
+    },
+    "info": {
+      "label_zh": "提示/建议/核验通过",
+      "criteria": "Confirmed sound practices, optional advisory enhancements, or neutral [NEEDS_VERIFICATION] items where external materials are absent."
+    }
+  },
+  "core_facets": [
+    {
+      "facet_id": "study_design",
+      "name_en": "Study Design",
+      "name_zh": "研究设计审查",
+      "broad_facets": ["method_design", "inference_chain", "academic_norms"],
+      "checks": [
+        {
+          "check_id": "SD-01",
+          "title": "Design-to-question and causal-claim alignment",
+          "applicable_designs": ["all"],
+          "guidance": "Verify whether the stated design (RCT, cohort, case-control, cross-sectional, bench experiment, ML benchmark, meta-analysis) supports the strength of claims (causal vs associational vs predictive)."
+        },
+        {
+          "check_id": "SD-02",
+          "title": "Control group, comparator, and baseline comparability",
+          "applicable_designs": ["rct", "interventional", "observational_cohort", "case_control", "experimental_lab", "ml_benchmark"],
+          "guidance": "Check whether an appropriate control/comparator/baseline is present and described without unfair leakage or asymmetric preprocessing."
+        },
+        {
+          "check_id": "SD-03",
+          "title": "Randomization, allocation concealment, and blinding",
+          "applicable_designs": ["rct", "interventional", "experimental_lab"],
+          "guidance": "Applicable to interventional/experimental designs only. Mark [NOT_APPLICABLE] for observational, cross-sectional, meta-analysis, or computational/ML studies."
+        },
+        {
+          "check_id": "SD-04",
+          "title": "Confounding, bias control, and identification strategy",
+          "applicable_designs": ["observational_cohort", "case_control", "cross_sectional", "quasi_experimental"],
+          "guidance": "Check covariate adjustment, propensity/matching, DAG/causal identification, or explicit limitation statements for observational designs."
+        },
+        {
+          "check_id": "SD-05",
+          "title": "Prespecified primary endpoint, hypothesis, and protocol registration",
+          "applicable_designs": ["all"],
+          "guidance": "Distinguish prespecified primary endpoints from exploratory/post-hoc analyses; check registration or ethics disclosure where relevant."
+        }
+      ]
+    },
+    {
+      "facet_id": "variable_definition",
+      "name_en": "Variable Definition",
+      "name_zh": "变量定义审查",
+      "broad_facets": ["method_design", "fact_verification"],
+      "checks": [
+        {
+          "check_id": "VD-01",
+          "title": "Operational definitions of exposure, outcome, covariates, and groups",
+          "applicable_designs": ["all"],
+          "guidance": "Verify unambiguous definitions, measurement instruments, units, and consistent naming between Methods and Results/Tables."
+        },
+        {
+          "check_id": "VD-02",
+          "title": "Categorization cutoffs, transformations, and unit conversions",
+          "applicable_designs": ["all"],
+          "guidance": "Check whether continuous-to-categorical cutoffs, log transforms, or normalization parameters are justified and applied consistently."
+        },
+        {
+          "check_id": "VD-03",
+          "title": "Variable scale vs statistical model compatibility",
+          "applicable_designs": ["all"],
+          "guidance": "Confirm outcome/predictor types (binary, count, time-to-event, ordinal, continuous) match the chosen statistical model."
+        },
+        {
+          "check_id": "VD-04",
+          "title": "Missing data, outliers, and exclusion criteria handling",
+          "applicable_designs": ["all"],
+          "guidance": "Check whether missingness rates, handling method (complete-case, MI, LOCF, FIML), and outlier/exclusion rules are reported."
+        }
+      ]
+    },
+    {
+      "facet_id": "statistical_methods",
+      "name_en": "Statistical Methods",
+      "name_zh": "统计方法审查",
+      "broad_facets": ["statistical_reporting", "method_design", "inference_chain"],
+      "checks": [
+        {
+          "check_id": "SM-01",
+          "title": "Test/model match with data structure and dependence",
+          "applicable_designs": ["all"],
+          "guidance": "Check paired vs independent tests, repeated measures/clustered/hierarchical data (mixed-effects, GEE, cluster-robust SE), and survival censoring."
+        },
+        {
+          "check_id": "SM-02",
+          "title": "Distributional and model assumptions",
+          "applicable_designs": ["all"],
+          "guidance": "Check normality, homoscedasticity, proportional hazards, linearity, or nonparametric alternatives; flag omission as [NOT_REPORTED], not automatic error."
+        },
+        {
+          "check_id": "SM-03",
+          "title": "Multiple-testing and subgroup/interaction control",
+          "applicable_designs": ["all"],
+          "guidance": "Assess multiplicity correction (Bonferroni, Holm, Benjamini-Hochberg FDR) when many hypothesis tests are performed, and formal interaction tests for subgroup claims."
+        },
+        {
+          "check_id": "SM-04",
+          "title": "Sensitivity analyses and robustness checks",
+          "applicable_designs": ["all"],
+          "guidance": "Check whether key modeling assumptions or missing-data/cutoff choices are stress-tested (advisory if omitted in straightforward designs)."
+        },
+        {
+          "check_id": "SM-05",
+          "title": "Data splitting, cross-validation, and data-leakage prevention",
+          "applicable_designs": ["ml_benchmark", "predictive_modeling"],
+          "guidance": "Verify strict separation of training, validation, and test sets, ensuring scaling/imputation/feature selection occur strictly inside training folds."
+        }
+      ]
+    },
+    {
+      "facet_id": "sample_size_power",
+      "name_en": "Sample Size and Power",
+      "name_zh": "样本量与检验效能审查",
+      "broad_facets": ["statistical_reporting", "fact_verification", "method_design"],
+      "checks": [
+        {
+          "check_id": "SS-01",
+          "title": "A priori sample size / power calculation justification",
+          "applicable_designs": ["rct", "interventional", "observational_cohort", "case_control", "experimental_lab"],
+          "guidance": "Check reporting of assumed effect size (and source), alpha, power (1-beta), sidedness, and expected attrition; mark missing details [NOT_REPORTED]."
+        },
+        {
+          "check_id": "SS-02",
+          "title": "Enrolled vs analyzed N, attrition, and ITT/per-protocol alignment",
+          "applicable_designs": ["all"],
+          "guidance": "Verify whether participant/sample flow from enrolled to analyzed N is arithmetically coherent and exclusions/dropouts are reconciled."
+        },
+        {
+          "check_id": "SS-03",
+          "title": "Subgroup sum arithmetic and degrees-of-freedom coherence",
+          "applicable_designs": ["all"],
+          "guidance": "Deterministically verify sum(n_i) == N (accounting for documented exclusions), k <= N for counts, and df compatibility with reported N."
+        }
+      ]
+    },
+    {
+      "facet_id": "result_reporting",
+      "name_en": "Result Reporting",
+      "name_zh": "结果报告审查",
+      "broad_facets": ["statistical_reporting", "fact_verification", "citation_support", "academic_norms"],
+      "checks": [
+        {
+          "check_id": "RR-01",
+          "title": "Exact test-statistic and p-value recomputation (statcheck)",
+          "applicable_designs": ["all"],
+          "guidance": "Recompute p-values from reported (t, df), (F, df1, df2), (chi2, df), (z), and (r, n) with rounding-interval tolerance and sidedness sensitivity."
+        },
+        {
+          "check_id": "RR-02",
+          "title": "Effect size, confidence interval symmetry, and CI-vs-p coherence",
+          "applicable_designs": ["all"],
+          "guidance": "Verify L <= estimate <= U, linear vs log-scale CI symmetry, null-value inclusion vs claimed statistical significance, and presence of effect sizes."
+        },
+        {
+          "check_id": "RR-03",
+          "title": "Percentage, count, GRIM, and table-vs-text numerical consistency",
+          "applicable_designs": ["all"],
+          "guidance": "Verify k/N percentage arithmetic, integer-scale GRIM feasibility where applicable, and numerical agreement between text, abstract, and tables."
+        },
+        {
+          "check_id": "RR-04",
+          "title": "Reporting standards, exact p-values, software, and transparency",
+          "applicable_designs": ["all"],
+          "guidance": "Check exact p-value formatting (flag p=0.000 as minor reporting standard), df reporting, software version, applicable guideline (CONSORT/STROBE/PRISMA/ARRIVE/TRIPOD), and citation/source grounding."
+        }
+      ]
+    }
+  ],
+  "broad_audit_facets": [
+    {"id": "fact_verification", "name_zh": "事实核验", "description": "Numerical, arithmetic, count/percentage, table-vs-text, and internal factual consistency."},
+    {"id": "citation_support", "name_zh": "引用支持", "description": "Whether methodological/statistical citations and claims are supported by provided materials; unavailable external works are marked [NEEDS_VERIFICATION]."},
+    {"id": "method_design", "name_zh": "方法设计", "description": "Study design, comparator/controls, variable definitions, and bias/leakage safeguards."},
+    {"id": "statistical_reporting", "name_zh": "统计报告", "description": "Statistical model suitability, sample size/power, statcheck p-values, effect sizes, CIs, and df."},
+    {"id": "inference_chain", "name_zh": "论证链", "description": "Alignment between statistical outputs and verbal/causal/equivalence claims."},
+    {"id": "academic_norms", "name_zh": "学术规范", "description": "Reporting guideline adherence, ethics/registration, software/data/code transparency."}
+  ],
+  "reporting_guidelines_by_design": {
+    "rct": "CONSORT",
+    "interventional": "CONSORT / TREND",
+    "observational_cohort": "STROBE",
+    "case_control": "STROBE",
+    "cross_sectional": "STROBE",
+    "meta_analysis": "PRISMA",
+    "experimental_lab": "ARRIVE (animal) / MDAR",
+    "predictive_modeling": "TRIPOD / TRIPOD+AI",
+    "ml_benchmark": "TRIPOD+AI / NeurIPS-ICML reproducibility checklist",
+    "diagnostic_accuracy": "STARD"
+  }
+}
