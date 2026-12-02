@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Reusable, versioned, priority-ordered rulebook for scientific literature data cleaning and standardization (Schema Alignment, Locale & Compound Cell Parsing, Dimensional Unit Conversion, Context-Aware Deduplication, and Provenance Audit).",
+  "rule_precedence_policy": {
+    "description": "Rules execute in ascending priority number (10 -> 90). Higher-specificity conflict/refusal rules override automatic transformation rules. Any cell or record triggering a human_review rule is NEVER silently coerced or imputed.",
+    "conflict_resolution": "If two applicable transformation rules yield conflicting outputs, or if a cell-level unit conflicts with a dedicated unit column, or if two same-context records disagree beyond tolerance, halt automatic resolution and emit to quarantine/human_review."
+  },
+  "rules": [
+    {
+      "rule_id": "R-ENC-001",
+      "priority": 10,
+      "category": "encoding",
+      "name": "Strip UTF-8 BOM and normalize line endings",
+      "applicability": "Input text files containing UTF-8 BOM (EF BB BF) or CRLF/CR line endings",
+      "failure_or_refusal_condition": "Unreadable binary or non-decodable byte sequence -> flag [UNREADABLE]",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-ENC-002",
+      "priority": 12,
+      "category": "encoding",
+      "name": "Repair unambiguous UTF-8-as-Latin1/CP1252 mojibake",
+      "applicability": "Strings containing mojibake sequences (e.g., 'Â±', 'Â°', 'Âµ', 'Î¼', 'Ã—', 'â€\"', 'â‰¤') whose single-pass latin1/cp1252->utf-8 re-decode succeeds cleanly",
+      "failure_or_refusal_condition": "Strings containing U+FFFD replacement character or ambiguous bytes -> preserve raw_value and flag [UNREADABLE]",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-ENC-003",
+      "priority": 15,
+      "category": "encoding",
+      "name": "Flag unrecoverable replacement characters or garbled glyphs",
+      "applicability": "Strings containing U+FFFD, C0/C1 control chars, or PDF CID/PUA garble markers",
+      "failure_or_refusal_condition": "Always requires human verification against original source PDF/table",
+      "mode": "human_review"
+    },
+    {
+      "rule_id": "R-FLD-001",
+      "priority": 20,
+      "category": "field_mapping",
+      "name": "Map raw column names to canonical field schema via case/rulebook alias table",
+      "applicability": "Raw column header matches canonical name or alias after case/whitespace/punctuation normalization",
+      "failure_or_refusal_condition": "Two distinct raw columns map to the same canonical target -> keep both with disambiguated names and flag [AMBIGUOUS_SCHEMA]; unknown columns kept verbatim and listed in unmapped_fields",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-FLD-002",
+      "priority": 22,
+      "category": "field_mapping",
+      "name": "Extract header-embedded measurement unit",
+      "applicability": "Column header carries explicit unit suffix such as 'Temperature (°C)', 'Conc [mg/L]', 'Bandgap / eV'",
+      "failure_or_refusal_condition": "Header parenthetical is a qualitative note rather than a valid dimensional unit -> do not assign unit",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-MIS-001",
+      "priority": 30,
+      "category": "missing_values",
+      "name": "Normalize not-reported missing sentinels to null",
+      "applicability": "Cell value matches not_reported sentinel list (e.g., '', 'N/A', 'NA', '-', '—', 'NULL', 'NR', 'not reported')",
+      "failure_or_refusal_condition": "Never impute 0, mean, or median; preserve raw_value verbatim and set missing_reason='not_reported'",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-MIS-002",
+      "priority": 31,
+      "category": "missing_values",
+      "name": "Normalize below-detection-limit sentinels to null with censored reason",
+      "applicability": "Cell value matches below_detection_limit sentinel list (e.g., 'ND', 'N.D.', 'BDL', 'BLQ', 'below LOD', '未检出')",
+      "failure_or_refusal_condition": "Never substitute 0 or LOD/2 automatically; preserve raw_value and set missing_reason='below_detection_limit'",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-MIS-003",
+      "priority": 32,
+      "category": "missing_values",
+      "name": "Normalize not-applicable and error sentinels",
+      "applicability": "Cell matches not_applicable ('not applicable', 'N/App') or spreadsheet error ('#N/A', '#VALUE!', '#DIV/0!')",
+      "failure_or_refusal_condition": "Spreadsheet errors are flagged [UNREADABLE] for human inspection",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-NUM-001",
+      "priority": 40,
+      "category": "numeric_format",
+      "name": "Normalize US thousands commas, NBSP grouping, Unicode minus, and scientific notation",
+      "applicability": "Numeric strings with thousands separators ('1,234.5'), NBSP ('1 234.5'), Unicode minus ('−5.2'), or '1.2×10^-4'",
+      "failure_or_refusal_condition": "Ambiguous separator in mixed-locale column -> follow case locale rule or flag [AMBIGUOUS_VALUE]",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-NUM-002",
+      "priority": 41,
+      "category": "numeric_format",
+      "name": "Normalize European decimal comma format",
+      "applicability": "Numeric strings using comma as decimal separator ('12,5', '1.234,56', or explicit locale='eu')",
+      "failure_or_refusal_condition": "Ambiguous single 3-digit comma group ('1,234') without locale declaration -> infer from column majority and log assumption; if unresolved flag [AMBIGUOUS_VALUE]",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-CMP-001",
+      "priority": 45,
+      "category": "compound_cell",
+      "name": "Decompose mean ± uncertainty cells",
+      "applicability": "Cell matches '<num> (±|+/-|+-) <num> [unit]'",
+      "failure_or_refusal_condition": "For affine temperature units (°C/°F -> K), apply linear scale ONLY (no offset) to uncertainty component",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-CMP-002",
+      "priority": 46,
+      "category": "compound_cell",
+      "name": "Decompose central-value with CI / IQR / SD / SE parenthetical cells",
+      "applicability": "Cell matches '<num> (95% CI: a-b)', '<num> [a, b]', '<num> (SD: s)', '<num> (IQR: q)'",
+      "failure_or_refusal_condition": "Unrecognized parenthetical text -> preserve raw_value and flag [AMBIGUOUS_VALUE]",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-CMP-003",
+      "priority": 47,
+      "category": "compound_cell",
+      "name": "Decompose censored inequality cells (<LOD, <=LOQ, >ULQ, ~approx)",
+      "applicability": "Cell begins with '<', '<=', '≤', '>', '>=', '≥', '~', '≈'",
+      "failure_or_refusal_condition": "Always retain qualifier_op verbatim; never strip inequality operator to masquerade as an exact reading",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-CMP-004",
+      "priority": 48,
+      "category": "compound_cell",
+      "name": "Decompose numeric range cells (a-b, a to b)",
+      "applicability": "Cell represents an interval '<low> - <high>' or '<low> to <high>'",
+      "failure_or_refusal_condition": "Do NOT fabricate midpoint as value_num; populate range_low and range_high and convert both endpoints",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-SYN-001",
+      "priority": 50,
+      "category": "synonym_normalization",
+      "name": "Canonicalize DOI, CAS, whitespace, Greek symbols, and controlled entity/metric synonyms",
+      "applicability": "Identifiers (DOI URLs/prefixes), entity names, and metric labels matching deterministic synonym rules",
+      "failure_or_refusal_condition": "Never merge chemically or biologically distinct polymorphs/isomers/species unless explicitly declared identical in case rules",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-UNIT-001",
+      "priority": 60,
+      "category": "unit_conversion",
+      "name": "Exact dimensional SI and affine unit conversion",
+      "applicability": "Source and target units share identical 7D SI dimension vector (or exact CODATA particle-to-mole eV <-> kJ/mol relation)",
+      "failure_or_refusal_condition": "Preserve raw_value and unit_raw; record exact formula, scale, offset, and significant-figure precision",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-UNIT-002",
+      "priority": 61,
+      "category": "unit_conversion",
+      "name": "Detect conflict between embedded cell unit and dedicated unit column",
+      "applicability": "Row has non-empty embedded unit in value cell AND non-empty unit column that do not resolve to the same unit",
+      "failure_or_refusal_condition": "Refuse automatic coercion; preserve raw values and flag [CONFLICT_IN_SOURCE: cell_unit_vs_unit_column]",
+      "mode": "human_review"
+    },
+    {
+      "rule_id": "R-UNIT-003",
+      "priority": 62,
+      "category": "unit_conversion",
+      "name": "Refuse unit conversions requiring unknown substance/matrix physical constants",
+      "applicability": "Requested conversion requires unknown molar mass (mol/L <-> g/L), density (wt% <-> vol%, g <-> mL, mg/kg <-> mg/L), gas law (ppm <-> mg/m^3), or assay-specific factor (IU <-> mg)",
+      "failure_or_refusal_condition": "Set value_std=null and flag [UNCONVERTIBLE_UNIT: <reason>]; emit to human_review queue",
+      "mode": "human_review"
+    },
+    {
+      "rule_id": "R-UNIT-004",
+      "priority": 63,
+      "category": "unit_conversion",
+      "name": "Refuse unrecognized or ambiguous unit tokens",
+      "applicability": "Unit string is not in dimensional registry or is context-ambiguous without disambiguation",
+      "failure_or_refusal_condition": "Set value_std=null and flag [UNCONVERTIBLE_UNIT: unknown_unit] or [AMBIGUOUS_UNIT]",
+      "mode": "human_review"
+    },
+    {
+      "rule_id": "R-DEDUP-001",
+      "priority": 70,
+      "category": "deduplication",
+      "name": "Merge exact duplicate extractions sharing full provenance and context",
+      "applicability": "Two or more rows share identical canonical identity + source + context + entity + metric + standardized value/unit/qualifier",
+      "failure_or_refusal_condition": "Record all absorbed source_row_ids in merged_from and merge_log; never silently drop rows",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-DEDUP-002",
+      "priority": 71,
+      "category": "deduplication",
+      "name": "Merge format-variant duplicate extractions within same source and condition context",
+      "applicability": "Same source/paper/table/condition/entity/metric, differing only in formatting/unit/locale whose standardized numeric values agree within rel_tol=1e-6 and abs_tol=1e-9",
+      "failure_or_refusal_condition": "If qualifiers, error bars, or unconvertible status differ, do NOT auto-merge -> escalate to R-DEDUP-003",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-DEDUP-003",
+      "priority": 72,
+      "category": "deduplication",
+      "name": "Quarantine same-identity / same-context conflicting records (DO NOT MERGE)",
+      "applicability": "Rows share same identity/source/context/entity/metric key, but standardized values conflict beyond tolerance or have incompatible qualifiers",
+      "failure_or_refusal_condition": "Never average, overwrite, or pick one silently; quarantine full conflicting cluster with [CONFLICT_IN_SOURCE]",
+      "mode": "human_review"
+    },
+    {
+      "rule_id": "R-DEDUP-004",
+      "priority": 73,
+      "category": "deduplication",
+      "name": "Preserve distinct experimental conditions, replicates, and independent sources",
+      "applicability": "Rows share entity and metric, but differ in source paper, table, experimental condition, sample_id, or replicate",
+      "failure_or_refusal_condition": "Never merge across distinct contexts; retain separately and log preserved_distinct_context",
+      "mode": "auto_with_log"
+    },
+    {
+      "rule_id": "R-RNG-001",
+      "priority": 80,
+      "category": "plausibility_check",
+      "name": "Flag physical domain violations and statistical anomalies without deletion",
+      "applicability": "Standardized value violates hard physical bounds (e.g., T < 0 K, pH outside [0,14], negative mass/concentration/time/length)",
+      "failure_or_refusal_condition": "Never silently delete or clip out-of-range values; retain with [OUT_OF_RANGE] flag for human review",
+      "mode": "human_review"
+    }
+  ],
+  "missing_sentinels": {
+    "not_reported": [
+      "", "na", "n/a", "n.a.", "n.a", "null", "none", "nan", "nr", "n.r.", "n/r",
+      "-", "--", "---", "—", "–", "−", "?", "not reported", "unreported",
+      "missing", "unknown", "unspecified", "no data", "nodata", "blank", "empty",
+      "未报告", "未给出", "无", "缺失", "暂无", "空", "未知"
+    ],
+    "below_detection_limit": [
+      "nd", "n.d.", "n.d", "n/d", "not detected", "non-detect", "nondetect",
+      "bdl", "b.d.l.", "below detection limit", "below lod", "<lod", "< lod",
+      "blq", "b.l.q.", "below loq", "below quantitation limit", "<loq", "< loq",
+      "trace", "tr", "未检出", "低于检出限", "低于定量限"
+    ],
+    "not_applicable": [
+      "n/app", "n.app.", "not applicable", "na (not applicable)", "不适用"
+    ],
+    "unreadable_or_error": [
+      "#n/a", "#value!", "#ref!", "#div/0!", "#name?", "#num!", "err", "error",
+      "unreadable", "illegible", "???", "***", "garbled", "无法识别"
+    ]
+  },
+  "canonical_field_aliases": {
+    "record_id": ["record_id", "row_id", "id", "entry_id", "extract_id", "extraction_id", "uid", "rec_id", "编号", "记录编号", "行号"],
+    "source_id": ["source_id", "paper_id", "doc_id", "article_id", "study_id", "pmid", "arxiv_id", "ref_id", "reference_id", "文献编号", "来源编号"],
+    "doi": ["doi", "paper_doi", "article_doi", "source_doi", "digital_object_identifier"],
+    "source_locator": ["source_locator", "locator", "provenance", "source_location", "page_table", "citation_loc", "来源定位", "原文定位"],
+    "page": ["page", "page_no", "page_num", "page_number", "pg", "页码"],
+    "table_id": ["table_id", "table", "table_no", "table_num", "table_name", "表号"],
+    "entity": ["entity", "material", "compound", "chemical", "substance", "species", "sample", "analyte", "drug", "catalyst", "specimen", "subject", "名称", "物质", "材料", "样品"],
+    "cas_number": ["cas", "cas_no", "cas_rn", "cas_number"],
+    "sample_id": ["sample_id", "specimen_id", "batch_id", "lot_id", "replicate", "replicate_id", "run_id", "trial_id", "样品编号", "重复编号"],
+    "metric": ["metric", "property", "parameter", "indicator", "measure", "observable", "endpoint", "variable", "quantity", "指标", "参数", "属性"],
+    "value": ["value", "val", "reported_value", "raw_value", "measurement", "measured_value", "result", "reading", "numeric_value", "数值", "测量值", "报告值"],
+    "error": ["error", "sd", "std", "std_dev", "se", "sem", "uncertainty", "ci", "iqr", "sigma", "误差", "标准差"],
+    "unit": ["unit", "units", "reported_unit", "raw_unit", "uom", "unit_raw", "单位", "原单位"],
+    "condition": ["condition", "conditions", "experimental_condition", "context", "test_condition", "protocol", "treatment", "medium", "solvent", "matrix", "atmosphere", "实验条件", "测试条件", "上下文"],
+    "method": ["method", "assay", "technique", "instrument", "measurement_method", "analytical_method", "方法", "测试方法"],
+    "temperature_cond": ["test_temp", "temp_cond", "reaction_temp", "measurement_temp", "ambient_temp"],
+    "ph_cond": ["ph", "ph_value", "buffer_ph"],
+    "date": ["date", "pub_date", "publication_date", "year", "pub_year", "日期", "年份"],
+    "notes": ["notes", "note", "comment", "comments", "remark", "remarks", "footnote", "备注"]
+  },
+  "default_target_units_by_metric": {
+    "temperature": "K",
+    "melting_point": "K",
+    "boiling_point": "K",
+    "glass_transition_temperature": "K",
+    "concentration": "ug/mL",
+    "mass_concentration": "ug/mL",
+    "ic50": "uM",
+    "ec50": "uM",
+    "ki": "nM",
+    "molar_concentration": "mmol/L",
+    "molarity": "mmol/L",
+    "mass": "mg",
+    "weight": "mg",
+    "length": "m",
+    "thickness": "nm",
+    "particle_size": "nm",
+    "diameter": "nm",
+    "wavelength": "nm",
+    "time": "s",
+    "half_life": "h",
+    "duration": "s",
+    "pressure": "kPa",
+    "energy": "kJ/mol",
+    "activation_energy": "kJ/mol",
+    "enthalpy": "kJ/mol",
+    "bandgap": "eV",
+    "band_gap": "eV",
+    "work_function": "eV",
+    "density": "g/cm^3",
+    "thermal_conductivity": "W/(m*K)",
+    "specific_capacity": "mAh/g",
+    "current_density": "mA/cm^2",
+    "voltage": "V",
+    "potential": "V",
+    "power": "W",
+    "frequency": "Hz",
+    "yield": "%",
+    "efficiency": "%",
+    "purity": "%",
+    "conversion": "%",
+    "selectivity": "%"
+  },
+  "metric_synonyms": {
+    "temp": "temperature",
+    "t": "temperature",
+    "temperature (t)": "temperature",
+    "温度": "temperature",
+    "conc": "concentration",
+    "conc.": "concentration",
+    "浓度": "concentration",
+    "band gap": "bandgap",
+    "eg": "bandgap",
+    "e_g": "bandgap",
+    "optical bandgap": "bandgap",
+    "带隙": "bandgap",
+    "ea": "activation_energy",
+    "e_a": "activation_energy",
+    "活化能": "activation_energy",
+    "t1/2": "half_life",
+    "t_1/2": "half_life",
+    "半衰期": "half_life",
+    "ic_50": "ic50",
+    "ec_50": "ec50",
+    "pce": "efficiency",
+    "power conversion efficiency": "efficiency",
+    "效率": "efficiency",
+    "产率": "yield",
+    "密度": "density",
+    "粒径": "particle_size",
+    "厚度": "thickness",
+    "压力": "pressure",
+    "压强": "pressure"
+  },
+  "entity_normalization": {
+    "greek_to_ascii_map": {
+      "α": "alpha",
+      "β": "beta",
+      "γ": "gamma",
+      "δ": "delta",
+      "ε": "epsilon",
+      "λ": "lambda",
+      "μ": "mu",
+      "µ": "mu",
+      "π": "pi",
+      "σ": "sigma",
+      "τ": "tau",
+      "ω": "omega"
+    },
+    "common_aliases": {
+      "h2o": "H2O",
+      "water": "H2O",
+      "deionized water": "H2O",
+      "etoh": "ethanol",
+      "meoh": "methanol",
+      "dmso": "DMSO",
+      "pbs": "PBS",
+      "tio2": "TiO2",
+      "titanium dioxide": "TiO2",
+      "zno": "ZnO",
+      "zinc oxide": "ZnO",
+      "al2o3": "Al2O3",
+      "alumina": "Al2O3",
+      "sio2": "SiO2",
+      "silica": "SiO2",
+      "co2": "CO2",
+      "carbon dioxide": "CO2"
+    }
+  },
+  "codata_2018_constants": {
+    "elementary_charge_C": 1.602176634e-19,
+    "avogadro_per_mol": 6.02214076e23,
+    "eV_to_kJ_per_mol": 96.48533212331002,
+    "cal_thermochemical_to_J": 4.184,
+    "kelvin_celsius_offset": 273.15,
+    "atm_to_Pa": 101325.0,
+    "mmHg_to_Pa": 133.322387415,
+    "psi_to_Pa": 6894.757293168361
+  },
+  "physical_bounds": {
+    "temperature_K": {"min": 0.0, "max": 1e9, "strict_min": true, "reason": "Absolute temperature in Kelvin cannot be below 0 K"},
+    "ph": {"min": -2.0, "max": 16.0, "strict_min": false, "reason": "Aqueous pH outside plausible range [-2, 16]"},
+    "concentration_nonnegative": {"min": 0.0, "max": null, "strict_min": false, "reason": "Concentration cannot be negative"},
+    "mass_nonnegative": {"min": 0.0, "max": null, "strict_min": false, "reason": "Mass cannot be negative"},
+    "length_nonnegative": {"min": 0.0, "max": null, "strict_min": false, "reason": "Length/size cannot be negative"},
+    "time_nonnegative": {"min": 0.0, "max": null, "strict_min": false, "reason": "Duration/half-life cannot be negative"},
+    "pressure_nonnegative": {"min": 0.0, "max": null, "strict_min": false, "reason": "Absolute pressure cannot be negative"},
+    "bounded_percent": {"min": 0.0, "max": 100.0, "strict_min": false, "reason": "Bounded percentage metric (yield/purity/selectivity/efficiency) outside [0%, 100%]"}
+  },
+  "deduplication_policy": {
+    "numeric_rel_tol": 1e-6,
+    "numeric_abs_tol": 1e-9,
+    "default_context_fields": ["source_id", "doi", "table_id", "condition", "method", "sample_id", "temperature_cond", "ph_cond"],
+    "default_identity_fields": ["record_id"],
+    "default_key_fields": ["entity", "metric"],
+    "merge_same_context_agreeing": true,
+    "quarantine_same_context_conflicting": true,
+    "never_merge_different_context": true
+  }
+}
