@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Reusable visual-geometry, legibility, contrast, data-encoding, export, and scientific-grounding rubric for Graphical Abstracts.",
+  "gates": {
+    "wcag_contrast": {
+      "normal_text_min_ratio": 4.5,
+      "large_text_min_ratio": 3.0,
+      "large_text_px_threshold": 18.0,
+      "severity": "error"
+    },
+    "typography": {
+      "min_font_size_px": 11.0,
+      "max_total_words_default": 160,
+      "recommended_words_range": [30, 120],
+      "severity_min_font": "error",
+      "severity_clutter": "error"
+    },
+    "geometry": {
+      "max_text_overlap_px": 1.0,
+      "min_canvas_margin_px": 2.0,
+      "aspect_ratio_tolerance_pct": 5.0,
+      "severity_overlap": "error",
+      "severity_clipping": "error"
+    },
+    "editable_vector_source": {
+      "require_valid_svg_xml": true,
+      "require_viewbox": true,
+      "require_semantic_layers": true,
+      "require_editable_text_nodes": true,
+      "forbid_raster_only_wrapper": true
+    },
+    "export_previews": {
+      "require_png_preview": true,
+      "png_magic_hex": "89504e470d0a1a0a",
+      "min_png_width_px": 400,
+      "min_png_height_px": 200,
+      "require_pdf_preview": true,
+      "pdf_magic_prefix": "%PDF-"
+    },
+    "scientific_grounding": {
+      "require_provenance_file": true,
+      "require_all_numeric_tokens_grounded": true,
+      "require_connector_direction_grounded": true,
+      "allowed_honesty_tokens": [
+        "[NOT_REPORTED]",
+        "[UNREADABLE]",
+        "[UNVERIFIED]",
+        "[MISSING_IN_SOURCE]",
+        "[NEEDS_EXPERT_CHECK]"
+      ]
+    },
+    "grayscale_accessibility": {
+      "min_series_luminance_delta": 0.06,
+      "allow_dash_or_marker_differentiation": true
+    }
+  },
+  "six_core_dimensions": [
+    {
+      "id": "scientific_entities",
+      "name": "Scientific Entities & Hierarchy",
+      "checklist": [
+        "All biological, chemical, material, or device entities match source nomenclature and acronyms.",
+        "Compartment, scale, or hierarchical containment is accurate (e.g., organelle inside cell, layer stack order)."
+      ]
+    },
+    {
+      "id": "spatial_and_causal_relations",
+      "name": "Spatial & Causal Relations",
+      "checklist": [
+        "Every directional arrow reflects verified causality, flux, or process order from the source.",
+        "Inhibitory vs activating arrows (flat T-bar vs pointed arrowhead) are distinguished when applicable."
+      ]
+    },
+    {
+      "id": "data_encoding",
+      "name": "Data Encoding & Visual Channels",
+      "checklist": [
+        "Quantitative values in mini-charts, badges, or callouts come directly from actual source tables/CSV/JSON or paper text.",
+        "Bar charts start at zero baseline unless explicitly annotated with an axis break.",
+        "Palette is colorblind-safe (Okabe-Ito/Tol) and distinguishable in grayscale via luminance or dash/pattern."
+      ]
+    },
+    {
+      "id": "legends_and_annotations",
+      "name": "Legends, Units, Scale Bars & Conditions",
+      "checklist": [
+        "Every color, symbol, or line style encoding a group or variable appears in the legend.",
+        "Units, sample sizes (n), temperatures, concentrations, or scale bars appear where reported in source (or [NOT_REPORTED] in provenance)."
+      ]
+    },
+    {
+      "id": "editable_source",
+      "name": "Editable Layered Vector Source",
+      "checklist": [
+        "Delivered as clean UTF-8 SVG with semantic <g id='...'> layers and editable <text> nodes.",
+        "In source-preserving edit mode, original unmodified SVG layers/paths are preserved and edits are logged."
+      ]
+    },
+    {
+      "id": "export_compliance",
+      "name": "Export & Print Compliance",
+      "checklist": [
+        "Canvas aspect ratio and dimensions match requested journal preset or workorder.",
+        "Rendered PNG and PDF previews exist, pass magic-byte/dimension checks, and show zero text overlap or clipping."
+      ]
+    }
+  ]
+}
