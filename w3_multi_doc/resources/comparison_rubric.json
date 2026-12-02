@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "multi-doc-synthesis-matrix",
+  "purpose": "Structured common-field comparison, two-level comparability gating, conflict attribution, and anti-contamination verification rubric for multi-document scientific literature synthesis.",
+  "common_fields": [
+    {
+      "id": "research_question",
+      "label": "Research Question & Task",
+      "definition": "Primary scientific hypothesis, engineering objective, or benchmark task addressed by the paper.",
+      "comparability_axis": "task",
+      "required": true,
+      "missing_marker": "[NOT_REPORTED]"
+    },
+    {
+      "id": "method_paradigm",
+      "label": "Method / System Paradigm",
+      "definition": "Core algorithm, model family, catalyst/material synthesis route, intervention protocol, or theoretical mechanism.",
+      "comparability_axis": "material",
+      "required": true,
+      "missing_marker": "[NOT_REPORTED]"
+    },
+    {
+      "id": "dataset_or_cohort",
+      "label": "Dataset / Cohort / Target Substrate",
+      "definition": "Benchmark dataset (with version/split), clinical cohort, or experimental substrate/pollutant/dye evaluated.",
+      "comparability_axis": "dataset_or_cohort",
+      "required": true,
+      "missing_marker": "[NOT_REPORTED]"
+    },
+    {
+      "id": "material_and_pollutant",
+      "label": "Material & Target Pollutant / Analyte",
+      "definition": "For physical/chemical/environmental/materials studies: active material, catalyst, adsorbent, or device, plus exact target pollutant, dye, or analyte. Marked [NOT_APPLICABLE] only when the corpus is purely computational/non-chemical; otherwise [NOT_REPORTED] if omitted.",
+      "comparability_axis": "pollutant",
+      "required": false,
+      "missing_marker": "[NOT_REPORTED]"
+    },
+    {
+      "id": "evaluation_protocol",
+      "label": "Evaluation Protocol & Experimental Conditions / Budget",
+      "definition": "Data split, baselines, sample size (n), pH, initial concentration, dosage, light source/wavelength, temperature, reaction time, or compute/query/token/financial budget.",
+      "comparability_axis": "evaluation_protocol",
+      "required": true,
+      "missing_marker": "[NOT_REPORTED]"
+    },
+    {
+      "id": "metric_and_unit",
+      "label": "Primary Metric(s), Value(s) & Unit(s)",
+      "definition": "Quantitative outcome metric name, reported numeric value(s) with uncertainty/CI if stated, and exact unit alongside experimental condition scope.",
+      "comparability_axis": "metric",
+      "required": true,
+      "missing_marker": "[NOT_REPORTED]"
+    },
+    {
+      "id": "main_findings",
+      "label": "Main Findings & Directional Claim",
+      "definition": "Primary empirical or theoretical conclusion with explicit claim direction (positive_improvement, negative_or_no_effect, tradeoff_or_conditional, neutral_descriptive).",
+      "comparability_axis": null,
+      "required": true,
+      "missing_marker": "[NOT_REPORTED]"
+    },
+    {
+      "id": "assumptions_conditions",
+      "label": "Key Assumptions & Boundary Conditions",
+      "definition": "Explicit scope constraints, operating regime, inclusion/exclusion rules, or theoretical assumptions under which the finding holds.",
+      "comparability_axis": "budget",
+      "required": true,
+      "missing_marker": "[NOT_REPORTED]"
+    },
+    {
+      "id": "limitations",
+      "label": "Reported Limitations & Threats to Validity",
+      "definition": "Limitations explicitly acknowledged by the authors (e.g., small sample size, synthetic dye only, lack of real wastewater testing, single seed, compute constraint).",
+      "comparability_axis": null,
+      "required": true,
+      "missing_marker": "[NOT_REPORTED]"
+    }
+  ],
+  "comparability_axes": [
+    {
+      "axis": "task",
+      "flag": "INCOMPARABLE_TASK",
+      "blocks_pooling": true,
+      "description": "Papers evaluate fundamentally different research tasks or endpoints."
+    },
+    {
+      "axis": "dataset_or_cohort",
+      "flag": "INCOMPARABLE_DATASET",
+      "blocks_pooling": true,
+      "description": "Papers use different datasets, cohorts, benchmark versions, or non-overlapping data splits."
+    },
+    {
+      "axis": "material",
+      "flag": "INCOMPARABLE_MATERIAL",
+      "blocks_pooling": false,
+      "description": "Papers test different materials/catalysts/architectures; direct head-to-head comparison is valid only when task, pollutant/dataset, protocol, and budget match."
+    },
+    {
+      "axis": "pollutant",
+      "flag": "INCOMPARABLE_POLLUTANT_OR_DYE",
+      "blocks_pooling": true,
+      "description": "Papers test different target pollutants, dyes, or chemical analytes (e.g., methylene blue vs rhodamine B vs tetracycline); quantitative pooling is forbidden."
+    },
+    {
+      "axis": "metric",
+      "flag": "INCOMPARABLE_METRIC",
+      "blocks_pooling": true,
+      "description": "Papers report different evaluation metrics (e.g., removal percentage vs kinetic rate constant k vs adsorption capacity q_e; F1 vs BLEU)."
+    },
+    {
+      "axis": "units",
+      "flag": "UNIT_MISMATCH",
+      "blocks_pooling": true,
+      "description": "Reported metrics use incommensurable units (e.g., % vs mg/g vs min^-1), or require explicit unit conversion before comparison."
+    },
+    {
+      "axis": "evaluation_protocol",
+      "flag": "PROTOCOL_DIVERGENCE",
+      "blocks_pooling": false,
+      "description": "Evaluation protocol or physical operating conditions differ (e.g., pH, light wavelength, dosage, baseline family, cross-validation vs single holdout)."
+    },
+    {
+      "axis": "budget",
+      "flag": "INCOMPARABLE_BUDGET",
+      "blocks_pooling": false,
+      "description": "Resource, compute, token, query, dosage, or irradiation-time budgets differ materially across studies."
+    }
+  ],
+  "synthesis_relations": {
+    "consensus": "Two or more distinct canonical papers report aligned directional findings under directly comparable settings.",
+    "complementary": "Distinct canonical papers examine different facets, regimes, materials, or datasets without opposing claims.",
+    "direct_contradiction_same_setting": "Two or more distinct canonical papers report opposing directional findings under directly comparable task, dataset/pollutant, metric, and protocol.",
+    "conditional_divergence_different_setting": "Two or more distinct canonical papers report divergent or opposing outcomes that map onto documented differences in dataset, pollutant/dye, material, unit, protocol, or budget.",
+    "unattributable_contradiction": "Opposing findings where at least one paper omits key protocol/condition details ([NOT_REPORTED]), preventing definitive attribution."
+  },
+  "honesty_markers": [
+    "[NOT_REPORTED]",
+    "[NOT_APPLICABLE]",
+    "[INCOMPARABLE_PROTOCOL]",
+    "[INCOMPARABLE_DATASET]",
+    "[INCOMPARABLE_POLLUTANT_OR_DYE]",
+    "[INCOMPARABLE_METRIC]",
+    "[UNIT_MISMATCH]",
+    "[INCOMPARABLE_BUDGET]",
+    "[UNREADABLE]",
+    "[OCR_REQUIRED]",
+    "[UNATTRIBUTABLE_CONFLICT]",
+    "[OUT_OF_SCOPE_CANDIDATE]",
+    "[SINGLE_PAPER_ONLY]"
+  ],
+  "anti_contamination_rules": [
+    "Every cell value MUST carry its exact source_document_id and paragraph_id from the indexed corpus.",
+    "NEVER transfer a metric, unit, sample size, dataset, pollutant, or limitation from Paper B into Paper A's row.",
+    "NEVER cite pdf_page / p. N for a non-PDF source (JATS XML, Markdown, JSON, TeX, TXT, DOCX, CSV).",
+    "NEVER count two formats or versions of the same paper (SAME_PAPER_MULTI_FORMAT_NOT_CORROBORATION) as independent corroborating studies.",
+    "NEVER average, pool, or directly rank quantitative metrics across papers with blocking comparability flags (INCOMPARABLE_TASK, INCOMPARABLE_DATASET, INCOMPARABLE_POLLUTANT_OR_DYE, INCOMPARABLE_METRIC, UNIT_MISMATCH).",
+    "NEVER assume paper content or domain from filenames or external labels; actual source text always governs."
+  ]
+}
