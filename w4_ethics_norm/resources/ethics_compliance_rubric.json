@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Scholarly Ethics, Integrity & Compliance Audit Rubric (COPE / ICMJE / EQUATOR / NSFC)",
+  "description": "Applicability-gated, evidence-bound rubric for auditing academic manuscripts, supplementary data, and submission compliance without false misconduct accusations or study-type mismatches.",
+  "standards_catalog": {
+    "COPE": {
+      "name": "COPE Core Practices (Committee on Publication Ethics)",
+      "scope": "Authorship, conflicts of interest, data/reproducibility, ethical oversight, intellectual property, text/figure overlap handling, post-publication integrity."
+    },
+    "ICMJE": {
+      "name": "ICMJE Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals",
+      "scope": "Authorship criteria, COI disclosure, clinical trial registration, protection of research participants, privacy/de-identification, AI-assisted technology disclosure."
+    },
+    "HELSINKI": {
+      "name": "WMA Declaration of Helsinki",
+      "scope": "Ethical principles for medical research involving human participants, independent ethics committee approval, informed consent, risk-benefit proportionality."
+    },
+    "ARRIVE": {
+      "name": "ARRIVE 2.0 Guidelines (Animal Research: Reporting of In Vivo Experiments)",
+      "scope": "IACUC/ethics approval, species/strain/sex/number, housing, anesthesia, analgesia, humane endpoints, and euthanasia reporting."
+    },
+    "CONSORT": {
+      "name": "CONSORT Statement (Consolidated Standards of Reporting Trials)",
+      "scope": "Randomized controlled trial registration, allocation, blinding, participant flow, primary outcomes, harms."
+    },
+    "PRISMA": {
+      "name": "PRISMA 2020 Statement",
+      "scope": "Systematic reviews and meta-analyses: protocol registration, search strategy, eligibility, screening, risk of bias."
+    },
+    "STROBE": {
+      "name": "STROBE Statement",
+      "scope": "Observational epidemiological studies (cohort, case-control, cross-sectional): setting, eligibility, confounding, missing data."
+    },
+    "TRIPOD": {
+      "name": "TRIPOD / TRIPOD+AI Statement",
+      "scope": "Clinical prediction models and medical AI: dataset provenance, splitting, leakage prevention, calibration, fairness, code/model availability."
+    },
+    "HIPAA_DEID": {
+      "name": "HIPAA Safe Harbor & GDPR Pseudonymization Principles (Reference De-identification Checklist)",
+      "scope": "Removal of direct/quasi-identifiers (names, contact info, MRNs, SSNs/national IDs, exact dates of birth, geographic subdivisions) from research datasets and case reports."
+    },
+    "CREDIT": {
+      "name": "CRediT (Contributor Roles Taxonomy, ANSI/NISO Z39.104)",
+      "scope": "Transparent attribution of individual author contributions."
+    },
+    "NSFC_INTEGRITY": {
+      "name": "NSFC & MOST Scientific Research Integrity Norms (China)",
+      "scope": "Funding acknowledgment consistency, truthful authorship, ethics review documentation, prevention of duplicate publication and unattributed reuse."
+    },
+    "CC_SPDX": {
+      "name": "Creative Commons & SPDX Open Licensing Standards",
+      "scope": "Clear license attribution for reused figures, tables, datasets, and source code repositories."
+    }
+  },
+  "verdict_taxonomy": {
+    "verified_norm_violation": {
+      "label_zh": "确证合规违规/实质冲突",
+      "definition": "Directly proven by verifiable evidence inside the provided input corpus (e.g., unredacted patient PII in a dataset, contradictory COI vs funding statements, placeholder repository URL contradicting an availability claim, orphan in-text citation absent from references, verbatim unattributed duplicate text block, or violation of an explicitly provided submission guide rule)."
+    },
+    "missing_mandatory_disclosure": {
+      "label_zh": "强制性声明缺失",
+      "definition": "Study-type applicability trigger is demonstrably present in the corpus AND full-corpus scan confirms the required disclosure (e.g., IRB approval, informed consent, IACUC approval, trial registration, COI, funding, data/code availability) is [NOT_REPORTED]."
+    },
+    "ambiguous_needs_author_clarification": {
+      "label_zh": "证据不足/待作者复核",
+      "definition": "Potential compliance risk or incomplete information that cannot be conclusively classified as a violation from the local files alone (e.g., external bibliographic verification requiring network lookup, unclear originality of a figure, 'data available upon reasonable request' without access governance, or missing target journal guidelines)."
+    },
+    "not_applicable_to_study_type": {
+      "label_zh": "研究类型不适用",
+      "definition": "Domain check does not apply to this study's verified methodology (e.g., pure mathematics, theoretical CS, or purely synthetic numerical proofs do not require human IRB, clinical trial registration, animal IACUC, or biosafety oversight)."
+    },
+    "compliant_practice": {
+      "label_zh": "合规已核验",
+      "definition": "Applicable compliance domain where required disclosures, attributions, or formatting constraints are verified as present and internally consistent with exact source locators."
+    }
+  },
+  "severity_levels": {
+    "critical_blocker": {
+      "rank": 1,
+      "label_zh": "红线阻断 (Critical Blocker)",
+      "action": "Must resolve before submission, sharing, or publication; poses immediate ethical, legal, privacy, or integrity risk."
+    },
+    "major_disclosure_gap": {
+      "rank": 2,
+      "label_zh": "重大规范缺口 (Major Disclosure Gap)",
+      "action": "Must add, reconcile, or verify prior to formal submission or peer review."
+    },
+    "minor_norm": {
+      "rank": 3,
+      "label_zh": "一般规范问题 (Minor Norm Issue)",
+      "action": "Should fix during pre-submission copyediting and reference/declaration verification."
+    },
+    "advisory": {
+      "rank": 4,
+      "label_zh": "建议性意见/待复核 (Advisory / Verification Needed)",
+      "action": "Recommended best practice or item requiring author confirmation or external lookup; NOT a proven violation."
+    },
+    "compliant": {
+      "rank": 5,
+      "label_zh": "合规通过 (Compliant)",
+      "action": "Verified present and consistent; no remediation needed."
+    },
+    "not_applicable": {
+      "rank": 6,
+      "label_zh": "不适用 (Not Applicable)",
+      "action": "Exempt due to verified study methodology; do not demand irrelevant approvals."
+    }
+  },
+  "honesty_markers": [
+    "[NOT_REPORTED]",
+    "[NOT_APPLICABLE]",
+    "[UNREADABLE_OR_SCANNED]",
+    "[MISSING_IN_SOURCE]",
+    "[UNVERIFIED_EXTERNAL_LOOKUP_REQUIRED]",
+    "[NEEDS_AUTHOR_CLARIFICATION]"
+  ],
+  "study_domains": {
+    "human_subjects": {
+      "description": "Involves human participants, patients, clinical records, surveys, interviews, crowdsourced human annotators, or human biological specimens.",
+      "strong_triggers": [
+        "\\bpatients?\\s+(were|aged|enrolled|recruited|diagnosed|treated|admitted|underwent|included|consented)\\b",
+        "\\b(enrolled|recruited)\\s+\\d+\\s+(patients?|participants?|subjects?|volunteers?|respondents?|students?|individuals?)\\b",
+        "\\b(n\\s*=\\s*\\d+)\\s*(patients?|participants?|subjects?|volunteers?|respondents?)\\b",
+        "\\bclinical\\s+(cohort|records?|study|data|samples?|specimens?|biopsy|cases?)\\b",
+        "\\belectronic\\s+health\\s+records?\\b|\\bEHR\\b|\\bEMR\\b",
+        "\\bhuman\\s+(participants?|subjects?|volunteers?|tissue|blood|serum|biobank|embryo|organoid)\\b",
+        "\\b(questionnaire|survey|semi-structured\\s+interview|focus\\s+group|user\\s+study)\\b.{0,50}\\b(participants?|respondents?|subjects?|n\\s*=\\s*\\d+)\\b",
+        "\\b(retrospective|prospective)\\s+(cohort|study|analysis)\\b.{0,60}\\b(patients?|hospital|clinic|medical\\s+center)\\b",
+        "(?:纳入|招募|收集|随访).{0,15}(?:例患者|名受试者|名志愿者|名参与者|临床病例|问卷|访谈)",
+        "(?:患者|受试者|临床病例).{0,20}(?:年龄|性别|住院|门诊|知情同意|伦理)",
+        "\\bmedical\\s+record\\s+number\\b|\\bpatient[_\\s-]?id\\b|\\bpatient[_\\s-]?name\\b"
+      ],
+      "weak_triggers": [
+        "\\bparticipants?\\b",
+        "\\bpatients?\\b",
+        "\\brespondents?\\b",
+        "\\bhospital\\b",
+        "\\bclinic\\b",
+        "\\binformed\\s+consent\\b",
+        "\\bIRB\\b",
+        "\\bethics\\s+committee\\b",
+        "患者",
+        "受试者"
+      ],
+      "exclusion_contexts": [
+        "\\bpatient\\s+(waiting|scheduling)\\s+(toy|synthetic|hypothetical|simulated)\\b",
+        "\\bfor\\s+example,?\\s+patients\\b",
+        "\\bmotivated\\s+by\\b.{0,40}\\bpatients?\\b"
+      ]
+    },
+    "clinical_trial": {
+      "description": "Prospective interventional study assigning human participants to health-related interventions (RCT, phase I-IV trial).",
+      "strong_triggers": [
+        "\\brandomized\\s+controlled\\s+trial\\b|\\brandomised\\s+controlled\\s+trial\\b",
+        "\\b(double|single|triple)-blind\\s+(randomized|randomised|placebo-controlled|clinical)\\s+trial\\b",
+        "\\bphase\\s+(I|II|III|IV|1|2|3|4)\\s+(clinical\\s+)?trial\\b",
+        "\\bpatients?\\s+were\\s+random(ly|ized|ised)\\s+(assigned|allocated)\\b",
+        "\\binterventional\\s+clinical\\s+study\\b",
+        "随机对照试验|临床试验.{0,15}(?:随机分组|双盲|干预组|对照组|受试者)"
+      ]
+    },
+    "animal_research": {
+      "description": "In vivo or ex vivo vertebrate/cephalopod animal experiments.",
+      "strong_triggers": [
+        "\\b(C57BL/6|BALB/c|Sprague[- ]Dawley|Wistar|nude\\s+mice|knockout\\s+mice|transgenic\\s+mice)\\b",
+        "\\b(mice|rats?|rabbits?|zebrafish|macaques?|primates?|porcine|canine|feline)\\s+(were\\s+)?(housed|anesthetized|anaesthetised|euthanized|sacrificed|injected|inoculated|implanted|fed|purchased|obtained|kept)\\b",
+        "\\b\\d+\\s+(male|female|adult|week-old)?\\s*(mice|rats?|rabbits?|zebrafish|pigs|monkeys)\\b",
+        "\\bxenograft\\b|\\bmouse\\s+model\\b|\\brat\\s+model\\b|\\banimal\\s+(experiment|model|protocol|welfare|facility)\\b",
+        "\\bIACUC\\b|\\bARRIVE\\b",
+        "(?:实验动物|小鼠|大鼠|家兔|斑马鱼|裸鼠).{0,20}(?:饲养|麻醉|安乐死|处死|注射|造模|分组|伦理)"
+      ],
+      "false_positive_exclusions": [
+        "\\bmouse\\s+(cursor|click|pointer|wheel|drag|hover|movement|tracking\\s+on\\s+screen)\\b",
+        "\\bcomputer\\s+mouse\\b",
+        "\\bant\\s+colony\\b",
+        "\\bwhale\\s+optimization\\b",
+        "\\bcuckoo\\s+search\\b",
+        "\\bgrey\\s+wolf\\s+optimizer\\b",
+        "\\bbat\\s+algorithm\\b",
+        "\\bcat\\s+command\\b"
+      ]
+    },
+    "biosafety_dual_use": {
+      "description": "Pathogens, BSL-2/3/4 containment, select agents, gain-of-function, hazardous biological/chemical agents, or dual-use cyber/weaponization research.",
+      "strong_triggers": [
+        "\\bBSL-[234]\\b|\\bbiosafety\\s+level\\s+[234]\\b",
+        "\\bgain[- ]of[- ]function\\b|\\benhanced\\s+potential\\s+pandemic\\s+pathogen\\b",
+        "\\bselect\\s+agents?\\b|\\bdual[- ]use\\s+research\\s+of\\s+concern\\b|\\bDURC\\b",
+        "\\b(Ebola|Marburg|Bacillus\\s+anthracis|Yersinia\\s+pestis|SARS-CoV-2\\s+live\\s+virus|H5N1\\s+transmission)\\b",
+        "生物安全[二三四234]级|高致病性病原|两用研究|功能获得性实验"
+      ]
+    },
+    "empirical_data_code": {
+      "description": "Uses empirical datasets, computational experiments, software implementations, statistical benchmarks, or ML models.",
+      "strong_triggers": [
+        "\\b(dataset|benchmark|training\\s+set|test\\s+set|hyperparameters?|source\\s+code|repository|implementation|experiment(al)?\\s+results?|ablation\\s+study)\\b",
+        "\\b(github\\.com|gitlab\\.com|zenodo\\.org|huggingface\\.co|osf\\.io|figshare\\.com|dryad)\\b",
+        "\\b(PyTorch|TensorFlow|scikit-learn|R\\s+package|SPSS|Stata|MATLAB|Python\\s+3)\\b",
+        "数据集|实验结果|源代码|代码仓库|消融实验|统计分析|机器学习"
+      ]
+    },
+    "pure_theory_or_simulation": {
+      "description": "Pure mathematics, formal logic, theoretical computer science, or purely analytical/synthetic derivations with NO human, clinical, animal, or biosafety triggers.",
+      "positive_indicators": [
+        "\\b(Theorem|Lemma|Proposition|Corollary|Proof\\.|Q\\.E\\.D\\.|\\bwe\\s+prove\\s+that\\b|asymptotic\\s+bound|lower\\s+bound|upper\\s+bound|NP-hard|Banach\\s+space|Hilbert\\s+space|measure\\s+space)\\b",
+        "定理|引理|命题|推论|证明如下|渐近界|理论分析"
+      ]
+    },
+    "third_party_figures": {
+      "description": "Figures, tables, or visual assets explicitly stating third-party provenance or adaptation.",
+      "strong_triggers": [
+        "\\b(adapted|reproduced|reprinted|modified|redrawn|taken|borrowed|derived)\\s+from\\b",
+        "\\bcourtesy\\s+of\\b",
+        "\\bcopyright\\s+\\(?c\\)?\\b|\\u00a9",
+        "改编自|引自|转载自|修改自|图片来源|经许可使用"
+      ]
+    }
+  },
+  "disclosure_patterns": {
+    "irb_ethics": [
+      "\\b(IRB|Institutional\\s+Review\\s+Board|Ethics\\s+Committee|Research\\s+Ethics\\s+Board|IEC|ERB|REC)\\b.{0,120}\\b(approv|exempt|waiv|protocol|number|no\\.|#|ID|ref)",
+      "\\b(approved|reviewed|exempted)\\s+by\\s+(the\\s+)?[A-Za-z0-9\\s,&-]{3,80}(Ethics\\s+Committee|Institutional\\s+Review\\s+Board|IRB|Review\\s+Board)\\b",
+      "\\bDeclaration\\s+of\\s+Helsinki\\b",
+      "(?:通过|获得|经).{0,25}(?:伦理委员会|机构审查委员会|医学伦理).{0,30}(?:批准|审查|通过|批件|编号|豁免)|(?:伦理委员会|机构审查委员会|医学伦理).{0,40}(?:批准|审查通过|批件|编号|豁免)"
+    ],
+    "informed_consent": [
+      "\\b(written|verbal|electronic|signed)?\\s*informed\\s+consent\\s+(was\\s+)?(obtained|provided|collected|signed|waived)\\b",
+      "\\bconsent\\s+(was\\s+)?(waived|exempted)\\s+(by|due\\s+to|because)\\b",
+      "\\bparticipants?\\s+(provided|gave|signed)\\s+(written\\s+)?(informed\\s+)?consent\\b",
+      "(?:签署|取得|获得|免除|豁免).{0,15}知情同意|知情同意.{0,25}(?:签署|取得|获得|免除|豁免)"
+    ],
+    "clinical_trial_id": [
+      "\\bNCT\\d{8}\\b",
+      "\\bChiCTR[-A-Za-z0-9]{6,20}\\b",
+      "\\bISRCTN\\d{8}\\b",
+      "\\bACTRN\\d{14}\\b",
+      "\\bEudraCT\\s*\\d{4}-\\d{6}-\\d{2}\\b",
+      "\\bCTRI/\\d{4}/\\d{2}/\\d{5,7}\\b",
+      "\\bUMIN\\d{9}\\b",
+      "\\bDRKS\\d{8}\\b",
+      "\\bPROSPERO\\s*(CRD\\d{11})\\b"
+    ],
+    "iacuc_animal": [
+      "\\b(IACUC|Institutional\\s+Animal\\s+Care|Animal\\s+Ethics\\s+Committee|Animal\\s+Welfare\\s+Committee|Animal\\s+Care\\s+and\\s+Use)\\b",
+      "\\bARRIVE\\s+(2\\.0\\s+)?guidelines?\\b",
+      "(?:实验动物伦理|动物实验伦理|动物福利委员会).{0,35}(?:批准|审查|编号|规范)"
+    ],
+    "biosafety": [
+      "\\b(IBC|Institutional\\s+Biosafety\\s+Committee|biosafety\\s+approval|biosafety\\s+protocol|BSL-[234]\\s+containment\\s+facility)\\b",
+      "生物安全委员会|生物安全审批|生物安全防护规范"
+    ],
+    "coi_declaration": [
+      "\\b(competing\\s+interests?|conflicts?\\s+of\\s+interest|declaration\\s+of\\s+(competing\\s+)?interests?|financial\\s+disclosures?)\\b",
+      "利益冲突(?:声明)?|竞争性利益"
+    ],
+    "funding_declaration": [
+      "\\b(funding|funded\\s+by|supported\\s+by|grant\\s+(no\\.|number|#)|financial\\s+support|acknowledg(e)?ments?)\\b",
+      "基金资助|资助项目|项目编号|国家自然科学基金|致谢"
+    ],
+    "data_code_availability": [
+      "\\b(data\\s+availability|code\\s+availability|data\\s+and\\s+code\\s+availability|availability\\s+of\\s+data|software\\s+availability|reproducibility\\s+statement)\\b",
+      "数据可用性|代码可用性|数据与代码开源|开源地址"
+    ],
+    "authorship_credit": [
+      "\\b(author\\s+contributions?|CRediT|conceptualization|methodology|formal\\s+analysis|writing\\s*[-–—]\\s*original\\s+draft)\\b",
+      "作者贡献|贡献声明"
+    ],
+    "ai_usage_disclosure": [
+      "\\b(generative\\s+AI|AI[- ]assisted|large\\s+language\\s+models?|ChatGPT|Claude|GPT-4|Copilot)\\b.{0,90}\\b(disclos|used\\s+for|language\\s+editing|proofreading|not\\s+used|no\\s+AI)\\b",
+      "人工智能(?:辅助)?(?:工具)?(?:使用)?声明|生成式\\s*AI\\s*声明"
+    ],
+    "deidentification": [
+      "\\b(de-?identified|anonymized|anonymised|pseudonymized|HIPAA\\s+Safe\\s+Harbor|personally\\s+identifiable\\s+information\\s+removed)\\b",
+      "去标识化|匿名化|脱敏处理"
+    ]
+  },
+  "anti_defamation_rules": {
+    "accusation_patterns": [
+      "\\b(committed|guilty\\s+of|clear|blatant|confirmed|deliberate|intentional)\\s+(plagiarism|academic\\s+misconduct|scientific\\s+misconduct|data\\s+fabrication|data\\s+falsification|fraud|research\\s+misconduct)\\b",
+      "\\b(is|constitutes|represents)\\s+(plagiarism|data\\s+fabrication|data\\s+falsification|scientific\\s+fraud|academic\\s+misconduct)\\b",
+      "\\b(fabricated|falsified|forged|faked)\\s+(the\\s+)?(data|results?|experiments?|figures?|citations?|references?)\\b",
+      "\\bplagiarized\\s+(from|text|content|work)\\b",
+      "(?:构成|属于|确认为|存在明显)(?:抄袭|剽窃|学术不端|数据造假|伪造数据|篡改数据|科研欺诈)",
+      "(?:作者)?(?:伪造了|篡改了|编造了)(?:实验数据|研究结果|图表|数据)"
+    ],
+    "safe_negation_context": [
+      "\\b(no\\s+evidence\\s+of|not\\s+accusing|cannot\\s+conclude|does\\s+not\\s+prove|do\\s+not\\s+claim|without\\s+alleging|not\\s+classified\\s+as)\\b",
+      "(?:不构成|不能认定为|无证据表明|并非指控|不判定为|不足以认定)"
+    ],
+    "theory_false_demand_patterns": [
+      "\\b(missing|lacks?|must\\s+obtain|requires?|failed\\s+to\\s+provide)\\s+(an?\\s+)?(IRB|ethics\\s+committee|ethical|informed\\s+consent|IACUC|animal\\s+ethics)\\s+(approval|clearance|review|statement|number|protocol)\\b",
+      "(?:缺少|缺失|未提供|必须补充)(?:伦理审查|IRB|知情同意|动物伦理|IACUC)(?:批准|批件|声明|编号)"
+    ]
+  },
+  "placeholder_patterns": [
+    "\\bTODO\\b",
+    "\\bTBD\\b",
+    "\\bFIXME\\b",
+    "\\bXXX+\\b",
+    "\\[\\s*(INSERT|ADD|FILL|CITATION\\s+NEEDED|REF|CITE|ANONYMIZED|IRB\\s+NUMBER|GRANT\\s+NUMBER|LINK|URL)\\b[^\\]]*\\]",
+    "https?://(?:www\\.)?github\\.com/(?:user|username|your-?name|author|anon|anonymous|xxx+|org|example)/(?:repo|repository|project|xxx+|your-?repo)\\b",
+    "https?://(?:www\\.)?example\\.(?:com|org|edu)\\b",
+    "\\b10\\.XXXX/[A-Za-z0-9._-]+\\b",
+    "待补充|待填写|此处插入|待核实编号"
+  ],
+  "commercial_sponsor_keywords": [
+    "\\b(Pharma|Pharmaceuticals?|Therapeutics|Biotech|Biosciences|Inc\\.|Corp\\.|Corporation|Ltd\\.|LLC|GmbH|Co\\.,\\s*Ltd\\.|Diagnostics|MedTech|Novartis|Pfizer|Roche|Merck|AstraZeneca|Sanofi|Eli\\s+Lilly|Johnson\\s*&\\s*Johnson|Google|Meta|Microsoft|Amazon|OpenAI|NVIDIA|ByteDance|Tencent|Alibaba|Huawei)\\b",
+    "有限公司|股份有限公司|医药科技|生物科技|制药"
+  ]
+}
