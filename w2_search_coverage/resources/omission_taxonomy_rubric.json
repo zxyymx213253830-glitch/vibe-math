@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0.0",
+  "name": "search_coverage_omission_taxonomy_rubric",
+  "description": "Reusable taxonomy of literature-retrieval blind spots, multi-tier reference matching rules, PRESS 2015 peer-review-of-search criteria, supplementary stopping rules, and anti-fabrication honesty tags.",
+  "matching_tiers": [
+    {
+      "tier": 1,
+      "code": "HIT_EXACT_ID",
+      "rule": "Exact match on canonicalized persistent identifier (DOI, PMID, PMCID, arXiv ID, or explicit corpus record_id) after normalization.",
+      "confidence": "deterministic",
+      "conflict_guard": "If two records share a canonical ID but have normalized title similarity < 0.65, flag as CONFLICT_ID and route to manual adjudication."
+    },
+    {
+      "tier": 2,
+      "code": "HIT_FUZZY_TITLE_AUTHOR_YEAR",
+      "rule": "Normalized title similarity (weighted SequenceMatcher + token Jaccard) >= 0.88 AND compatible publication year (abs(diff) <= 1 or one missing) AND compatible first-author surname (exact or prefix match when both present).",
+      "confidence": "high_heuristic_requires_audit_sample",
+      "borderline_band": {
+        "min_similarity": 0.75,
+        "max_similarity": 0.88,
+        "status": "NEEDS_ADJUDICATION"
+      }
+    },
+    {
+      "tier": 3,
+      "code": "MANUAL_ADJUDICATION",
+      "rule": "Human or explicit input adjudication verdict for borderline title similarity, translated titles, errata/preprint-to-published pairs, or identifier conflicts.",
+      "confidence": "adjudicated"
+    }
+  ],
+  "denominator_policy": {
+    "anti_circular_rule": "The recall denominator MUST come from an external, pre-specified, version-frozen reference/seed set. NEVER construct a recall denominator from retrieved hits themselves.",
+    "no_silent_drop_rule": "Every record in the frozen reference set must remain in the per-item hit/miss ledger. Retracted, withdrawn, or inaccessible records are flagged and reported in both eligible_reference_recall and all_reference_recall.",
+    "missing_seed_fallback": "If no gold/seed reference set is provided in /input/, set coverage_rate and omission_rate to '[NOT_REPORTED: no_gold_seed_set]' and perform a structural PRESS search audit + database overlap analysis without inventing recall numbers."
+  },
+  "omission_taxonomy": [
+    {
+      "code": "MISSING_SYNONYM",
+      "label_zh": "查询词未覆盖同义表达/主题词/跨语种术语",
+      "label_en": "Missing Synonym, MeSH/Controlled Vocabulary, Abbreviation, or Cross-Lingual Term",
+      "mechanical_proof_criterion": "Paper fails term match across all available text fields; discriminating keywords/phrases present in the missed paper's title, keywords, MeSH, or abstract are absent from the failing query concept block.",
+      "typical_remediation": "Add verified synonyms, acronyms, spelling variants (US/UK), wildcards (*), or controlled vocabulary (MeSH/Emtree) terms via OR inside the failing concept block."
+    },
+    {
+      "code": "OVER_RESTRICTIVE_AND",
+      "label_zh": "布尔 AND 组合过严（概念块过多）",
+      "label_en": "Over-Restrictive Boolean AND Conjunction",
+      "mechanical_proof_criterion": "Paper matches at least one top-level AND concept block of the query AST, but fails one or more additional AND blocks that overly narrow methodology, population, or outcome.",
+      "typical_remediation": "Relax non-essential AND blocks, merge overly granular concept facets, or expand the failing block with broader parent terms."
+    },
+    {
+      "code": "NOT_EXCLUSION_COLLATERAL",
+      "label_zh": "布尔 NOT 排除词误伤",
+      "label_en": "Collateral Exclusion by Boolean NOT Clause",
+      "mechanical_proof_criterion": "Counterfactual AST evaluation removing NOT subtrees flips the missed paper from miss to hit; the exact matching exclusion token in the paper is recorded.",
+      "typical_remediation": "Remove overly broad NOT terms (e.g., NOT animal, NOT review) or restrict NOT to document-type/subject-heading fields rather than free text."
+    },
+    {
+      "code": "FIELD_SCOPE_TOO_NARROW",
+      "label_zh": "检索字段限制过窄",
+      "label_en": "Search Field Scope Too Narrow (e.g., Title-Only)",
+      "mechanical_proof_criterion": "Counterfactual AST evaluation widening field qualifiers (e.g., TI: -> TI+AB+KW+FT) flips the missed paper from miss to hit; exact field(s) containing the matching terms are logged.",
+      "typical_remediation": "Widen field qualifiers from title-only (TI:) to title+abstract+keywords (TIAB:/KW:) or full text where supported."
+    },
+    {
+      "code": "DATE_FILTER_CUTOFF",
+      "label_zh": "时间窗截断",
+      "label_en": "Publication Date / Year Window Cutoff",
+      "mechanical_proof_criterion": "Paper's publication year falls outside the query's date window (date_from..date_to or PY: clause) AND lifting the date filter flips the paper to hit (or paper is explicitly outside window).",
+      "typical_remediation": "Extend the query date range (accounting for online-first vs print-year lag) or explicitly document the scope cutoff as an intentional eligibility boundary."
+    },
+    {
+      "code": "DATABASE_INDEX_GAP",
+      "label_zh": "来源库未收录/索引覆盖缺口",
+      "label_en": "Database / Index Coverage Gap",
+      "mechanical_proof_criterion": "Paper's provenance source(s)/venue/preprint server are absent from all queried databases or local source snapshots.",
+      "typical_remediation": "Add complementary databases (e.g., IEEE Xplore, Scopus, WoS, EuropePMC, Crossref, arXiv, CNKI) or run backward/forward citation snowballing on the retained reference graph; mark unexecuted live queries [NOT_EXECUTED_OFFLINE]."
+    },
+    {
+      "code": "IDENTIFIER_OR_METADATA_ANOMALY",
+      "label_zh": "记录本身标识异常或元数据残缺",
+      "label_en": "Identifier Conflict, Malformed ID, or Missing Metadata",
+      "mechanical_proof_criterion": "Record has malformed/missing DOI, conflicting DOI-to-title mapping, OCR/encoding distortion, or missing abstract/keywords preventing deterministic indexing or matching.",
+      "typical_remediation": "Repair or normalize canonical identifiers via cross-checking title+author+year, log in manual adjudication queue, and preserve raw provenance."
+    },
+    {
+      "code": "LANGUAGE_OR_PREPRINT_GAP",
+      "label_zh": "语种或预印本/非传统出版物过滤",
+      "label_en": "Language Restriction or Preprint / Conference Exclusion",
+      "mechanical_proof_criterion": "Paper language (e.g., zh, de, fr) or publication venue type (preprint, conference proceeding, thesis, grey literature) is excluded by query language/preprint filter.",
+      "typical_remediation": "Remove language-only filters or add cross-lingual terms and preprint/conference sources."
+    },
+    {
+      "code": "DOCUMENT_TYPE_OR_ACCESS_FILTER",
+      "label_zh": "文献类型或获取权限过滤",
+      "label_en": "Document Type or Open-Access / Full-Text Filter Exclusion",
+      "mechanical_proof_criterion": "Paper's document type (e.g., letter, short communication, review, dataset) or access status (paywalled / non-OA) violates explicit query PT:/DT:/OA filters.",
+      "typical_remediation": "Broaden document-type filters and decouple search eligibility from immediate open-access full-text availability."
+    },
+    {
+      "code": "SOURCE_TIMEOUT_OR_IMPORT_STATE",
+      "label_zh": "来源接口超时、分页截断或本地增量导入未覆盖",
+      "label_en": "Source Timeout, Pagination Truncation, or Local Incremental Import Lag",
+      "mechanical_proof_criterion": "Source ingestion/import state log records timeout, partial/truncated harvest, pending batch, or failed import covering the missed paper's source or timeframe.",
+      "typical_remediation": "Re-run failed/truncated import batches when source access is available; document exact incomplete import state and mark unexecuted fetches [NOT_EXECUTED_OFFLINE]."
+    }
+  ],
+  "press_2015_checklist": [
+    {
+      "id": "PRESS-1",
+      "element": "Translation of the research question",
+      "check": "Does the query capture each core PICO/concept facet without conflating unrelated concepts or over-specifying outcomes?"
+    },
+    {
+      "id": "PRESS-2",
+      "element": "Boolean and proximity operators",
+      "check": "Are parentheses balanced, AND/OR precedence explicit, and risky free-text NOT clauses avoided?"
+    },
+    {
+      "id": "PRESS-3",
+      "element": "Subject headings (database-specific)",
+      "check": "Are controlled vocabulary terms (MeSH/Emtree) paired with free-text synonyms rather than relied upon exclusively?"
+    },
+    {
+      "id": "PRESS-4",
+      "element": "Text word searching (free text)",
+      "check": "Are synonyms, acronyms, spelling variants, phrase quotes, and prefix wildcards (*) appropriately covered and searched beyond Title-only?"
+    },
+    {
+      "id": "PRESS-5",
+      "element": "Spelling, syntax, and line numbers",
+      "check": "Are quotes closed, wildcards valid, field tags properly formatted, and zero dangling Boolean operators present?"
+    },
+    {
+      "id": "PRESS-6",
+      "element": "Limits and filters",
+      "check": "Are date ranges, language limits, document-type filters, and OA restrictions explicitly justified and checked for collateral seed loss?"
+    }
+  ],
+  "supplementary_stopping_rules": {
+    "anti_empty_spin_rule": "Every supplementary query or citation-snowball iteration must be evaluated by strict set difference (new_reference_hits = iter_hits - prior_cumulative_hits). If new_reference_hits == 0, flag EMPTY_SPIN_WARNING and never claim omission declined.",
+    "stop_conditions": [
+      {
+        "code": "STOP_SATURATED_LOCAL",
+        "trigger": "100% of locally reachable eligible reference papers are captured."
+      },
+      {
+        "code": "STOP_EXTERNAL_GAP_ONLY",
+        "trigger": "All remaining missed reference papers have structural/external causes (DATABASE_INDEX_GAP, SOURCE_TIMEOUT_OR_IMPORT_STATE, RETRACTED) not recoverable via local query edits."
+      },
+      {
+        "code": "STOP_DIMINISHING_RETURNS",
+        "trigger": "Marginal precision falls below 0.01 (NNR > 100 per new reference hit) OR 2 consecutive supplementary iterations yield 0 new reference hits."
+      }
+    ]
+  },
+  "sensitivity_precision_tradeoff": {
+    "recall_formula": "hits_in_frozen_reference_set / eligible_frozen_reference_set_size",
+    "omission_rate_formula": "1 - recall",
+    "seed_enrichment_precision_formula": "hits_in_frozen_reference_set / total_deduplicated_retrieved_candidates",
+    "nnr_formula": "total_deduplicated_retrieved_candidates / max(hits_in_frozen_reference_set, 1)",
+    "marginal_precision_formula": "new_reference_hits / max(new_candidates_added, 1)"
+  },
+  "honesty_tags": [
+    "[NOT_EXECUTED_OFFLINE]",
+    "[LOCAL_CORPUS_SIMULATION]",
+    "[LOCAL_SNAPSHOT_VERIFIED]",
+    "[LOCAL_REFERENCE_GRAPH_SNOWBALL]",
+    "[NOT_REPORTED: no_gold_seed_set]",
+    "[UNVERIFIED_EXTERNAL]",
+    "[NEEDS_ADJUDICATION]",
+    "[FLAGGED_RETRACTED]",
+    "[FULLTEXT_UNAVAILABLE]",
+    "[SOURCE_IMPORT_INCOMPLETE]"
+  ]
+}
