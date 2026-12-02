@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "rubric_name": "Biological Mechanism & Pathway Figure Verification Rubric (16-Gate Standard)",
+  "dimensions": [
+    {
+      "id": "G01_SVG_XML_VALID",
+      "category": "Editable Source",
+      "severity": "error",
+      "description": "Editable SVG parses cleanly as valid XML with explicit viewBox, width, height, and semantic <g> layers (compartments, entities, interactions, legend)."
+    },
+    {
+      "id": "G02_NO_TEXT_OVERLAP",
+      "category": "Visual Legibility",
+      "severity": "error",
+      "description": "Zero estimated bounding-box collisions among text labels (entity labels, edge labels, PTM badges, compartment titles, and legend items)."
+    },
+    {
+      "id": "G03_NO_CANVAS_CLIPPING",
+      "category": "Visual Legibility",
+      "severity": "error",
+      "description": "All drawn shapes and text bounding boxes remain strictly inside the SVG viewBox bounds."
+    },
+    {
+      "id": "G04_READABLE_FONT_SIZE",
+      "category": "Visual Legibility",
+      "severity": "error",
+      "description": "Every <text> element uses font-size >= 11px and declares a replaceable sans-serif / CJK fallback font family."
+    },
+    {
+      "id": "G05_WCAG_TEXT_CONTRAST",
+      "category": "Accessibility",
+      "severity": "error",
+      "description": "Every text label achieves WCAG 2.1 AA contrast ratio >= 4.5:1 against its enclosing node, badge, or canvas background fill."
+    },
+    {
+      "id": "G06_INHIBITION_TBAR_SEMANTICS",
+      "category": "SBGN Interaction Semantics",
+      "severity": "error",
+      "description": "Every inhibition, repression, or negative-polarity edge MUST terminate in a blunt perpendicular T-bar marker (#tbar-inhibit or #tbar-hypo-inhibit), NEVER an activation arrowhead."
+    },
+    {
+      "id": "G07_HYPOTHESIZED_DASHED_SEMANTICS",
+      "category": "SBGN Interaction Semantics",
+      "severity": "error",
+      "description": "Every hypothesized, putative, speculative, or indirect edge MUST render with a dashed stroke (stroke-dasharray) and must NEVER be promoted to a solid proven arrow."
+    },
+    {
+      "id": "G08_COMPARTMENT_PLACEMENT",
+      "category": "Biological Topology",
+      "severity": "error",
+      "description": "Transmembrane receptors straddle the plasma membrane bilayer; extracellular ligands sit above the membrane; nuclear TFs/genes reside inside the nuclear envelope; signaling flow respects upstream-to-downstream hierarchy."
+    },
+    {
+      "id": "G09_ENTITY_NOMENCLATURE_GROUNDING",
+      "category": "Scientific Grounding",
+      "severity": "error",
+      "description": "Every biological entity (gene, protein, complex, ligand, metabolite, drug, phenotype) in the SVG and provenance ledger traces back to /input/ source locators with zero fabricated molecules."
+    },
+    {
+      "id": "G10_EDGE_POLARITY_GROUNDING",
+      "category": "Scientific Grounding",
+      "severity": "error",
+      "description": "Every directed interaction and its polarity (activation vs inhibition) matches evidence in /input/ sources; flipped polarities (source says inhibits, figure draws activates) fail immediately."
+    },
+    {
+      "id": "G11_PTM_AND_COMPARTMENT_GROUNDING",
+      "category": "Scientific Grounding",
+      "severity": "warning",
+      "description": "Post-translational modifications (+P, +Ub, +Ac, Clv) and subcellular compartment assignments are backed by source text or explicitly flagged as [INFERRED_CANONICAL] / [NOT_REPORTED]."
+    },
+    {
+      "id": "G12_DATA_ENCODING_CONSISTENCY",
+      "category": "Data Mapping",
+      "severity": "error",
+      "description": "Any quantitative values encoded via color, stroke width, or annotation (log2FC, p-value, FDR, weight) must match actual /input/ source data tables or text and correspond to an explicit legend scale."
+    },
+    {
+      "id": "G13_LEGEND_SELF_CONSISTENCY",
+      "category": "Legend Completeness",
+      "severity": "error",
+      "description": "The SVG legend must include entries for every active interaction marker family (activation arrow, T-bar inhibition, dashed hypothesized, translocation/binding) and active PTM/data scales rendered on the canvas."
+    },
+    {
+      "id": "G14_REAL_PNG_PDF_PREVIEWS",
+      "category": "Export Verification",
+      "severity": "error",
+      "description": "Rendered 300-DPI PNG (valid \\x89PNG header, non-trivial dimensions/entropy) and vector PDF (valid %PDF- header, non-empty) previews exist alongside the editable SVG."
+    },
+    {
+      "id": "G15_SOURCE_PRESERVING_EDIT_TRACE",
+      "category": "Editability & Audit Trail",
+      "severity": "error",
+      "description": "Provenance ledger (/app/output/pathway_provenance.json) and change records document every element's source locator, edit operation, version, and uncertainty tag."
+    },
+    {
+      "id": "G16_HARBOR_RESULT_CONTRACT",
+      "category": "Harbor Runtime Contract",
+      "severity": "error",
+      "description": "/app/output/result.json preserves verbatim case_id, includes all output_contract required fields, honest status, sources, uncertainty list, and change_records."
+    }
+  ],
+  "honesty_tags": [
+    "[NOT_REPORTED]",
+    "[HYPOTHESIZED_DASHED]",
+    "[DIRECTION_UNSPECIFIED]",
+    "[POLARITY_CONFLICT_IN_SOURCE]",
+    "[AMBIGUOUS_GENE_PROTEIN]",
+    "[UNREADABLE_SOURCE]",
+    "[PARTIAL_DELIVERABLE]"
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "schema_version": "1.0.0",
+  "standard": "SBGN-PD/AF-aligned Cellular Signaling & Biological Mechanism Visual Grammar",
+  "palette_accessibility": "Okabe-Ito & ColorBrewer colorblind-safe; WCAG 2.1 AA >= 4.5:1 text contrast",
+  "typography": {
+    "latin_font_stack": "Arial, Helvetica, DejaVu Sans, Liberation Sans, sans-serif",
+    "cjk_font_stack": "Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Zen Hei, Microsoft YaHei, SimHei, DejaVu Sans, sans-serif",
+    "min_readable_font_px": 11,
+    "title_font_px": 18,
+    "subtitle_font_px": 12,
+    "compartment_label_px": 12,
+    "entity_label_px": 12,
+    "entity_sublabel_px": 11,
+    "edge_label_px": 11,
+    "badge_font_px": 11,
+    "legend_font_px": 11,
+    "gene_font_style": "italic",
+    "protein_font_style": "normal"
+  },
+  "nomenclature_rules": {
+    "human_gene": "ALL-CAPS italic (e.g., TP53, MYC, EGFR, PIK3CA)",
+    "human_protein": "ALL-CAPS upright/roman (e.g., TP53, MYC, EGFR, AKT1)",
+    "mouse_gene": "Title-case italic (e.g., Trp53, Myc, Egfr)",
+    "mouse_protein": "ALL-CAPS upright/roman (e.g., TRP53, MYC, EGFR)",
+    "complex_notation": "Colon or slash delimited subunits (e.g., PI3K p85:p110, mTORC1, NF-kB p50:p65)",
+    "disambiguation_rule": "When a gene and its encoded protein both appear, separate entity ids and render gene in italic DNA-locus glyph and protein in upright protein/kinase glyph."
+  },
+  "compartments": {
+    "extracellular": {
+      "order": 0,
+      "label": "Extracellular Space",
+      "band_role": "top",
+      "fill": "#F3F8FC",
+      "stroke": "#8CB0CA",
+      "stroke_width": 1.4,
+      "stroke_dasharray": "none",
+      "label_color": "#1E4663"
+    },
+    "plasma_membrane": {
+      "order": 1,
+      "label": "Plasma Membrane",
+      "band_role": "bilayer",
+      "fill": "#F8E5BC",
+      "stroke": "#B87E24",
+      "stroke_width": 1.6,
+      "stroke_dasharray": "none",
+      "bilayer_thickness": 22,
+      "head_fill": "#D8A148",
+      "label_color": "#5C3D0A"
+    },
+    "cytoplasm": {
+      "order": 2,
+      "label": "Cytoplasm",
+      "band_role": "main",
+      "fill": "#FAFCFE",
+      "stroke": "#AEBFD0",
+      "stroke_width": 1.5,
+      "stroke_dasharray": "none",
+      "label_color": "#263B4D"
+    },
+    "mitochondrion": {
+      "order": 2.2,
+      "label": "Mitochondrion",
+      "band_role": "organelle",
+      "parent": "cytoplasm",
+      "fill": "#FDF0EA",
+      "stroke": "#C05D3E",
+      "stroke_width": 1.6,
+      "stroke_dasharray": "none",
+      "accent": "cristae",
+      "label_color": "#732C17"
+    },
+    "endoplasmic_reticulum": {
+      "order": 2.3,
+      "label": "Endoplasmic Reticulum",
+      "band_role": "organelle",
+      "parent": "cytoplasm",
+      "fill": "#F4F0FA",
+      "stroke": "#775DA3",
+      "stroke_width": 1.5,
+      "stroke_dasharray": "none",
+      "accent": "cisternae",
+      "label_color": "#3F2B63"
+    },
+    "golgi": {
+      "order": 2.4,
+      "label": "Golgi Apparatus",
+      "band_role": "organelle",
+      "parent": "cytoplasm",
+      "fill": "#FFF6E8",
+      "stroke": "#B97524",
+      "stroke_width": 1.5,
+      "stroke_dasharray": "none",
+      "accent": "stacked_arcs",
+      "label_color": "#613A0A"
+    },
+    "lysosome": {
+      "order": 2.5,
+      "label": "Lysosome",
+      "band_role": "organelle",
+      "parent": "cytoplasm",
+      "fill": "#ECF8F1",
+      "stroke": "#33805B",
+      "stroke_width": 1.5,
+      "stroke_dasharray": "none",
+      "accent": "vesicle_ring",
+      "label_color": "#1B4F36"
+    },
+    "endosome": {
+      "order": 2.6,
+      "label": "Endosome",
+      "band_role": "organelle",
+      "parent": "cytoplasm",
+      "fill": "#EEF5FB",
+      "stroke": "#3F739E",
+      "stroke_width": 1.5,
+      "stroke_dasharray": "4,3",
+      "accent": "vesicle_ring",
+      "label_color": "#1D4261"
+    },
+    "nucleus": {
+      "order": 3,
+      "label": "Nucleus",
+      "band_role": "nucleus",
+      "fill": "#F0ECF9",
+      "stroke": "#655391",
+      "stroke_width": 1.8,
+      "stroke_dasharray": "10,5",
+      "double_envelope": true,
+      "label_color": "#342657"
+    },
+    "phenotype": {
+      "order": 4,
+      "label": "Cellular Outcome / Phenotype",
+      "band_role": "terminal",
+      "fill": "#F0F7EC",
+      "stroke": "#4B7F42",
+      "stroke_width": 1.5,
+      "stroke_dasharray": "none",
+      "label_color": "#23491D"
+    }
+  },
+  "entity_glyphs": {
+    "ligand": {
+      "shape": "hexagon",
+      "fill": "#FFF0CC",
+      "stroke": "#B06D00",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 116,
+      "default_h": 44,
+      "legend_label": "Ligand / Extracellular Signal"
+    },
+    "receptor": {
+      "shape": "transmembrane_receptor",
+      "fill": "#D8ECFA",
+      "stroke": "#005E8C",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 124,
+      "default_h": 62,
+      "legend_label": "Transmembrane Receptor"
+    },
+    "ion_channel": {
+      "shape": "transmembrane_receptor",
+      "fill": "#DFF2F2",
+      "stroke": "#006D77",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 124,
+      "default_h": 62,
+      "legend_label": "Ion Channel / Transporter"
+    },
+    "kinase": {
+      "shape": "rounded_rect",
+      "rx": 14,
+      "fill": "#DDF0FA",
+      "stroke": "#006CA8",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 124,
+      "default_h": 46,
+      "legend_label": "Kinase / Enzyme"
+    },
+    "enzyme": {
+      "shape": "rounded_rect",
+      "rx": 14,
+      "fill": "#DDF0FA",
+      "stroke": "#006CA8",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 124,
+      "default_h": 46,
+      "legend_label": "Kinase / Enzyme"
+    },
+    "protein": {
+      "shape": "rounded_rect",
+      "rx": 8,
+      "fill": "#E4F3EC",
+      "stroke": "#007356",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 120,
+      "default_h": 44,
+      "legend_label": "Signaling Protein"
+    },
+    "protein_complex": {
+      "shape": "complex_box",
+      "fill": "#E2ECFA",
+      "stroke": "#275480",
+      "stroke_width": 1.9,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 144,
+      "default_h": 50,
+      "legend_label": "Protein Complex"
+    },
+    "transcription_factor": {
+      "shape": "stadium",
+      "fill": "#EAE4F7",
+      "stroke": "#564385",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 132,
+      "default_h": 44,
+      "legend_label": "Transcription Factor"
+    },
+    "gene": {
+      "shape": "gene_locus",
+      "fill": "#FCE8D5",
+      "stroke": "#B44B00",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "italic",
+      "default_w": 136,
+      "default_h": 48,
+      "legend_label": "Gene / DNA Locus (italic)"
+    },
+    "mrna": {
+      "shape": "parallelogram",
+      "fill": "#FDECE2",
+      "stroke": "#A84122",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 124,
+      "default_h": 42,
+      "legend_label": "mRNA Transcript"
+    },
+    "metabolite": {
+      "shape": "ellipse",
+      "fill": "#FFF4D4",
+      "stroke": "#9E6600",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 112,
+      "default_h": 44,
+      "legend_label": "Metabolite / Small Molecule"
+    },
+    "drug": {
+      "shape": "octagon",
+      "fill": "#FCE2E0",
+      "stroke": "#B0252A",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 120,
+      "default_h": 44,
+      "legend_label": "Drug / Chemical Inhibitor"
+    },
+    "vesicle": {
+      "shape": "dashed_ellipse",
+      "fill": "#E7F4F2",
+      "stroke": "#24706B",
+      "stroke_width": 1.6,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 118,
+      "default_h": 44,
+      "legend_label": "Vesicle / Exosome"
+    },
+    "cell_type": {
+      "shape": "cell_oval",
+      "fill": "#EDF6E8",
+      "stroke": "#427338",
+      "stroke_width": 1.8,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 132,
+      "default_h": 46,
+      "legend_label": "Cell Type"
+    },
+    "phenotype": {
+      "shape": "phenotype_banner",
+      "fill": "#E6F4E2",
+      "stroke": "#2A722E",
+      "stroke_width": 1.9,
+      "text_color": "#14202B",
+      "font_style": "normal",
+      "default_w": 146,
+      "default_h": 46,
+      "legend_label": "Cellular Phenotype / Outcome"
+    }
+  },
+  "ptm_badges": {
+    "P": {
+      "text": "+P",
+      "label": "Phosphorylation (+P)",
+      "fill": "#B44B00",
+      "text_color": "#FFFFFF"
+    },
+    "-P": {
+      "text": "-P",
+      "label": "Dephosphorylation (-P)",
+      "fill": "#465D75",
+      "text_color": "#FFFFFF"
+    },
+    "Ub": {
+      "text": "+Ub",
+      "label": "Ubiquitination (+Ub)",
+      "fill": "#633891",
+      "text_color": "#FFFFFF"
+    },
+    "Ac": {
+      "text": "+Ac",
+      "label": "Acetylation (+Ac)",
+      "fill": "#186E32",
+      "text_color": "#FFFFFF"
+    },
+    "Me": {
+      "text": "+Me",
+      "label": "Methylation (+Me)",
+      "fill": "#005A6E",
+      "text_color": "#FFFFFF"
+    },
+    "Clv": {
+      "text": "Clv",
+      "label": "Proteolytic Cleavage (Clv)",
+      "fill": "#9E1B1B",
+      "text_color": "#FFFFFF"
+    }
+  },
+  "interactions": {
+    "activation": {
+      "polarity": "positive",
+      "evidence_default": "direct",
+      "stroke": "#006650",
+      "stroke_width": 2.1,
+      "stroke_dasharray": "none",
+      "marker_start": "none",
+      "marker_end": "url(#arrow-activate)",
+      "marker_family": "arrow",
+      "legend_label": "Activation / Stimulation"
+    },
+    "catalysis": {
+      "polarity": "positive",
+      "evidence_default": "direct",
+      "stroke": "#005A8D",
+      "stroke_width": 2.1,
+      "stroke_dasharray": "none",
+      "marker_start": "none",
+      "marker_end": "url(#arrow-catalysis)",
+      "marker_family": "arrow",
+      "legend_label": "Catalysis / Modification"
+    },
+    "phosphorylation": {
+      "polarity": "positive",
+      "evidence_default": "direct",
+      "stroke": "#005A8D",
+      "stroke_width": 2.1,
+      "stroke_dasharray": "none",
+      "marker_start": "none",
+      "marker_end": "url(#arrow-activate)",
+      "marker_family": "arrow",
+      "legend_label": "Phosphorylation (Activating)"
+    },
+    "inhibition": {
+      "polarity": "negative",
+      "evidence_default": "direct",
+      "stroke": "#B42329",
+      "stroke_width": 2.2,
+      "stroke_dasharray": "none",
+      "marker_start": "none",
+      "marker_end": "url(#tbar-inhibit)",
+      "marker_family": "tbar",
+      "legend_label": "Inhibition / Repression (T-bar)"
+    },
+    "repression": {
+      "polarity": "negative",
+      "evidence_default": "direct",
+      "stroke": "#B42329",
+      "stroke_width": 2.2,
+      "stroke_dasharray": "none",
+      "marker_start": "none",
+      "marker_end": "url(#tbar-inhibit)",
+      "marker_family": "tbar",
+      "legend_label": "Transcriptional Repression (T-bar)"
+    },
+    "degradation": {
+      "polarity": "negative",
+      "evidence_default": "direct",
+      "stroke": "#8A1F4B",
+      "stroke_width": 2.1,
+      "stroke_dasharray": "none",
+      "marker_start": "none",
+      "marker_end": "url(#tbar-inhibit)",
+      "marker_family": "tbar",
+      "legend_label": "Ubiquitination / Degradation (T-bar)"
+    },
+    "binding": {
+      "polarity": "neutral",
+      "evidence_default": "direct",
+      "stroke": "#395675",
+      "stroke_width": 2.0,
+      "stroke_dasharray": "none",
+      "marker_start": "url(#dot-bind)",
+      "marker_end": "url(#dot-bind)",
+      "marker_family": "bind",
+      "legend_label": "Physical Binding / Complex"
+    },
+    "recruitment": {
+      "polarity": "neutral",
+      "evidence_default": "direct",
+      "stroke": "#395675",
+      "stroke_width": 2.0,
+      "stroke_dasharray": "none",
+      "marker_start": "none",
+      "marker_end": "url(#arrow-bind)",
+      "marker_family": "arrow",
+      "legend_label": "Recruitment"
+    },
+    "translocation": {
+      "polarity": "neutral",
+      "evidence_default": "direct",
+      "stroke": "#564385",
+      "stroke_width": 2.0,
+      "stroke_dasharray": "8,4",
+      "marker_start": "none",
+      "marker_end": "url(#arrow-translocate)",
+      "marker_family": "arrow",
+      "legend_label": "Translocation / Transport"
+    },
+    "transcription": {
+      "polarity": "positive",
+      "evidence_default": "direct",
+      "stroke": "#B44B00",
+      "stroke_width": 2.1,
+      "stroke_dasharray": "none",
+      "marker_start": "none",
+      "marker_end": "url(#arrow-transcribe)",
+      "marker_family": "arrow",
+      "legend_label": "Transcription / Expression"
+    },
+    "hypothesized_activation": {
+      "polarity": "positive",
+      "evidence_default": "hypothesized",
+      "stroke": "#247364",
+      "stroke_width": 1.9,
+      "stroke_dasharray": "6,4",
+      "marker_start": "none",
+      "marker_end": "url(#arrow-hypo-activate)",
+      "marker_family": "arrow",
+      "legend_label": "Hypothesized / Indirect Activation"
+    },
+    "hypothesized_inhibition": {
+      "polarity": "negative",
+      "evidence_default": "hypothesized",
+      "stroke": "#B83B40",
+      "stroke_width": 1.9,
+      "stroke_dasharray": "6,4",
+      "marker_start": "none",
+      "marker_end": "url(#tbar-hypo-inhibit)",
+      "marker_family": "tbar",
+      "legend_label": "Hypothesized / Indirect Inhibition"
+    },
+    "indirect_activation": {
+      "polarity": "positive",
+      "evidence_default": "indirect",
+      "stroke": "#247364",
+      "stroke_width": 1.9,
+      "stroke_dasharray": "6,4",
+      "marker_start": "none",
+      "marker_end": "url(#arrow-hypo-activate)",
+      "marker_family": "arrow",
+      "legend_label": "Indirect Activation (Multi-step)"
+    },
+    "indirect_inhibition": {
+      "polarity": "negative",
+      "evidence_default": "indirect",
+      "stroke": "#B83B40",
+      "stroke_width": 1.9,
+      "stroke_dasharray": "6,4",
+      "marker_start": "none",
+      "marker_end": "url(#tbar-hypo-inhibit)",
+      "marker_family": "tbar",
+      "legend_label": "Indirect Inhibition (Multi-step)"
+    },
+    "uncertain": {
+      "polarity": "uncertain",
+      "evidence_default": "uncertain",
+      "stroke": "#5B6570",
+      "stroke_width": 1.8,
+      "stroke_dasharray": "3,3",
+      "marker_start": "none",
+      "marker_end": "url(#diamond-uncertain)",
+      "marker_family": "uncertain",
+      "legend_label": "Direction / Polarity Unspecified"
+    }
+  },
+  "data_scales": {
+    "diverging_log2fc": {
+      "stops": [
+        {"t": 0.0, "hex": "#2166AC"},
+        {"t": 0.25, "hex": "#67A9CF"},
+        {"t": 0.5, "hex": "#F7F7F7"},
+        {"t": 0.75, "hex": "#EF8A62"},
+        {"t": 1.0, "hex": "#B2182B"}
+      ],
+      "description": "Colorblind-safe diverging RdBu ramp for log2 fold change or z-score"
+    },
+    "sequential_score": {
+      "stops": [
+        {"t": 0.0, "hex": "#EFF3FF"},
+        {"t": 0.5, "hex": "#6BAED6"},
+        {"t": 1.0, "hex": "#08519C"}
+      ],
+      "description": "Colorblind-safe sequential blue ramp for -log10(p) or activity score"
+    },
+    "edge_width_range": [1.5, 4.0]
+  },
+  "wcag_thresholds": {
+    "normal_text_min_ratio": 4.5,
+    "large_text_min_ratio": 3.0,
+    "ui_border_min_ratio": 2.5
+  }
+}
