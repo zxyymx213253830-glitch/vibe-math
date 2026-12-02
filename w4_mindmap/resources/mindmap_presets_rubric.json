@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "description": "Reusable academic mindmap archetypes, structural grammar, epistemic & relation vocabularies, colorblind-safe WCAG palettes, and quality rubric.",
+  "archetypes": {
+    "single_paper": {
+      "name": "Single-Paper Reading Map",
+      "name_zh": "单篇论文精读导图",
+      "default_layout": "radial",
+      "recommended_depth": [3, 4],
+      "recommended_branches": [
+        {"category": "problem", "label_en": "Research Problem & Motivation", "label_zh": "研究问题与动机"},
+        {"category": "method", "label_en": "Method & Architecture", "label_zh": "核心方法与架构"},
+        {"category": "experiments", "label_en": "Experimental Setup & Data", "label_zh": "实验设计与数据"},
+        {"category": "evidence", "label_en": "Key Findings & Metrics", "label_zh": "关键结果与量化指标"},
+        {"category": "limitation", "label_en": "Limitations & Future Gaps", "label_zh": "局限性与研究空白"}
+      ],
+      "required_section_roles": ["methods", "results", "limitations"]
+    },
+    "literature_survey": {
+      "name": "Literature Survey Taxonomy Map",
+      "name_zh": "多文献综述分类导图",
+      "default_layout": "lr",
+      "recommended_depth": [3, 4],
+      "recommended_branches": [
+        {"category": "problem", "label_en": "Scope & Taxonomy Criteria", "label_zh": "综述范围与分类维度"},
+        {"category": "method", "label_en": "Methodological Families", "label_zh": "方法谱系与技术路线"},
+        {"category": "evidence", "label_en": "Cross-Study Comparisons", "label_zh": "跨文献性能对比"},
+        {"category": "conflict", "label_en": "Consensus & Conflicts", "label_zh": "共识、分歧与矛盾"},
+        {"category": "limitation", "label_en": "Open Problems & Gaps", "label_zh": "开放问题与研究空白"}
+      ],
+      "required_section_roles": ["related_work", "results", "limitations"]
+    },
+    "experiment_plan": {
+      "name": "Experimental & Research Proposal Map",
+      "name_zh": "实验设计与研究方案导图",
+      "default_layout": "lr",
+      "recommended_depth": [3, 4],
+      "recommended_branches": [
+        {"category": "problem", "label_en": "Objectives & Hypotheses", "label_zh": "研究目标与假设"},
+        {"category": "method", "label_en": "Variables, Controls & Baselines", "label_zh": "变量、对照与基线"},
+        {"category": "experiments", "label_en": "Execution Steps & Protocol", "label_zh": "实验步骤与流程"},
+        {"category": "evidence", "label_en": "Metrics & Stop/Go Criteria", "label_zh": "评价指标与判定标准"},
+        {"category": "risk", "label_en": "Risks & Mitigations", "label_zh": "风险识别与缓解方案"}
+      ],
+      "required_section_roles": ["methods", "experiments", "limitations"]
+    },
+    "project_plan": {
+      "name": "Project & Task Roadmap Map",
+      "name_zh": "项目推进与任务计划导图",
+      "default_layout": "lr",
+      "recommended_depth": [3, 4],
+      "recommended_branches": [
+        {"category": "problem", "label_en": "Goals & Scope", "label_zh": "项目目标与范围"},
+        {"category": "task", "label_en": "Milestones & Schedule", "label_zh": "里程碑与排期"},
+        {"category": "method", "label_en": "Workstreams & Deliverables", "label_zh": "工作包与交付物"},
+        {"category": "decision", "label_en": "Owners & Dependencies", "label_zh": "负责人与依赖关系"},
+        {"category": "risk", "label_en": "Risks & Contingencies", "label_zh": "风险与应急预案"}
+      ],
+      "required_section_roles": ["tasks_milestones", "limitations"]
+    },
+    "meeting_decisions": {
+      "name": "Meeting Minutes & Decision Map",
+      "name_zh": "会议纪要与决策导图",
+      "default_layout": "lr",
+      "recommended_depth": [3, 4],
+      "recommended_branches": [
+        {"category": "problem", "label_en": "Agenda Topics", "label_zh": "核心议题"},
+        {"category": "decision", "label_en": "Confirmed Decisions", "label_zh": "已达成决议"},
+        {"category": "conflict", "label_en": "Disagreements & Open Issues", "label_zh": "分歧与待决事项"},
+        {"category": "task", "label_en": "Action Items (Owner / Due)", "label_zh": "待办任务（责任人/截止日）"},
+        {"category": "risk", "label_en": "Blockers & Risks", "label_zh": "阻塞与风险"}
+      ],
+      "required_section_roles": ["decisions", "tasks_milestones"]
+    },
+    "concept_taxonomy": {
+      "name": "Knowledge System & Concept Map",
+      "name_zh": "知识体系与概念关系导图",
+      "default_layout": "radial",
+      "recommended_depth": [3, 4],
+      "recommended_branches": [
+        {"category": "concept", "label_en": "Foundational Definitions", "label_zh": "核心概念定义"},
+        {"category": "method", "label_en": "Sub-Concept Hierarchy", "label_zh": "概念分层与分类"},
+        {"category": "evidence", "label_en": "Empirical Anchor Cases", "label_zh": "关键实证与文献支撑"},
+        {"category": "limitation", "label_en": "Boundary Conditions & Open Debates", "label_zh": "边界条件与学术争议"}
+      ],
+      "required_section_roles": ["introduction", "methods"]
+    }
+  },
+  "structural_grammar": {
+    "ideal_depth_range": [3, 4],
+    "hard_max_depth": 5,
+    "ideal_root_branches": [3, 7],
+    "warning_root_branches": 10,
+    "hard_max_nodes_default": 80,
+    "scannability_limits": {
+      "en_words_warning": 16,
+      "en_words_error": 25,
+      "zh_chars_warning": 28,
+      "zh_chars_error": 45,
+      "rule": "Use crisp noun/verb phrases in node labels; put secondary context in 'note' and verbatim text in 'source_refs[].quote'."
+    },
+    "geometry_invariants": {
+      "pairwise_node_box_overlaps": 0,
+      "canvas_clipping_violations": 0,
+      "min_wcag_contrast_ratio": 4.5
+    }
+  },
+  "epistemic_taxonomy": {
+    "fact": "Directly stated finding, definition, quantitative result, task, or decision in source material.",
+    "summary": "Faithful synthesis or grouping across multiple sentences/paragraphs without adding unstated claims.",
+    "inference": "Explicitly reasoned link or implication grounded in cited source passages; must never masquerade as direct fact.",
+    "not_reported": "Information expected by the prompt or domain template that is absent from sources; label/note must carry [NOT_REPORTED] or [UNREADABLE].",
+    "conflict": "Contradiction or numerical divergence found across or within sources; must carry [CONFLICT] and cite both passages."
+  },
+  "cross_link_relations": [
+    "supports",
+    "causes",
+    "depends_on",
+    "contrasts_with",
+    "precedes",
+    "cites",
+    "conflicts_with",
+    "mitigates",
+    "refines",
+    "extends",
+    "part_of"
+  ],
+  "palettes": {
+    "okabe_ito": {
+      "root": {"fill": "#1B2A4A", "stroke": "#0F1A30", "text": "#FFFFFF"},
+      "branches": [
+        {"name": "Blue", "stroke": "#0072B2", "fill": "#EBF5FB", "text": "#0B2545"},
+        {"name": "Vermilion", "stroke": "#C84B11", "fill": "#FDF0EA", "text": "#3B1506"},
+        {"name": "BluishGreen", "stroke": "#007F5F", "fill": "#E8F7F2", "text": "#072E24"},
+        {"name": "ReddishPurple", "stroke": "#A83E79", "fill": "#FAEEF5", "text": "#3A1128"},
+        {"name": "Ochre", "stroke": "#9A6700", "fill": "#FDF6E7", "text": "#382400"},
+        {"name": "SkyTeal", "stroke": "#1B78A6", "fill": "#ECF6FB", "text": "#0A2A3B"}
+      ],
+      "special": {
+        "not_reported": {"stroke": "#B45309", "fill": "#FEF3C7", "text": "#451A03"},
+        "conflict": {"stroke": "#B91C1C", "fill": "#FEE2E2", "text": "#450A0A"}
+      }
+    },
+    "tol_muted": {
+      "root": {"fill": "#222255", "stroke": "#111133", "text": "#FFFFFF"},
+      "branches": [
+        {"name": "Indigo", "stroke": "#332288", "fill": "#EFEFF9", "text": "#1A1247"},
+        {"name": "Teal", "stroke": "#117733", "fill": "#EAF6EE", "text": "#093B19"},
+        {"name": "Wine", "stroke": "#882255", "fill": "#F8ECF2", "text": "#44112A"},
+        {"name": "Cyan", "stroke": "#2E7D9A", "fill": "#EAF5F9", "text": "#123847"},
+        {"name": "Olive", "stroke": "#777722", "fill": "#F7F7E8", "text": "#3A3A0E"},
+        {"name": "Purple", "stroke": "#7E4A96", "fill": "#F4EEF8", "text": "#371D44"}
+      ],
+      "special": {
+        "not_reported": {"stroke": "#B45309", "fill": "#FEF3C7", "text": "#451A03"},
+        "conflict": {"stroke": "#B91C1C", "fill": "#FEE2E2", "text": "#450A0A"}
+      }
+    }
+  },
+  "five_focus_rubric": [
+    {"key": "accurate_extraction", "zh": "抓得准", "check": "Core concepts, RQs, methods, metrics, conclusions, tasks, and risks captured; decorative boilerplate excluded."},
+    {"key": "clear_hierarchy", "zh": "理得清", "check": "Clean root, 3-4 level balanced depth, consistent sibling granularity, zero duplicate nodes or buried key results."},
+    {"key": "accurate_relations", "zh": "连得对", "check": "Parent-child hierarchy separated from typed cross-branch edges (causes/depends_on/contrasts_with/supports/conflicts_with/precedes/cites); zero unsupported links."},
+    {"key": "traceable_provenance", "zh": "证据可追溯", "check": "Every substantive node & cross-link maps to source_id, section_id, paragraph_id, page, verbatim quote, and explicit fact/summary/inference/not_reported/conflict tag."},
+    {"key": "practical_utility", "zh": "实际有用", "check": "Deliverables are directly editable in Markmap (.md), Mermaid (.mmd), XMind/MindNode/FreeMind (.opml), Inkscape/Figma (.svg), programmatic JSON (.json), and inspectable in PNG/PDF previews."}
+  ]
+}
