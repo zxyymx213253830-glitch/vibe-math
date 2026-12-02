@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Deterministic visual legibility, layout safety, speaker-note separation, and scientific grounding verification thresholds for academic paper-to-PPTX decks.",
+  "visual_legibility_gates": {
+    "min_title_font_pt": 22.0,
+    "min_body_font_pt": 14.0,
+    "min_caption_footer_font_pt": 9.5,
+    "max_english_words_per_slide_body": 75,
+    "warn_english_words_per_slide_body": 60,
+    "max_cjk_chars_per_slide_body": 140,
+    "warn_cjk_chars_per_slide_body": 110,
+    "max_bullets_per_slide": 6,
+    "max_bullet_chars_en": 160,
+    "max_bullet_chars_cjk": 65,
+    "max_title_chars_en": 115,
+    "max_title_chars_cjk": 42,
+    "max_box_overlap_ratio": 0.06,
+    "canvas_clip_tolerance_emu": 45720,
+    "min_preview_width_px": 640,
+    "min_preview_height_px": 360,
+    "max_single_image_coverage_without_text": 0.85
+  },
+  "speaker_notes_gates": {
+    "require_notes_every_slide": true,
+    "min_notes_words_en": 15,
+    "min_notes_chars_cjk": 25,
+    "max_slide_to_notes_jaccard": 0.72,
+    "require_non_verbatim_elaboration": true
+  },
+  "scientific_grounding_gates": {
+    "require_evidence_map_every_slide": true,
+    "require_verbatim_quote_verification": true,
+    "require_figure_table_id_verification": true,
+    "require_numeric_value_grounding": true,
+    "forbid_schematic_as_empirical_data": true,
+    "require_limitations_coverage": true,
+    "required_narrative_stages": [
+      "title",
+      "problem_or_motivation",
+      "method",
+      "results_or_evidence",
+      "limitations_or_takeaway"
+    ],
+    "allowed_honesty_tags": [
+      "[NOT_REPORTED]",
+      "[UNREADABLE_SOURCE]",
+      "[IMAGE_FORMULA]",
+      "[SCHEMATIC_ONLY]",
+      "[FIGURE_EXTRACTION_UNAVAILABLE]",
+      "[OCR_ESTIMATED]",
+      "[FONT_FALLBACK_APPLIED]",
+      "[UNVERIFIED]"
+    ]
+  },
+  "harbor_contract_gates": {
+    "require_result_json": true,
+    "require_verbatim_case_id": true,
+    "require_all_output_contract_fields": true,
+    "require_editable_pptx": true,
+    "require_rendered_pdf": true,
+    "require_rendered_png_per_slide": true,
+    "required_provenance_keys": [
+      "case_id",
+      "status",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}
