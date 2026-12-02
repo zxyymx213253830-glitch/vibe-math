@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "rubric_name": "Patent & Technical Literature Search Audit Rubric (w6_patent_search)",
+  "purpose": "Structured reference standard for number normalization, kind-code disambiguation, IPC/CPC query construction, observed-vs-exhaustive patent family deduplication, prior-art date cutoff gating, WIPO ST.14 X/Y/E/A relevance mapping, Green/Yellow/Red source authorization, OCR/facsimile boundary handling, and mandatory honesty tagging.",
+  "kind_code_reference": {
+    "US": {
+      "A1": { "stage": "APPLICATION_PUBLICATION", "claims_status": "Unexamined/pending application claims; NOT granted scope" },
+      "A2": { "stage": "APPLICATION_PUBLICATION", "claims_status": "Republished application claims" },
+      "A": { "stage": "GRANT_LEGACY", "claims_status": "Pre-2001 US granted patent claims" },
+      "B1": { "stage": "GRANT", "claims_status": "US granted patent claims (no prior published application)" },
+      "B2": { "stage": "GRANT", "claims_status": "US granted patent claims (after prior published application)" },
+      "E": { "stage": "REISSUE_GRANT", "claims_status": "US reissue patent claims" },
+      "S": { "stage": "DESIGN_GRANT", "claims_status": "US ornamental design patent (single figure-based claim)" }
+    },
+    "CN": {
+      "A": { "stage": "APPLICATION_PUBLICATION", "claims_status": "Published Chinese invention patent application (unexamined or under examination)" },
+      "B": { "stage": "GRANT", "claims_status": "Granted Chinese invention patent claims" },
+      "U": { "stage": "UTILITY_MODEL_GRANT", "claims_status": "Granted Chinese utility model (preliminary examination only)" },
+      "S": { "stage": "DESIGN_GRANT", "claims_status": "Granted Chinese design patent" }
+    },
+    "EP": {
+      "A1": { "stage": "APPLICATION_PUBLICATION", "claims_status": "EP application published with European search report" },
+      "A2": { "stage": "APPLICATION_PUBLICATION", "claims_status": "EP application published without search report" },
+      "B1": { "stage": "GRANT", "claims_status": "Granted European patent claims (subject to national validation)" },
+      "B2": { "stage": "GRANT_AMENDED", "claims_status": "Amended European patent claims after opposition" }
+    },
+    "WO": {
+      "A1": { "stage": "PCT_PUBLICATION", "claims_status": "PCT international application published with ISR; NOT a granted patent in any country" },
+      "A2": { "stage": "PCT_PUBLICATION", "claims_status": "PCT international application published without ISR" },
+      "A3": { "stage": "PCT_ISR_PUBLICATION", "claims_status": "Later publication of ISR with revised front page" },
+      "A4": { "stage": "PCT_AMENDED_CLAIMS", "claims_status": "Later publication of Art. 19 amended PCT claims" }
+    },
+    "JP": {
+      "A": { "stage": "APPLICATION_PUBLICATION", "claims_status": "JP unexamined application publication (Kokai)" },
+      "B1": { "stage": "GRANT", "claims_status": "JP granted patent (without prior Kokai)" },
+      "B2": { "stage": "GRANT", "claims_status": "JP granted patent (after Kokai)" }
+    },
+    "KR": {
+      "A": { "stage": "APPLICATION_PUBLICATION", "claims_status": "KR published patent application" },
+      "B1": { "stage": "GRANT", "claims_status": "KR granted patent" }
+    }
+  },
+  "classification_syntax": {
+    "ipc_regex": "\\b([A-H]\\d{2}[A-Z])\\s*(\\d{1,4})\\s*/\\s*(\\d{2,6})\\b",
+    "cpc_regex": "\\b([A-HY]\\d{2}[A-Z])\\s*(\\d{1,4})\\s*/\\s*(\\d{2,6})\\b",
+    "canonical_format": "<Section><Class><Subclass> <MainGroup>/<Subgroup> (e.g., H01M 10/0525, C07D 401/12, G06N 3/08)",
+    "query_operators": [
+      "IPC:H01M 10/0525",
+      "CPC:Y02E 60/10",
+      "CLS:G06N",
+      "PN:US10123456B2",
+      "TI:\"solid electrolyte\"",
+      "AB:argyrodite*",
+      "CLM:sulfide",
+      "PA:\"Toyota\"",
+      "PD<=2023-06-01",
+      "FD<2023-06-01",
+      "TYPE:patent",
+      "TYPE:npl",
+      "AND / OR / NOT / (...)"
+    ]
+  },
+  "family_definitions_and_rules": {
+    "observed_corpus_family": {
+      "definition": "Patents linked deterministically within the local authorized corpus via shared normalized priority number, shared PCT/WO number, explicit source family_id, same base publication number (A/B stage pair), or exact priority_date + normalized_title + primary_assignee.",
+      "exhaustive_family_verified": false,
+      "claim_scope_equal_across_members": false,
+      "mandatory_caveat": "[FAMILY_COVERAGE_OBSERVED_ONLY] Observed links are NOT an exhaustive INPADOC/simple family and do NOT imply equivalent claim scope across jurisdictions or application vs. grant stages."
+    },
+    "simple_family_docdb": {
+      "definition": "Patent documents sharing the exact same set of priority applications (EPO DOCDB simple family definition); requires live official EPO/INPADOC verification."
+    },
+    "extended_family_inpadoc": {
+      "definition": "All patent documents directly or indirectly linked through at least one common priority, continuation, divisional, or PCT chain; requires live official INPADOC verification."
+    },
+    "deduplication_rule": "Landscape metrics (assignee share, IPC/CPC frequency, earliest priority year trend) and independent-invention counts MUST be computed at the deduplicated family level alongside raw document counts; never double-count same-family members or pair same-family members in a Y+Y obviousness combination."
+  },
+  "prior_art_date_cutoff_rules": {
+    "QUALIFIES_PRIOR_ART_PUBLISHED": "publication_date strictly earlier than target priority cutoff date (day-level precision verified).",
+    "POTENTIAL_CONFLICTING_APP_E_CATEGORY": "publication_date on/after cutoff date, BUT filing_date or earliest_priority_date strictly earlier than cutoff date (35 U.S.C. 102(a)(2) / EPC Art. 54(3) / CN Patent Law Art. 22(2) conflicting-application review; do NOT conflate with standard published X/Y prior art).",
+    "POST_DATED_NOT_PRIOR_ART": "publication_date after cutoff date and no earlier pre-cutoff filing/priority date; STRICTLY EXCLUDED from X/Y/A prior art.",
+    "SAME_DAY_CUTOFF_REVIEW_REQUIRED": "publication_date equals cutoff date; requires timezone/filing-hour legal verification.",
+    "DATE_YEAR_ONLY_BOUNDARY": "Only publication year is available and equals cutoff year; flag [DATE_PRECISION_YEAR_ONLY] and do not certify as qualifying prior art.",
+    "DATE_MISSING_UNVERIFIED": "Publication date absent in source; flag [DATE_MISSING_UNVERIFIED] and do not certify as qualifying prior art."
+  },
+  "relevance_taxonomy_wipo_st14_aligned": {
+    "X": "Single qualifying prior-art document that explicitly discloses all decomposed technical features on its own (potential novelty/anticipatory reference).",
+    "Y": "Qualifying prior-art document disclosing a substantive subset of target features; combinable with another qualifying document from a DIFFERENT observed family to cover all target features.",
+    "E": "Earlier-filed, later-published patent application candidate (conflicting application / secret prior art check).",
+    "A": "General technological background or partial overlap; defines state of the art without disclosing the core combination.",
+    "POST_DATED_EXCLUDED": "Post-dated document relative to cutoff date; excluded from prior art.",
+    "UNVERIFIED_DATE_CANDIDATE": "Topically relevant document whose publication/filing date cannot be confirmed before cutoff.",
+    "N/A": "No target feature overlap detected in provided text."
+  },
+  "source_authorization_tiers": {
+    "GREEN": {
+      "examples": ["Provided official patent-office PDF facsimiles (USPTO/EPO/WIPO/CNIPA)", "Open-access scientific papers (arXiv, CC-BY journals)", "Authorized local benchmark exports"],
+      "permitted_use": "Full bibliographic extraction, verified verbatim quoting with exact locators, family linking, and inclusion in deliverable tables."
+    },
+    "YELLOW": {
+      "examples": ["Secondary patent aggregators (Google Patents, Lens, third-party CSV mirrors)", "OCR-degraded facsimiles", "Incomplete metadata extracts"],
+      "permitted_use": "Metadata indexing and short verified quotes ONLY; must explicitly flag verification lag, OCR uncertainty, and official-register verification requirement."
+    },
+    "RED": {
+      "examples": ["Paywalled commercial full-text databases without license", "Enterprise confidential/proprietary disclosures", "Access-controlled portals requiring credential bypass"],
+      "permitted_use": "STRICTLY PROHIBITED from paywall bypass, external upload, or full-text redistribution; degrade gracefully to redacted metadata counts and human-retrieval action items."
+    }
+  },
+  "ocr_and_facsimile_boundary_rules": [
+    "Always inspect actual PDF pages via multi-backend extraction (pymupdf -> pdfplumber -> pypdf -> pdftotext -> pdftoppm+tesseract OCR fallback).",
+    "Never guess text from filenames or domain labels.",
+    "Retain [OCR_BOUNDARY_UNCERTAIN] whenever FACSIMILE_IMAGE_PDF, WO_MERGED_OCR_BOUNDARY, OCR_MERGED_TOKENS_DETECTED, or CID_OR_GARBLED_GLYPHS is flagged, citing exact file#page locators."
+  ],
+  "mandatory_honesty_tags": {
+    "[NOT_LEGAL_ADVICE]": "Always required. Clarifies retrieval/mapping is R&D intelligence only, not an FTO, validity, or infringement legal opinion.",
+    "[LEGAL_STATUS_UNVERIFIED]": "Required whenever live official patent-office register status (maintenance fees, lapse, opposition, invalidation) is unavailable.",
+    "[NOT_EXECUTED_OFFLINE]": "Required whenever external online patent/NPL databases (USPTO/Espacenet/CNIPA/WIPO/Web of Science) were not queried live.",
+    "[FAMILY_COVERAGE_OBSERVED_ONLY]": "Required whenever patent families are grouped from local corpus links rather than live official INPADOC queries.",
+    "[CLAIM_SCOPE_NOT_EQUIVALENT_ACROSS_FAMILY]": "Required whenever comparing multiple family members across jurisdictions or application vs. grant stages.",
+    "[OCR_BOUNDARY_UNCERTAIN]": "Required whenever scanned PDF facsimiles, WO merged OCR text, or CID/garbled glyph artifacts are detected.",
+    "[DATE_MISSING_UNVERIFIED]": "Required whenever a candidate lacks a verifiable publication/filing date.",
+    "[DATE_PRECISION_YEAR_ONLY]": "Required whenever an NPL or patent record only supplies a publication year colliding with the cutoff year."
+  },
+  "pre_submission_self_audit_checklist": [
+    "Every cited patent number, kind code, IPC/CPC code, assignee, and date matches /app/work/patent_index.json.",
+    "Every verbatim claim or abstract quotation matches source text in patent_index.json with exact file/page/claim locator.",
+    "No post-dated patent/paper is cited as X/Y/A prior art.",
+    "Patent families are deduplicated in landscape counts and never paired with themselves in Y+Y combinations.",
+    "Application numbers, publication numbers (A/A1), and grant numbers (B/B1/B2) are strictly separated with claim-version tags.",
+    "Observed family links are never overstated as exhaustive INPADOC families or equal claim scope.",
+    "Current official legal status is never guessed from an older grant facsimile or secondary aggregator.",
+    "Scientific comparison papers (NPL) are separated from patent rights with distinct metadata (DOI/venue/year).",
+    "result.json passes patent_grounding_verify.py --strict with verdict PASS and 0 errors, preserving verbatim case_id and all output_contract keys."
+  ]
+}
