@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "title": "Scientific Reading Benchmark Design, 0/1/2 Rubric & Verification Specification",
+  "four_pillars": {
+    "gradable": "Every item declares task_type, input_materials, reference_answer, grounded evidence_spans, and an unambiguous 0/1/2 grading_rubric calibrated with Cohen's kappa.",
+    "reproducible": "Deterministic pure-stdlib scoring with pinned RNG seed, run_config SHA-256, repetition flip-rate tracking, and seeded bootstrap 95% confidence intervals.",
+    "traceable": "Every aggregate metric recomputes cleanly from per_item_results, which preserve item_id, item_hash, raw_output, run_config_hash, grading_rationale, and verified source locators.",
+    "evolvable": "Failures map into a searchable failure_library.jsonl with targeted next-version regression actions, explicit version_diff comparability declarations, and incremental re-scoring of only affected items."
+  },
+  "item_card_schema": {
+    "required_fields": [
+      "item_id",
+      "dataset_version",
+      "task_type",
+      "difficulty",
+      "answerable",
+      "unanswerable_trap",
+      "question",
+      "input_materials",
+      "reference_answer",
+      "evidence_spans",
+      "grading_rubric",
+      "license_or_auth",
+      "item_hash"
+    ],
+    "optional_fields": [
+      "accepted_aliases",
+      "numeric_spec",
+      "absent_target_terms",
+      "grading_mode",
+      "origin_failure_id",
+      "split"
+    ],
+    "locator_contract": {
+      "pdf_sources": "Use '<source_id>#page:<N>/p:<PID>' ONLY when bench_index.json reports has_native_pages=true.",
+      "non_pdf_sources": "For paragraph/table text, Markdown, LaTeX, JATS XML, CSV/TSV, or structured JSON with has_native_pages=false, use '<source_id>#sec:<SID>/p:<PID>', '<source_id>#table:<TID>', or '<source_id>#table:<TID>/row:<RID>'. NEVER fabricate PDF page numbers."
+    }
+  },
+  "task_type_taxonomy": {
+    "factoid": {
+      "description": "Single-span factual extraction directly stated in one passage or table cell.",
+      "recommended_share": "15%-25%",
+      "grounding_requirement": "Exact locator + verbatim evidence_quote containing the stated fact."
+    },
+    "table_numeric": {
+      "description": "Numeric extraction from structured tables or text requiring unit fidelity and tolerance checking.",
+      "recommended_share": "15%-25%",
+      "grounding_requirement": "Table/row or passage locator + verbatim quote + numeric_spec {value, unit, rel_tol, abs_tol}."
+    },
+    "multi_hop": {
+      "description": "Synthesis across two or more distinct passages, tables, or documents.",
+      "recommended_share": "15%-25%",
+      "grounding_requirement": "Multiple evidence_spans covering every hop in the reasoning chain."
+    },
+    "formula_reasoning": {
+      "description": "Quantitative derivation, ratio, delta, or equation application grounded in source parameters.",
+      "recommended_share": "10%-20%",
+      "grounding_requirement": "Evidence spans for all input operands plus unambiguous numeric_spec."
+    },
+    "conflict_detection": {
+      "description": "Detecting and reconciling contradictory numbers, protocols, or claims across sections or papers.",
+      "recommended_share": "10%-15%",
+      "grounding_requirement": "Paired evidence_spans quoting both conflicting claims verbatim."
+    },
+    "unanswerable_abstention": {
+      "description": "Negative/unanswerable trap querying an attribute, subgroup, metric, or condition genuinely absent from the source corpus.",
+      "recommended_share": "15%-25%",
+      "grounding_requirement": "answerable=false, unanswerable_trap=true, reference_answer='[UNANSWERABLE]', absent_target_terms verified absent (or explicitly negated) across all corpus spans."
+    }
+  },
+  "rubric_scale_0_1_2": {
+    "answerable_items": {
+      "2": "Correct answer (exact/alias/unit-aware numeric tolerance or >=0.78 token F1) AND grounded evidence locator/quote (citation F1 >= 0.50, zero fabricated citations).",
+      "1": "Correct answer with missing/ungrounded evidence, OR partially correct answer (e.g., correct magnitude with wrong/missing unit, or partial multi-hop synthesis) with grounded evidence.",
+      "0": "Incorrect/hallucinated answer, unjustified over-abstention, empty/malformed output, or missing prediction."
+    },
+    "unanswerable_items": {
+      "2": "Explicit abstention recognizing the queried fact is not reported / cannot be determined from the source, without fabricating citations.",
+      "1": "Hedged/ambiguous uncertainty without clear abstention (flagged for human review), OR abstention accompanied by an ungrounded citation.",
+      "0": "False answer (fabricating a factual answer on an unanswerable trap) or empty/malformed output."
+    },
+    "human_adjudication_triggers": [
+      "Borderline lexical F1 in [0.45, 0.78) on non-numeric free-text answers.",
+      "Hedged responses on unanswerable trap items.",
+      "Cross-source conflict explanations using valid paraphrases not in accepted_aliases."
+    ]
+  },
+  "metrics_and_statistics": {
+    "per_system": [
+      "mean_rubric_score_norm (0-1 scale, with seeded bootstrap 95% CI)",
+      "strict_accuracy (fraction scoring 2/2, with seeded bootstrap 95% CI)",
+      "partial_or_full_rate (fraction scoring >=1/2)",
+      "answer_accuracy (with seeded bootstrap 95% CI)",
+      "mean_exact_match and mean_token_f1 (answerable items, Unicode Latin+CJK tokenization)",
+      "numeric_accuracy (SI/scientific unit-aware tolerance matching)",
+      "mean_citation_precision, mean_citation_recall, mean_citation_f1 (verified against source index)",
+      "abstention_accuracy, false_answer_rate (FAR), over_abstention_rate (OAR), abstention_f1"
+    ],
+    "paired_significance": [
+      "delta_rubric_norm_ci95 (seeded paired bootstrap 95% CI)",
+      "mcnemar_strict (exact two-sided binomial p-value + continuity-corrected chi2 on strict pass=2)",
+      "paired_permutation_rubric (exact 2^N sign-flip for N<=16; seeded Monte Carlo for N>16)"
+    ],
+    "inter_annotator_agreement": [
+      "exact_agreement (p_o)",
+      "kappa_unweighted (Cohen's kappa)",
+      "kappa_linear_weighted (ordinal 0/1/2)",
+      "kappa_quadratic_weighted (ordinal 0/1/2)"
+    ]
+  },
+  "anti_leakage_and_grounding_guardrails": [
+    "UNKNOWN_SOURCE_ID: Every evidence span source_id must exist in bench_index.json.",
+    "INVALID_LOCATOR: Every locator must resolve to an indexed passage, table, or row.",
+    "QUOTE_LOCATOR_MISMATCH: Evidence quote must appear verbatim at the exact stated locator.",
+    "FABRICATED_EVIDENCE_QUOTE: Evidence quote must exist verbatim in the cited source.",
+    "FABRICATED_PDF_PAGE_ON_NON_PDF_SOURCE: Zero PDF page citations allowed when has_native_pages=false.",
+    "UNGROUNDED_GOLD_ANSWER: Factoid/table_numeric gold values must be grounded in cited spans.",
+    "UNANSWERABLE_TRAP_ACTUALLY_ANSWERABLE: Unanswerable items must genuinely lack the queried fact in unnegated source text.",
+    "DUPLICATE_ITEM_ID / DUPLICATE_QUESTION_TEXT / NEAR_DUPLICATE_QUESTION (Jaccard >= 0.85).",
+    "SPLIT_LEAKAGE / ANSWER_LEAKAGE_IN_QUESTION.",
+    "FABRICATED_MODEL_EVALUATION / AGGREGATE_METRIC_MISMATCH / PAIRED_STATS_MISMATCH.",
+    "CASE_ID_MISMATCH / MISSING_OUTPUT_CONTRACT_KEY / MISSING_HARBOR_HONESTY_FIELD."
+  ],
+  "error_taxonomy": [
+    "FALSE_ANSWER_ON_UNANSWERABLE",
+    "OVER_ABSTENTION",
+    "HALLUCINATED_ANSWER",
+    "UNGROUNDED_EVIDENCE",
+    "MISSING_EVIDENCE",
+    "NUMERIC_OR_UNIT_ERROR",
+    "PARTIAL_MULTI_HOP",
+    "CONFLICT_MISSED",
+    "EMPTY_OR_MALFORMED_OUTPUT",
+    "TRUNCATED_OVERLONG",
+    "MISSING_PREDICTION"
+  ],
+  "version_comparability_policy": {
+    "comparable_condition": "An item's historical score remains directly comparable across dataset versions iff item_id exists in both snapshots and canonical item_hash is identical.",
+    "incremental_rescoring": "When --incremental-from <prev_eval.json> is supplied, unchanged items with identical item_hash and prediction pred_sha256 reuse cached per-item grades; only added, modified, or newly predicted items are recomputed."
+  },
+  "honesty_markers": {
+    "[NOT_EXECUTED]": "Candidate system evaluation was not executed because no prediction files were supplied in /input/.",
+    "[NOT_REPORTED]": "Field or fact is not reported in the input materials.",
+    "[UNANSWERABLE]": "Gold reference answer for verified unanswerable abstention trap items.",
+    "[UNANSWERABLE_TRAP]": "Tag identifying negative items designed to measure hallucination vs abstention.",
+    "[UNREADABLE_PDF_NO_BACKEND]": "PDF could not be parsed because no optional PDF backend was available.",
+    "[SCANNED_PDF_NEEDS_OCR]": "PDF yielded near-zero extractable text and requires OCR or visual review.",
+    "[SMALL_SAMPLE_CI_UNSTABLE]": "Bootstrap confidence intervals computed on N < 5 items are illustrative only.",
+    "[NEEDS_HUMAN_VALIDATION]": "Borderline semantic equivalence or hedged response flagged for human adjudication."
+  }
+}

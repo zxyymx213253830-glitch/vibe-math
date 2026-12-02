@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Experimental Apparatus Schematic & Technical Roadmap Quality Rubric",
+  "aligned_with": [
+    "Six required diagram elements: scientific entities, spatial relations, data encoding, legend & annotations, editable source, export compliance",
+    "Five breakthrough directions: apparatus structure, step sequence, material/energy/information flow, technical roadmap, editability & export standards",
+    "Harbor runtime contract: real editable SVG + rendered PNG/PDF previews + source-preserving edit + full provenance"
+  ],
+  "gates": {
+    "scientific_fidelity": [
+      {
+        "id": "SF-01",
+        "check": "Entity traceability",
+        "rule": "Every apparatus component, biological/chemical reagent, process stage, and milestone in the SVG maps to an explicit locator in diagram_source_index.json.",
+        "severity": "ERROR"
+      },
+      {
+        "id": "SF-02",
+        "check": "Zero fabricated parameters",
+        "rule": "Every numerical specification (temperature, pressure, wavelength, flow rate, concentration, time, voltage, yield, etc.) appears verbatim or via unit-consistent identity in the source corpus; missing specs use [NOT_REPORTED].",
+        "severity": "ERROR"
+      },
+      {
+        "id": "SF-03",
+        "check": "Directed flow & connection fidelity",
+        "rule": "Every directed edge matches source upstream->downstream order; splitting, merging, reflux/feedback loops, and waste/exhaust outlets are explicitly distinguished and never reversed or fabricated.",
+        "severity": "ERROR"
+      },
+      {
+        "id": "SF-04",
+        "check": "Step numbering & progression alignment",
+        "rule": "Process steps and roadmap phases follow monotonic numbering consistent with the source narrative and clearly show progression, parallel branches, and termination/QC gates rather than flat listing.",
+        "severity": "ERROR"
+      }
+    ],
+    "visual_and_geometric": [
+      {
+        "id": "VG-01",
+        "check": "Zero text-box overlap",
+        "rule": "No two rendered text bounding boxes intersect (accounting for CJK full-width glyph metrics and multi-line tspans).",
+        "severity": "ERROR"
+      },
+      {
+        "id": "VG-02",
+        "check": "Zero canvas clipping",
+        "rule": "All shapes, arrowheads, legends, and text bounding boxes lie strictly within the SVG viewBox bounds with safe margins.",
+        "severity": "ERROR"
+      },
+      {
+        "id": "VG-03",
+        "check": "Readable typography",
+        "rule": "All text labels have font-size >= 11px (captions/badges >= 11px, node titles >= 13px, diagram title >= 18px) and declare CJK-safe font-family stacks when CJK characters are present.",
+        "severity": "ERROR"
+      },
+      {
+        "id": "VG-04",
+        "check": "WCAG 2.1 contrast compliance",
+        "rule": "Normal text achieves >= 4.5:1 contrast ratio (>= 3.0:1 for bold/large >= 18px text) against its enclosing background surface.",
+        "severity": "ERROR"
+      },
+      {
+        "id": "VG-05",
+        "check": "Multi-flow legend completeness",
+        "rule": "Whenever >= 2 flow/line types appear in the diagram, an editable legend group exists and lists every used flow type with matching stroke color and dash style.",
+        "severity": "ERROR"
+      },
+      {
+        "id": "VG-06",
+        "check": "Colorblind-safe redundant encoding",
+        "rule": "Distinct flow types use both Okabe-Ito colorblind-safe hues and distinct dash/marker patterns so grayscale reproduction remains unambiguous.",
+        "severity": "WARNING"
+      }
+    ],
+    "editability_and_export": [
+      {
+        "id": "EE-01",
+        "check": "True layered editable vector SVG",
+        "rule": "Output diagram.svg is valid XML with semantic <g id=\"...\"> layer groups, vector primitives, editable <text> nodes, and zero embedded raster screenshot cheats.",
+        "severity": "ERROR"
+      },
+      {
+        "id": "EE-02",
+        "check": "Real rendered PNG and PDF previews",
+        "rule": "Output includes non-empty high-DPI diagram.png (valid PNG header + pixel dimensions) and diagram.pdf (valid %PDF- ... %%EOF) rendered from diagram.svg.",
+        "severity": "ERROR"
+      },
+      {
+        "id": "EE-03",
+        "check": "Source-preserving surgical edits",
+        "rule": "When editing an existing input SVG, untouched layers/IDs/styles are preserved verbatim and every delta is logged in change_records.",
+        "severity": "ERROR"
+      },
+      {
+        "id": "EE-04",
+        "check": "Harbor result.json output contract",
+        "rule": "result.json preserves exact case_id, populates all output_contract keys, and honestly records status, sources, uncertainty, and change_records.",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "common_failure_catalog": [
+    "Hallucinated equipment parameter (e.g., inventing 500 C or 10 mL/min when source omits it) -> Use [NOT_REPORTED] instead.",
+    "Reversed material/signal arrow direction -> Verify upstream->downstream verbs and run Script 3 direction audit.",
+    "Dangling arrow not attached to a real module or declared external boundary port -> Bind every edge to valid node IDs or inlet/outlet ports.",
+    "Chinese tofu boxes in exported PNG/PDF -> Auto-detect installed CJK fonts via fc-list / matplotlib.font_manager and inject concrete font name into SVG font-family and matplotlib rcParams.",
+    "Legend color/style mismatch with flow connectors -> Generate legend deterministically from the exact flow_styles dictionary used during edge rendering.",
+    "Text overlap on dense parallel connectors -> Route orthogonal edges on staggered lanes and run greedy label collision solver with white pill halos.",
+    "Redrawing existing SVG from scratch during revision -> Use --edit-svg --patch to perform surgical DOM updates while preserving untouched elements."
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Reusable scientific apparatus symbol library, Okabe-Ito colorblind-safe flow line palette, WCAG 2.1 AA+ verified text/surface color pairs, and publication/presentation canvas presets.",
+  "font_stacks": {
+    "sans_cjk_safe": [
+      "Noto Sans CJK SC",
+      "Source Han Sans SC",
+      "WenQuanYi Micro Hei",
+      "Microsoft YaHei",
+      "SimHei",
+      "PingFang SC",
+      "DejaVu Sans",
+      "Liberation Sans",
+      "Arial",
+      "sans-serif"
+    ],
+    "mono": [
+      "DejaVu Sans Mono",
+      "Liberation Mono",
+      "Consolas",
+      "monospace"
+    ]
+  },
+  "canvas_presets": {
+    "auto": {
+      "min_width": 1120,
+      "min_height": 680,
+      "dpi": 300,
+      "margin": 42,
+      "notes": "Auto-sized to fit all modules, swimlanes, routing gutters, and legend with zero clipping."
+    },
+    "publication_double_col": {
+      "target_mm": [180, 115],
+      "min_width": 1200,
+      "min_height": 760,
+      "dpi": 300,
+      "margin": 40,
+      "notes": "Nature/Science/IEEE double-column figure proportion (~180 mm wide at 300 DPI)."
+    },
+    "publication_single_col": {
+      "target_mm": [88, 70],
+      "min_width": 900,
+      "min_height": 680,
+      "dpi": 300,
+      "margin": 36,
+      "notes": "Compact single-column journal schematic."
+    },
+    "slide_16_9": {
+      "target_mm": [338.7, 190.5],
+      "min_width": 1360,
+      "min_height": 765,
+      "dpi": 300,
+      "margin": 44,
+      "notes": "16:9 widescreen presentation / defense slide layout."
+    },
+    "roadmap_wide": {
+      "target_mm": [297, 180],
+      "min_width": 1440,
+      "min_height": 840,
+      "dpi": 300,
+      "margin": 44,
+      "notes": "Multi-phase technical roadmap or grant workplan (A4 landscape ratio)."
+    }
+  },
+  "wcag_surface_pairs": {
+    "canvas_bg": "#FFFFFF",
+    "text_primary": "#111827",
+    "text_secondary": "#374151",
+    "text_muted": "#4B5563",
+    "border_neutral": "#475569",
+    "zone_fill_blue": "#F0F6FC",
+    "zone_stroke_blue": "#3B72A6",
+    "zone_fill_green": "#F0F9F4",
+    "zone_stroke_green": "#2E7D5B",
+    "zone_fill_amber": "#FFF9EB",
+    "zone_stroke_amber": "#9A5500",
+    "zone_fill_purple": "#F7F2FA",
+    "zone_stroke_purple": "#7B4B94",
+    "zone_fill_gray": "#F4F6F8",
+    "zone_stroke_gray": "#5A6776",
+    "not_reported_fill": "#FEF2F2",
+    "not_reported_stroke": "#B91C1C",
+    "not_reported_text": "#991B1B",
+    "inset_fill": "#FFFDF5",
+    "inset_stroke": "#9A5B00"
+  },
+  "flow_styles": {
+    "fluid": {
+      "label": "Fluid / Liquid Stream",
+      "label_zh": "液体/物料流",
+      "stroke": "#0072B2",
+      "label_color": "#005587",
+      "stroke_width": 2.6,
+      "dasharray": "",
+      "marker": "arrow-fluid"
+    },
+    "gas": {
+      "label": "Gas / Carrier Stream",
+      "label_color": "#005E73",
+      "label_zh": "气体/载气流",
+      "stroke": "#007F99",
+      "stroke_width": 2.4,
+      "dasharray": "9,4",
+      "marker": "arrow-gas"
+    },
+    "optical": {
+      "label": "Optical / Laser Path",
+      "label_zh": "光路/激光路径",
+      "stroke": "#D55E00",
+      "label_color": "#A34500",
+      "stroke_width": 2.5,
+      "dasharray": "10,3,2,3",
+      "marker": "arrow-optical"
+    },
+    "electrical": {
+      "label": "Electrical / Power",
+      "label_zh": "电力/电路连接",
+      "stroke": "#A66300",
+      "label_color": "#7D4A00",
+      "stroke_width": 2.4,
+      "dasharray": "",
+      "marker": "arrow-electrical"
+    },
+    "data": {
+      "label": "Signal / DAQ / Control",
+      "label_zh": "信号/采控数据流",
+      "stroke": "#008764",
+      "label_color": "#006349",
+      "stroke_width": 2.2,
+      "dasharray": "5,4",
+      "marker": "arrow-data"
+    },
+    "feedback": {
+      "label": "Feedback / Recycle / Loop",
+      "label_zh": "反馈/循环回流",
+      "stroke": "#A84A80",
+      "label_color": "#7E2F5D",
+      "stroke_width": 2.3,
+      "dasharray": "6,3",
+      "marker": "arrow-feedback"
+    },
+    "thermal": {
+      "label": "Thermal / Heat Transfer",
+      "label_zh": "热流/温控传递",
+      "stroke": "#C0392B",
+      "label_color": "#922B21",
+      "stroke_width": 2.5,
+      "dasharray": "12,4",
+      "marker": "arrow-thermal"
+    },
+    "waste": {
+      "label": "Waste / Exhaust / Vent",
+      "label_zh": "废气/废液出口",
+      "stroke": "#52606D",
+      "label_color": "#3E4C59",
+      "stroke_width": 2.0,
+      "dasharray": "3,4",
+      "marker": "arrow-waste"
+    },
+    "biological": {
+      "label": "Biological / Sample / Reagent",
+      "label_zh": "生物样本/试剂流",
+      "stroke": "#2E7D32",
+      "label_color": "#1E5A22",
+      "stroke_width": 2.5,
+      "dasharray": "",
+      "marker": "arrow-biological"
+    },
+    "dependency": {
+      "label": "Stage Progression / Dependency",
+      "label_zh": "阶段推进/依赖关系",
+      "stroke": "#1F4E79",
+      "label_color": "#163A5A",
+      "stroke_width": 2.5,
+      "dasharray": "",
+      "marker": "arrow-dependency"
+    }
+  },
+  "equipment_glyphs": {
+    "reactor": {
+      "category": "process",
+      "fill": "#EBF4FF",
+      "stroke": "#1D4ED8",
+      "accent": "#1E40AF",
+      "glyph_kind": "vessel_coil",
+      "description": "Reaction vessel / catalytic bed / reactor chamber"
+    },
+    "bioreactor": {
+      "category": "bio",
+      "fill": "#ECFDF5",
+      "stroke": "#047857",
+      "accent": "#065F46",
+      "glyph_kind": "vessel_stirrer",
+      "description": "Bioreactor / fermenter / culture chamber"
+    },
+    "pump": {
+      "category": "fluid",
+      "fill": "#EFF6FF",
+      "stroke": "#0369A1",
+      "accent": "#075985",
+      "glyph_kind": "pump_circle",
+      "description": "Syringe, peristaltic, HPLC, or vacuum pump / MFC"
+    },
+    "valve": {
+      "category": "fluid",
+      "fill": "#F0F9FF",
+      "stroke": "#0284C7",
+      "accent": "#0369A1",
+      "glyph_kind": "bowtie_valve",
+      "description": "Control valve / needle valve / 3-way valve / regulator"
+    },
+    "tank": {
+      "category": "fluid",
+      "fill": "#F1F5F9",
+      "stroke": "#334155",
+      "accent": "#1E293B",
+      "glyph_kind": "cylinder_tank",
+      "description": "Gas cylinder / reagent reservoir / feed tank / waste collector"
+    },
+    "filter": {
+      "category": "fluid",
+      "fill": "#F8FAFC",
+      "stroke": "#475569",
+      "accent": "#334155",
+      "glyph_kind": "mesh_filter",
+      "description": "Filter / membrane / trap / scrubber / condenser"
+    },
+    "separator": {
+      "category": "process",
+      "fill": "#F5F3FF",
+      "stroke": "#6D28D9",
+      "accent": "#5B21B6",
+      "glyph_kind": "column_sep",
+      "description": "Separator / column / centrifuge / extractor"
+    },
+    "laser": {
+      "category": "optics",
+      "fill": "#FFF7ED",
+      "stroke": "#C2410C",
+      "accent": "#9A3412",
+      "glyph_kind": "laser_emitter",
+      "description": "Laser / LED / light source / monochromator"
+    },
+    "mirror": {
+      "category": "optics",
+      "fill": "#FEF3C7",
+      "stroke": "#B45309",
+      "accent": "#92400E",
+      "glyph_kind": "angled_mirror",
+      "description": "Mirror / dichroic / beam splitter"
+    },
+    "lens": {
+      "category": "optics",
+      "fill": "#FFFBEB",
+      "stroke": "#B45309",
+      "accent": "#92400E",
+      "glyph_kind": "biconvex_lens",
+      "description": "Focusing lens / objective / collimator / optical fiber"
+    },
+    "sensor": {
+      "category": "measurement",
+      "fill": "#ECFDF5",
+      "stroke": "#0F766E",
+      "accent": "#115E59",
+      "glyph_kind": "gauge_dial",
+      "description": "Thermocouple / pressure transducer / pH / flow sensor"
+    },
+    "detector": {
+      "category": "measurement",
+      "fill": "#F0FDF4",
+      "stroke": "#15803D",
+      "accent": "#166534",
+      "glyph_kind": "detector_wave",
+      "description": "Spectrometer / PMT / CCD / GC-MS / photodiode / sequencer"
+    },
+    "controller": {
+      "category": "control",
+      "fill": "#FAF5FF",
+      "stroke": "#7E22CE",
+      "accent": "#6B21A8",
+      "glyph_kind": "chip_cpu",
+      "description": "PID controller / PLC / microcontroller / host PC"
+    },
+    "daq": {
+      "category": "control",
+      "fill": "#F5F3FF",
+      "stroke": "#6D28D9",
+      "accent": "#5B21B6",
+      "glyph_kind": "signal_daq",
+      "description": "Data acquisition unit / lock-in amplifier / oscilloscope / workstation"
+    },
+    "thermal_bath": {
+      "category": "thermal",
+      "fill": "#FEF2F2",
+      "stroke": "#B91C1C",
+      "accent": "#991B1B",
+      "glyph_kind": "heater_wave",
+      "description": "Furnace / oven / chiller / thermal bath / cryostat / incubator"
+    },
+    "sample_stage": {
+      "category": "sample",
+      "fill": "#EEF2FF",
+      "stroke": "#4338CA",
+      "accent": "#3730A3",
+      "glyph_kind": "stage_plate",
+      "description": "Sample holder / microfluidic chip / optical cell / assay plate"
+    },
+    "microscope": {
+      "category": "bio",
+      "fill": "#ECFEFF",
+      "stroke": "#0E7490",
+      "accent": "#155E75",
+      "glyph_kind": "lens_microscope",
+      "description": "Microscope / imaging station / cytometer"
+    },
+    "chromatograph": {
+      "category": "measurement",
+      "fill": "#F0FDF4",
+      "stroke": "#15803D",
+      "accent": "#166534",
+      "glyph_kind": "peak_chrom",
+      "description": "GC / HPLC / LC-MS / analytical station"
+    },
+    "decision": {
+      "category": "roadmap",
+      "fill": "#FEF9C3",
+      "stroke": "#A16207",
+      "accent": "#854D0E",
+      "glyph_kind": "diamond",
+      "description": "Decision gate / QC pass-fail branch / convergence check"
+    },
+    "milestone": {
+      "category": "roadmap",
+      "fill": "#E0F2FE",
+      "stroke": "#0369A1",
+      "accent": "#0C4A6E",
+      "glyph_kind": "flag_badge",
+      "description": "Phase milestone / deliverable checkpoint"
+    },
+    "terminal": {
+      "category": "roadmap",
+      "fill": "#F1F5F9",
+      "stroke": "#334155",
+      "accent": "#0F172A",
+      "glyph_kind": "pill_terminal",
+      "description": "Start / termination / final deliverable node"
+    },
+    "generic": {
+      "category": "general",
+      "fill": "#F8FAFC",
+      "stroke": "#334155",
+      "accent": "#1E293B",
+      "glyph_kind": "box_module",
+      "description": "General scientific module, stage, or workflow task"
+    }
+  },
+  "phase_header_palettes": [
+    {"fill": "#1E3A5F", "text": "#FFFFFF", "lane_fill": "#F3F7FB", "lane_stroke": "#93B4D8"},
+    {"fill": "#14532D", "text": "#FFFFFF", "lane_fill": "#F2FAF5", "lane_stroke": "#86C5A2"},
+    {"fill": "#7C2D12", "text": "#FFFFFF", "lane_fill": "#FDF6F2", "lane_stroke": "#D8A48F"},
+    {"fill": "#4C1D95", "text": "#FFFFFF", "lane_fill": "#F7F4FC", "lane_stroke": "#B59AD9"},
+    {"fill": "#155E75", "text": "#FFFFFF", "lane_fill": "#F0FAFC", "lane_stroke": "#84C5D6"},
+    {"fill": "#374151", "text": "#FFFFFF", "lane_fill": "#F5F6F8", "lane_stroke": "#9CA3AF"}
+  ]
+}
