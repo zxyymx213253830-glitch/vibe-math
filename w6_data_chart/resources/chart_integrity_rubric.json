@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Reusable six-checkpoint scientific chart integrity, visual legibility, data grounding, and export verification rubric.",
+  "checkpoints": [
+    {
+      "id": "CP1_SCIENTIFIC_ENTITIES",
+      "name": "Scientific Entity & Nomenclature Fidelity",
+      "checks": [
+        {
+          "code": "ENTITY_MISSING_OR_MISSPELLED",
+          "severity": "ERROR",
+          "rule": "Every declared gene, protein, species, compound, condition, or treatment label must appear verbatim in rendered labels/legend without spelling or case corruption."
+        },
+        {
+          "code": "GARBLED_TEXT",
+          "severity": "ERROR",
+          "rule": "No replacement tofu glyphs (U+FFFD, U+25A1, U+25AF) or Mojibake permitted in SVG text elements."
+        }
+      ]
+    },
+    {
+      "id": "CP2_SPATIAL_LAYOUT",
+      "name": "Spatial Relations, Multi-Panel Alignment & Non-Overlap",
+      "checks": [
+        {
+          "code": "TEXT_OVERLAP",
+          "severity": "ERROR",
+          "rule": "Visible SVG text bounding boxes must not overlap materially (overlap ratio > 0.18 with dx > 2 and dy > 2)."
+        },
+        {
+          "code": "TEXT_CLIPPED",
+          "severity": "ERROR",
+          "rule": "All SVG text bounding boxes must lie within the declared viewBox canvas bounds (within 4px margin tolerance)."
+        },
+        {
+          "code": "MISSING_PANEL_LABELS",
+          "severity": "ERROR",
+          "rule": "Multi-panel figures (>= 2 panels) must display unambiguous panel identifiers such as (a), (b), ... without duplicates."
+        },
+        {
+          "code": "TINY_FONT",
+          "severity": "WARNING",
+          "rule": "Rendered typography should remain >= 6.0pt (>= 7.5px at 96dpi) for print legibility."
+        }
+      ]
+    },
+    {
+      "id": "CP3_DATA_ENCODING_GROUNDING",
+      "name": "Data-to-Pixel Exactness & Statistical Honesty",
+      "checks": [
+        {
+          "code": "DATA_MISMATCH",
+          "severity": "ERROR",
+          "rule": "Every plotted bar height, error bar magnitude, line point, regression metric, or matrix cell must match independent recomputation from raw /input/ source files within tolerance (rel_tol=1e-3, abs_tol=1e-4)."
+        },
+        {
+          "code": "SOURCE_NOT_FOUND",
+          "severity": "ERROR",
+          "rule": "Every plotted panel and primitive must trace back to an existing source file and verified SHA-256 checksum."
+        },
+        {
+          "code": "BAR_TRUNCATED_Y_AXIS",
+          "severity": "ERROR",
+          "rule": "Bar charts encoding magnitude by bar length must include zero (0) in y_lim unless an explicit scientific zero_baseline_justification is documented."
+        }
+      ]
+    },
+    {
+      "id": "CP4_LEGEND_ANNOTATIONS",
+      "name": "Axis Units, Error-Bar Definitions, Sample Size & Legend Alignment",
+      "checks": [
+        {
+          "code": "MISSING_AXIS_LABEL",
+          "severity": "ERROR",
+          "rule": "Every non-empty panel must render explicit x and y axis titles."
+        },
+        {
+          "code": "MISSING_AXIS_UNIT",
+          "severity": "ERROR",
+          "rule": "Every quantitative axis with a known physical/measurement unit must display that unit explicitly in the rendered axis title."
+        },
+        {
+          "code": "UNLABELED_ERROR_BAR",
+          "severity": "ERROR",
+          "rule": "Any panel plotting error bars or shaded uncertainty bands must explicitly disclose whether error denotes SD, SEM, 95% CI, or IQR in the rendered figure text/caption."
+        },
+        {
+          "code": "MISSING_SAMPLE_SIZE",
+          "severity": "ERROR",
+          "rule": "Summary plots (bar/line/box/regression) must explicitly state sample size n (e.g., n=5) in the figure or panel annotations."
+        },
+        {
+          "code": "LOW_CONTRAST_OR_CVD_RISK",
+          "severity": "WARNING",
+          "rule": "Text contrast should meet WCAG AA (>= 4.5:1 normal, >= 3.0:1 large) and multi-series palettes should remain distinguishable under protanopia/deuteranopia or use dual encoding (markers/linestyles/hatches)."
+        }
+      ]
+    },
+    {
+      "id": "CP5_EDITABLE_SOURCE",
+      "name": "Editable Layered Vector Source & Reproducibility",
+      "checks": [
+        {
+          "code": "INVALID_OR_MISSING_SVG",
+          "severity": "ERROR",
+          "rule": "Deliverable must include a valid XML editable chart.svg with viewBox and preserved <text> nodes (not converted exclusively to outlined <path> curves)."
+        },
+        {
+          "code": "MISSING_REPRODUCIBLE_SCRIPT",
+          "severity": "ERROR",
+          "rule": "Deliverable must include syntactically valid reproduce_chart.py and declarative plot_spec.json / chart_provenance.json."
+        }
+      ]
+    },
+    {
+      "id": "CP6_EXPORT_AND_CONTRACT",
+      "name": "Publication Export Formats & Harbor Runtime Contract",
+      "checks": [
+        {
+          "code": "INVALID_OR_LOW_DPI_PNG",
+          "severity": "ERROR",
+          "rule": "chart.png must be a valid PNG with non-blank visual content and >= 300 DPI equivalent resolution (or >= 900px width for journal single-column+ figures)."
+        },
+        {
+          "code": "INVALID_OR_MISSING_PDF",
+          "severity": "ERROR",
+          "rule": "chart.pdf must be a valid PDF (%PDF- header and %%EOF trailer)."
+        },
+        {
+          "code": "CONTRACT_MISSING_FIELD",
+          "severity": "ERROR",
+          "rule": "/app/output/result.json must preserve exact case_id and contain all output_contract required fields plus honest status, sources, uncertainty, and change_records."
+        }
+      ]
+    }
+  ],
+  "tolerances": {
+    "numeric_rel_tol": 0.001,
+    "numeric_abs_tol": 0.0001,
+    "min_png_dpi": 295,
+    "min_png_width_px": 750,
+    "max_text_overlap_ratio": 0.18,
+    "canvas_clip_margin_px": 5.0,
+    "min_wcag_contrast": 4.5
+  }
+}

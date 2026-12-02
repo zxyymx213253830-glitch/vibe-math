@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Publication-grade journal figure presets, colorblind-safe palettes, dual-encoding rules, and CJK/Latin font fallback stacks.",
+  "journal_presets": {
+    "nature_single": {
+      "journal": "Nature",
+      "layout": "single_column",
+      "width_mm": 89.0,
+      "default_height_mm": 72.0,
+      "max_height_mm": 247.0,
+      "dpi": 300,
+      "base_font_pt": 8.0,
+      "title_font_pt": 9.0,
+      "tick_font_pt": 7.5,
+      "legend_font_pt": 7.5,
+      "panel_label_pt": 10.0,
+      "axis_linewidth": 0.8,
+      "data_linewidth": 1.35,
+      "marker_size": 4.2,
+      "panel_label_style": "lower_bold",
+      "color_space": "RGB"
+    },
+    "nature_double": {
+      "journal": "Nature",
+      "layout": "double_column",
+      "width_mm": 183.0,
+      "default_height_mm": 96.0,
+      "max_height_mm": 247.0,
+      "dpi": 300,
+      "base_font_pt": 8.5,
+      "title_font_pt": 9.5,
+      "tick_font_pt": 8.0,
+      "legend_font_pt": 8.0,
+      "panel_label_pt": 11.0,
+      "axis_linewidth": 0.9,
+      "data_linewidth": 1.5,
+      "marker_size": 4.8,
+      "panel_label_style": "lower_paren",
+      "color_space": "RGB"
+    },
+    "science_single": {
+      "journal": "Science",
+      "layout": "single_column",
+      "width_mm": 55.0,
+      "default_height_mm": 55.0,
+      "max_height_mm": 225.0,
+      "dpi": 300,
+      "base_font_pt": 7.5,
+      "title_font_pt": 8.5,
+      "tick_font_pt": 7.0,
+      "legend_font_pt": 7.0,
+      "panel_label_pt": 9.5,
+      "axis_linewidth": 0.75,
+      "data_linewidth": 1.25,
+      "marker_size": 3.8,
+      "panel_label_style": "upper_bold",
+      "color_space": "RGB"
+    },
+    "science_double": {
+      "journal": "Science",
+      "layout": "double_column",
+      "width_mm": 120.0,
+      "default_height_mm": 82.0,
+      "max_height_mm": 225.0,
+      "dpi": 300,
+      "base_font_pt": 8.0,
+      "title_font_pt": 9.0,
+      "tick_font_pt": 7.5,
+      "legend_font_pt": 7.5,
+      "panel_label_pt": 10.5,
+      "axis_linewidth": 0.85,
+      "data_linewidth": 1.4,
+      "marker_size": 4.4,
+      "panel_label_style": "upper_bold",
+      "color_space": "RGB"
+    },
+    "cell_single": {
+      "journal": "Cell",
+      "layout": "single_column",
+      "width_mm": 85.0,
+      "default_height_mm": 72.0,
+      "max_height_mm": 230.0,
+      "dpi": 300,
+      "base_font_pt": 8.0,
+      "title_font_pt": 9.0,
+      "tick_font_pt": 7.5,
+      "legend_font_pt": 7.5,
+      "panel_label_pt": 10.5,
+      "axis_linewidth": 0.85,
+      "data_linewidth": 1.4,
+      "marker_size": 4.4,
+      "panel_label_style": "upper_bold",
+      "color_space": "RGB"
+    },
+    "cell_double": {
+      "journal": "Cell",
+      "layout": "double_column",
+      "width_mm": 174.0,
+      "default_height_mm": 98.0,
+      "max_height_mm": 230.0,
+      "dpi": 300,
+      "base_font_pt": 8.5,
+      "title_font_pt": 9.5,
+      "tick_font_pt": 8.0,
+      "legend_font_pt": 8.0,
+      "panel_label_pt": 11.0,
+      "axis_linewidth": 0.9,
+      "data_linewidth": 1.5,
+      "marker_size": 4.8,
+      "panel_label_style": "upper_bold",
+      "color_space": "RGB"
+    },
+    "ieee_column": {
+      "journal": "IEEE",
+      "layout": "single_column",
+      "width_mm": 88.9,
+      "default_height_mm": 68.0,
+      "max_height_mm": 228.0,
+      "dpi": 300,
+      "base_font_pt": 8.0,
+      "title_font_pt": 9.0,
+      "tick_font_pt": 7.5,
+      "legend_font_pt": 7.5,
+      "panel_label_pt": 9.5,
+      "axis_linewidth": 0.8,
+      "data_linewidth": 1.3,
+      "marker_size": 4.2,
+      "panel_label_style": "lower_paren",
+      "color_space": "RGB"
+    },
+    "ieee_double": {
+      "journal": "IEEE",
+      "layout": "double_column",
+      "width_mm": 181.6,
+      "default_height_mm": 94.0,
+      "max_height_mm": 228.0,
+      "dpi": 300,
+      "base_font_pt": 8.5,
+      "title_font_pt": 9.5,
+      "tick_font_pt": 8.0,
+      "legend_font_pt": 8.0,
+      "panel_label_pt": 10.5,
+      "axis_linewidth": 0.85,
+      "data_linewidth": 1.45,
+      "marker_size": 4.6,
+      "panel_label_style": "lower_paren",
+      "color_space": "RGB"
+    },
+    "presentation_wide": {
+      "journal": "Presentation",
+      "layout": "widescreen_16_9",
+      "width_mm": 254.0,
+      "default_height_mm": 135.0,
+      "max_height_mm": 143.0,
+      "dpi": 300,
+      "base_font_pt": 11.0,
+      "title_font_pt": 13.0,
+      "tick_font_pt": 10.0,
+      "legend_font_pt": 10.0,
+      "panel_label_pt": 14.0,
+      "axis_linewidth": 1.1,
+      "data_linewidth": 1.9,
+      "marker_size": 6.0,
+      "panel_label_style": "lower_paren",
+      "color_space": "RGB"
+    }
+  },
+  "colorblind_safe_palettes": {
+    "okabe_ito": {
+      "source": "Okabe & Ito (2008), Color Universal Design",
+      "cvd_safe": true,
+      "colors": [
+        "#0072B2",
+        "#D55E00",
+        "#009E73",
+        "#CC79A7",
+        "#E69F00",
+        "#56B4E9",
+        "#000000",
+        "#F0E442"
+      ]
+    },
+    "tol_bright": {
+      "source": "Paul Tol (2021), Colour Schemes — Bright Qualitative",
+      "cvd_safe": true,
+      "colors": [
+        "#4477AA",
+        "#EE6677",
+        "#228833",
+        "#CCBB44",
+        "#66CCEE",
+        "#AA3377",
+        "#BBBBBB"
+      ]
+    },
+    "tol_muted": {
+      "source": "Paul Tol (2021), Colour Schemes — Muted Qualitative",
+      "cvd_safe": true,
+      "colors": [
+        "#332288",
+        "#88CCEE",
+        "#44AA99",
+        "#117733",
+        "#999933",
+        "#DDCC77",
+        "#CC6677",
+        "#882255",
+        "#AA4499"
+      ]
+    },
+    "tol_high_contrast": {
+      "source": "Paul Tol (2021), Colour Schemes — High Contrast",
+      "cvd_safe": true,
+      "colors": [
+        "#004488",
+        "#DDAA33",
+        "#BB5566",
+        "#000000"
+      ]
+    }
+  },
+  "dual_encoding": {
+    "markers": ["o", "s", "^", "D", "v", "P", "X", "*"],
+    "linestyles": ["-", "--", "-.", ":", [0, [5, 1]], [0, [3, 1, 1, 1]]],
+    "hatches": ["", "///", "...", "xxx", "\\\\\\", "+++"],
+    "neutral_ink": "#1F2933",
+    "grid_color": "#D9E2EC",
+    "background_color": "#FFFFFF"
+  },
+  "font_fallbacks": {
+    "latin_sans": [
+      "Arial",
+      "Helvetica",
+      "Liberation Sans",
+      "DejaVu Sans",
+      "Nimbus Sans",
+      "sans-serif"
+    ],
+    "cjk_sans": [
+      "Noto Sans CJK SC",
+      "Noto Sans SC",
+      "Source Han Sans SC",
+      "WenQuanYi Zen Hei",
+      "WenQuanYi Micro Hei",
+      "Microsoft YaHei",
+      "PingFang SC",
+      "SimHei",
+      "Droid Sans Fallback"
+    ],
+    "svg_fonttype": "none",
+    "pdf_fonttype": 42
+  }
+}
