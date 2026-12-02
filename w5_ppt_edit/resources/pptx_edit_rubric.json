@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "academic-ppt-generate-and-edit",
+  "purpose": "Reusable academic slide generation, surgical editing, geometry/typography audit, and source-grounding rubric aligned with Bohrium ppt-6ad93034.",
+  "evaluation_dimensions": {
+    "practical_effectiveness": {
+      "weight": 40,
+      "subcriteria": {
+        "task_completion": 15,
+        "result_correctness": 15,
+        "result_completeness": 5,
+        "verifiability": 5
+      },
+      "six_mandatory_elements": [
+        "paper_narrative_arc",
+        "slide_structure_and_roles",
+        "figure_table_citation_binding",
+        "speaker_notes_and_delivery_order",
+        "template_master_and_typography_constraints",
+        "rendered_export_and_visual_check"
+      ]
+    },
+    "usage_gain": {
+      "weight": 25,
+      "subcriteria": {
+        "quality_gain": 15,
+        "efficiency_gain": 5,
+        "verifiable_gain": 5
+      }
+    },
+    "innovation_gain": {
+      "weight": 15,
+      "subcriteria": {
+        "new_capabilities": 5,
+        "method_improvements": 5,
+        "innovation_evidence": 5
+      }
+    },
+    "reliability_and_ux": {
+      "weight": 10,
+      "subcriteria": {
+        "invocation_usability": 3,
+        "runtime_stability": 4,
+        "exception_handling": 3
+      }
+    },
+    "ecosystem_contribution": {
+      "weight": 10,
+      "subcriteria": {
+        "documentation_completeness": 3,
+        "resource_reusability": 4,
+        "sharing_value": 3
+      }
+    }
+  },
+  "layout_and_typography_thresholds": {
+    "default_canvas_inches": {
+      "width": 13.333,
+      "height": 7.5
+    },
+    "min_title_font_pt": 20.0,
+    "min_body_font_pt": 14.0,
+    "min_table_font_pt": 12.0,
+    "min_footer_font_pt": 9.0,
+    "footer_band_top_ratio": 0.86,
+    "max_shape_overlap_ratio": 0.05,
+    "max_canvas_overflow_inches": 0.12,
+    "max_body_words_per_slide": 120,
+    "max_cjk_chars_per_slide": 200,
+    "max_total_chars_per_slide": 780,
+    "max_bullets_per_slide": 6,
+    "max_chars_per_bullet": 160,
+    "max_estimated_box_fill_ratio": 1.35,
+    "max_image_aspect_distortion": 0.10,
+    "min_png_preview_width_px": 640,
+    "min_png_preview_height_px": 360
+  },
+  "surgical_edit_preservation_rules": {
+    "preserve_untouched_slides_bit_exact": true,
+    "preserve_slide_masters_layouts_themes": true,
+    "require_every_patch_op_verified_in_output_xml": true,
+    "require_slide_by_slide_diff_ledger": true,
+    "forbid_collateral_edits_on_protected_slides": true,
+    "require_rollback_reference_to_base_pptx": true
+  },
+  "grounding_and_honesty_rules": {
+    "forbid_placeholder_strings": [
+      "lorem ipsum",
+      "insert figure here",
+      "placeholder",
+      "tbd",
+      "todo:",
+      "sample text",
+      "click to add",
+      "dummy chart",
+      "xxx%"
+    ],
+    "require_evidence_locator_per_slide": true,
+    "numeric_grounding_relative_tolerance": 1e-4,
+    "ignore_trivial_integers_max": 31,
+    "ignore_year_range": [1900, 2100],
+    "honesty_tags": {
+      "[NOT_REPORTED]": "Value or detail is absent from all /input/ source files.",
+      "[UNREADABLE]": "Source page, formula, or table cell could not be cleanly extracted.",
+      "[BITMAP_SOURCE_ONLY]": "Paper figure is a raster image without raw numeric table; embedded directly without fabricated redraw.",
+      "[UNVERIFIED]": "Claim or figure metadata could not be cross-checked against primary /input/ data.",
+      "[TEMPLATE_FALLBACK]": "Requested layout slot or font was unavailable; deterministic fallback applied and recorded.",
+      "[RENDER_FALLBACK]": "LibreOffice/pdftoppm unavailable; rendered preview via OOXML-XML matplotlib or stdlib fallback."
+    }
+  },
+  "audience_presets": {
+    "group_meeting": {
+      "typical_slides": [8, 12],
+      "emphasis": ["problem", "method_details", "ablations", "failure_cases", "next_steps"],
+      "tone": "technical and candid"
+    },
+    "conference_talk": {
+      "typical_slides": [10, 15],
+      "emphasis": ["hook_problem", "key_insight", "core_results", "limitations", "takeaway"],
+      "tone": "concise assertion-evidence"
+    },
+    "thesis_or_midterm": {
+      "typical_slides": [12, 20],
+      "emphasis": ["motivation", "contributions", "methodology", "experiments", "schedule_and_risks"],
+      "tone": "structured and rigorous"
+    },
+    "grant_or_review": {
+      "typical_slides": [8, 14],
+      "emphasis": ["significance", "innovation", "quantitative_benchmarks", "feasibility", "deliverables"],
+      "tone": "evidence-led and decision-oriented"
+    }
+  },
+  "narrative_roles": [
+    "title",
+    "motivation_problem",
+    "background_gap",
+    "method_overview",
+    "method_detail",
+    "experimental_setup",
+    "main_results_table",
+    "main_results_figure",
+    "ablation_analysis",
+    "case_study",
+    "limitations_risks",
+    "conclusion_takeaways",
+    "backup_appendix"
+  ]
+}

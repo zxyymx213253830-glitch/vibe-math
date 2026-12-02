@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Declarative JSON specifications for Mode A (deck_spec.json) and Mode B (edit_patch.json) in pptx_build_and_edit.py.",
+  "mode_a_deck_spec_schema": {
+    "required": ["deck_title", "slides"],
+    "properties": {
+      "case_id": {"type": "string", "description": "Copied verbatim from /input/case.json."},
+      "deck_title": {"type": "string"},
+      "subtitle": {"type": "string"},
+      "authors": {"type": "string"},
+      "venue_or_date": {"type": "string"},
+      "audience": {"type": "string", "enum": ["group_meeting", "conference_talk", "thesis_or_midterm", "grant_or_review", "general_academic"]},
+      "duration_minutes": {"type": "number"},
+      "template_pptx": {"type": ["string", "null"], "description": "Optional path to organizer .pptx/.potx template for theme/master/canvas inheritance."},
+      "footer_text": {"type": "string"},
+      "canvas_inches": {
+        "type": "object",
+        "properties": {"width": {"type": "number", "default": 13.333}, "height": {"type": "number", "default": 7.5}}
+      },
+      "theme": {
+        "type": "object",
+        "properties": {
+          "font_family": {"type": "string", "default": "DejaVu Sans"},
+          "primary_hex": {"type": "string", "default": "#1B365D"},
+          "accent_hex": {"type": "string", "default": "#0077B6"},
+          "bg_hex": {"type": "string", "default": "#FFFFFF"},
+          "surface_hex": {"type": "string", "default": "#F4F7FA"},
+          "text_hex": {"type": "string", "default": "#1F2933"},
+          "muted_hex": {"type": "string", "default": "#52606D"}
+        }
+      },
+      "slides": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["slide_id", "role", "layout", "title"],
+          "properties": {
+            "slide_id": {"type": "string"},
+            "role": {"type": "string"},
+            "layout": {
+              "type": "string",
+              "enum": ["title", "bullets", "two_column", "table", "figure_and_bullets", "chart_and_bullets", "section_divider", "conclusion"]
+            },
+            "title": {"type": "string", "description": "Assertion-evidence headline stating the slide takeaway."},
+            "subtitle": {"type": "string"},
+            "bullets": {"type": "array", "items": {"type": "string"}},
+            "left_heading": {"type": "string"},
+            "left_bullets": {"type": "array", "items": {"type": "string"}},
+            "right_heading": {"type": "string"},
+            "right_bullets": {"type": "array", "items": {"type": "string"}},
+            "table": {
+              "type": "object",
+              "properties": {
+                "caption": {"type": "string"},
+                "headers": {"type": "array", "items": {"type": "string"}},
+                "rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}},
+                "highlight_row": {"type": ["integer", "null"]},
+                "source_ref": {"type": "string"}
+              }
+            },
+            "figure": {
+              "type": "object",
+              "properties": {
+                "image_path": {"type": "string", "description": "Absolute path to original raster/PNG/JPG figure under /input/."},
+                "caption": {"type": "string"},
+                "source_ref": {"type": "string"},
+                "handling_mode": {"type": "string", "enum": ["original_embed", "data_bound_redraw"]}
+              }
+            },
+            "chart": {
+              "type": "object",
+              "properties": {
+                "chart_type": {"type": "string", "enum": ["bar", "grouped_bar", "line"]},
+                "title": {"type": "string"},
+                "x_label": {"type": "string"},
+                "y_label": {"type": "string"},
+                "categories": {"type": "array", "items": {"type": "string"}},
+                "series": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {"type": "string"},
+                      "values": {"type": "array", "items": {"type": "number"}}
+                    }
+                  }
+                },
+                "source_ref": {"type": "string"}
+              }
+            },
+            "callout": {"type": "string"},
+            "speaker_notes": {"type": "string"},
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source_file": {"type": "string"},
+                  "locator": {"type": "string"},
+                  "claim_or_value": {"type": "string"}
+                }
+              }
+            },
+            "uncertainties": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    }
+  },
+  "mode_b_edit_patch_schema": {
+    "required": ["operations"],
+    "properties": {
+      "case_id": {"type": "string"},
+      "base_pptx": {"type": "string", "description": "Path to existing .pptx deck to edit surgically."},
+      "edit_summary": {"type": "string"},
+      "protected_slides": {
+        "type": "array",
+        "items": {"type": "integer"},
+        "description": "1-based slide indices in the base deck that MUST remain bit-exact untouched."
+      },
+      "operations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["op"],
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "update_title",
+                "update_text",
+                "replace_table_cell",
+                "update_notes",
+                "fix_font_or_overflow",
+                "insert_figure",
+                "add_slide",
+                "delete_slide",
+                "reorder_slides"
+              ]
+            },
+            "slide_index": {"type": "integer", "description": "1-based slide index in the base deck (before reorder/delete)."},
+            "shape_id": {"type": ["string", "integer"]},
+            "shape_name": {"type": "string"},
+            "match_text": {"type": "string"},
+            "replace_from": {"type": "string"},
+            "replace_to": {"type": "string"},
+            "new_title": {"type": "string"},
+            "new_text": {"type": "string"},
+            "bullets": {"type": "array", "items": {"type": "string"}},
+            "table_index": {"type": "integer", "default": 0},
+            "row": {"type": "integer", "description": "0-based table row index."},
+            "col": {"type": "integer", "description": "0-based table column index."},
+            "expected_old_value": {"type": "string"},
+            "new_value": {"type": "string"},
+            "new_notes": {"type": "string"},
+            "append_notes": {"type": "string"},
+            "min_font_pt": {"type": "number"},
+            "max_font_pt": {"type": "number"},
+            "font_family": {"type": "string"},
+            "shrink_to_fit": {"type": "boolean"},
+            "image_path": {"type": "string"},
+            "caption": {"type": "string"},
+            "left_in": {"type": "number"},
+            "top_in": {"type": "number"},
+            "width_in": {"type": "number"},
+            "height_in": {"type": "number"},
+            "preserve_aspect": {"type": "boolean", "default": true},
+            "insert_after_slide": {"type": "integer", "description": "1-based slide index after which to insert; 0 for beginning, -1 for end."},
+            "clone_layout_from_slide": {"type": "integer", "description": "Optional 1-based base slide whose slideLayout relationship is inherited."},
+            "slide_spec": {"type": "object", "description": "Same structure as a slide entry in mode_a_deck_spec_schema."},
+            "new_order": {"type": "array", "items": {"type": "integer"}, "description": "1-based permutation of remaining slides."},
+            "reason": {"type": "string"},
+            "evidence_ref": {"type": "string"}
+          }
+        }
+      },
+      "slide_evidence_overrides": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "slide_index": {"type": "integer"},
+            "role": {"type": "string"},
+            "evidence_refs": {"type": "array"}
+          }
+        }
+      }
+    }
+  },
+  "illustrative_patch_example": {
+    "case_id": "EXAMPLE_EDIT_001",
+    "edit_summary": "Update Table 1 accuracy from updated_results.csv, refine Slide 3 title, add Limitations slide, preserve Slides 1-2.",
+    "protected_slides": [1, 2],
+    "operations": [
+      {
+        "op": "update_title",
+        "slide_index": 3,
+        "new_title": "Adaptive Pruning Cuts Latency by 41.2% at Iso-Accuracy",
+        "reason": "Convert descriptive title to assertion-evidence headline grounded in Table 1.",
+        "evidence_ref": "updated_results.csv:row_3"
+      },
+      {
+        "op": "replace_table_cell",
+        "slide_index": 4,
+        "table_index": 0,
+        "row": 2,
+        "col": 1,
+        "expected_old_value": "88.4%",
+        "new_value": "91.7%",
+        "reason": "Sync revised benchmark accuracy from updated_results.csv.",
+        "evidence_ref": "updated_results.csv:row_3:col_accuracy"
+      },
+      {
+        "op": "fix_font_or_overflow",
+        "slide_index": 4,
+        "min_font_pt": 14.0,
+        "shrink_to_fit": true,
+        "reason": "Ensure all body text meets 14pt legibility threshold."
+      },
+      {
+        "op": "add_slide",
+        "insert_after_slide": 5,
+        "clone_layout_from_slide": 3,
+        "slide_spec": {
+          "slide_id": "S_LIMITATIONS",
+          "role": "limitations_risks",
+          "layout": "bullets",
+          "title": "Limitations: Single-Node Scope and Quantization Sensitivity",
+          "bullets": [
+            "Evaluated only on single-GPU setups; multi-node scaling is [NOT_REPORTED].",
+            "4-bit quantization degrades accuracy by 1.9% on long-tail classes (Sec. 5)."
+          ],
+          "speaker_notes": "Acknowledge hardware scope and quantization boundary before Q&A.",
+          "evidence_refs": [{"source_file": "paper.md", "locator": "Section 5", "claim_or_value": "1.9% drop at 4-bit"}]
+        },
+        "reason": "Add explicit limitations slide required by reviewers."
+      }
+    ]
+  }
+}
