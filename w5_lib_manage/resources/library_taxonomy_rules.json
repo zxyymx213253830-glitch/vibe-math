@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0.0",
+  "name": "scientific-research-library-taxonomy-v1",
+  "description": "Reusable non-destructive research library folder taxonomy, canonical naming grammar, version-lineage precedence, duplicate handling, metadata provenance hierarchy, and quarantine rules.",
+  "principles": {
+    "non_destructive": true,
+    "never_delete_inputs": true,
+    "never_merge_distinct_sha256": true,
+    "bijective_rollback_required": true,
+    "metadata_must_be_grounded": true
+  },
+  "control_files_excluded_by_default": [
+    "case.json",
+    "task.md"
+  ],
+  "folder_taxonomy": {
+    "governance": "00_Governance_And_Indexes",
+    "main_paper": "01_Papers_Canonical",
+    "version_history": "02_Version_History",
+    "supplement": "03_Supplements_And_Appendices",
+    "dataset": "04_Data_And_Instrument_Raw",
+    "instrument_raw": "04_Data_And_Instrument_Raw",
+    "code": "05_Code_And_Workflows",
+    "notes": "06_Notes_And_Bibliography",
+    "bibliography": "06_Notes_And_Bibliography",
+    "admin_note": "06_Notes_And_Bibliography/Admin_Version_Notes",
+    "alias_map": "00_Governance_And_Indexes/Aliases",
+    "companion_metadata": "00_Governance_And_Indexes/Companion_Metadata",
+    "figure": "07_Figures_And_Media",
+    "archive": "08_Archives_Unpacked_Manifest",
+    "other": "80_Inbox_Needs_Metadata",
+    "duplicates_archive": "90_Duplicates_Archive",
+    "quarantine": "99_Conflict_Quarantine"
+  },
+  "naming_convention": {
+    "canonical_pattern": "{year}_{first_author}_{short_title}{role_suffix}{version_suffix}{ext}",
+    "fallback_year_token": "UNDATED",
+    "fallback_author_token": "UnknownAuthor",
+    "max_short_title_chars": 48,
+    "max_filename_chars": 120,
+    "preserve_cjk": true,
+    "ascii_only": false,
+    "forbidden_filename_chars_regex": "[<>:\"/\\\\|?*\\x00-\\x1f]",
+    "collision_disambiguation_suffix": "__c{index}_h{sha8}",
+    "role_suffix_map": {
+      "main_paper": "",
+      "supplement": "_SI",
+      "dataset": "_Data",
+      "instrument_raw": "_RawData",
+      "code": "_Code",
+      "notes": "_Notes",
+      "bibliography": "_Bib",
+      "figure": "_Fig",
+      "archive": "_Archive",
+      "admin_note": "_AdminNote",
+      "alias_map": "_AliasMap",
+      "companion_metadata": "_Meta",
+      "other": ""
+    }
+  },
+  "allowed_actions": [
+    "keep",
+    "rename_move",
+    "archive_duplicate",
+    "link_version",
+    "quarantine"
+  ],
+  "artifact_role_rules": {
+    "admin_note_filename_tokens": [
+      "changelog",
+      "version_note",
+      "version_notes",
+      "versioning",
+      "release_notes",
+      "handover",
+      "readme",
+      "revision_log",
+      "errata",
+      "deprecation",
+      "change_log",
+      "版本说明",
+      "变更记录",
+      "交接说明"
+    ],
+    "alias_map_filename_tokens": [
+      "alias",
+      "aliases",
+      "rename_map",
+      "filename_map",
+      "mapping",
+      "别名",
+      "映射"
+    ],
+    "companion_metadata_filename_tokens": [
+      "metadata",
+      "manifest",
+      "catalog",
+      "inventory",
+      "index",
+      "file_list",
+      "清单",
+      "元数据",
+      "台账"
+    ],
+    "supplement_filename_tokens": [
+      "supplement",
+      "supplementary",
+      "supporting",
+      "appendix",
+      "rebuttal",
+      "response_to_reviewers",
+      "si",
+      "sm",
+      "补充材料",
+      "附录",
+      "回复信"
+    ],
+    "extension_default_roles": {
+      ".pdf": "main_paper",
+      ".tex": "main_paper",
+      ".docx": "main_paper",
+      ".doc": "main_paper",
+      ".rtf": "main_paper",
+      ".bib": "bibliography",
+      ".ris": "bibliography",
+      ".enw": "bibliography",
+      ".csl": "bibliography",
+      ".csv": "dataset",
+      ".tsv": "dataset",
+      ".xlsx": "dataset",
+      ".xls": "dataset",
+      ".parquet": "dataset",
+      ".h5": "instrument_raw",
+      ".hdf5": "instrument_raw",
+      ".nc": "instrument_raw",
+      ".fits": "instrument_raw",
+      ".mat": "instrument_raw",
+      ".raw": "instrument_raw",
+      ".py": "code",
+      ".r": "code",
+      ".m": "code",
+      ".jl": "code",
+      ".sh": "code",
+      ".ipynb": "code",
+      ".sql": "code",
+      ".md": "notes",
+      ".txt": "notes",
+      ".rst": "notes",
+      ".org": "notes",
+      ".json": "dataset",
+      ".yaml": "notes",
+      ".yml": "notes",
+      ".png": "figure",
+      ".jpg": "figure",
+      ".jpeg": "figure",
+      ".tif": "figure",
+      ".tiff": "figure",
+      ".svg": "figure",
+      ".eps": "figure",
+      ".zip": "archive",
+      ".tar": "archive",
+      ".gz": "archive",
+      ".tgz": "archive",
+      ".bz2": "archive",
+      ".xz": "archive",
+      ".7z": "archive"
+    }
+  },
+  "version_lineage_rules": {
+    "stage_rank": {
+      "obsolete": 5,
+      "deprecated": 5,
+      "backup": 10,
+      "old": 15,
+      "rough": 20,
+      "raw_draft": 20,
+      "draft": 30,
+      "wip": 30,
+      "preprint": 40,
+      "arxiv": 40,
+      "submitted": 50,
+      "under_review": 52,
+      "revision": 60,
+      "revised": 60,
+      "r1": 61,
+      "r2": 62,
+      "r3": 63,
+      "accepted": 70,
+      "proof": 75,
+      "camera_ready": 80,
+      "final": 82,
+      "published": 90,
+      "vor": 95,
+      "corrected": 96
+    },
+    "canonical_selection_priority": [
+      "admin_note_explicit_canonical",
+      "not_deprecated_or_backup",
+      "higher_stage_rank",
+      "higher_semver_tuple",
+      "newer_explicit_date_in_content_or_name",
+      "newer_mtime_utc",
+      "lexicographical_relpath"
+    ],
+    "duplicate_primary_priority": [
+      "not_in_backup_or_tmp_dir",
+      "not_copy_or_backup_filename",
+      "has_companion_metadata_link",
+      "shallower_directory_depth",
+      "shorter_clean_path",
+      "lexicographical_relpath"
+    ],
+    "distinct_version_preservation_policy": "NEVER mark distinct SHA-256 versions as archive_duplicate or delete them. Keep the canonical latest version in its primary folder (action=rename_move or keep) and place older/alternate distinct versions in 02_Version_History/<lineage_id>/ with action=link_version and explicit predecessor/successor edges."
+  },
+  "metadata_provenance_hierarchy": [
+    "admin_note",
+    "companion_table",
+    "bib_ris_entry",
+    "embedded_document_properties",
+    "document_content_text",
+    "filename_cue"
+  ],
+  "quarantine_criteria": {
+    "zero_byte_file": {
+      "tag": "[CORRUPTED_FILE]",
+      "subfolder": "zero_byte_or_corrupted",
+      "action": "quarantine"
+    },
+    "corrupted_binary_or_unparseable_header": {
+      "tag": "[CORRUPTED_FILE]",
+      "subfolder": "zero_byte_or_corrupted",
+      "action": "quarantine"
+    },
+    "extension_magic_mismatch": {
+      "tag": "[EXTENSION_MISMATCH]",
+      "subfolder": "extension_mismatch",
+      "action": "quarantine"
+    },
+    "permission_denied": {
+      "tag": "[PERMISSION_DENIED]",
+      "subfolder": "permission_denied_unreadable",
+      "action": "quarantine"
+    },
+    "broken_or_unfollowed_symlink": {
+      "tag": "[SYMLINK_NOT_FOLLOWED]",
+      "subfolder": "symlinks",
+      "action": "quarantine"
+    },
+    "unsafe_archive_path_traversal": {
+      "tag": "[CORRUPTED_FILE]",
+      "subfolder": "unsafe_archives",
+      "action": "quarantine"
+    }
+  },
+  "uncertainty_tags": {
+    "[CORRUPTED_FILE]": "Zero-byte file, broken container/header, or unsafe archive structure.",
+    "[EXTENSION_MISMATCH]": "File extension disagrees with detected magic bytes or content signature.",
+    "[PERMISSION_DENIED]": "File or directory could not be read due to OS permission restrictions.",
+    "[SYMLINK_NOT_FOLLOWED]": "Symbolic link detected; not traversed to prevent loops or outside-root reads.",
+    "[ARCHIVE_NOT_EXTRACTED]": "Archive inspected via manifest only; contents preserved intact without extraction.",
+    "[MISSING_METADATA]": "One or more bibliographic/project metadata fields are absent from all verified sources.",
+    "[AMBIGUOUS_VERSION]": "Multiple distinct versions belong to the same work, but precedence cannot be strictly proved.",
+    "[UNVERIFIED_EXTERNAL]": "External reference or claim cannot be verified strictly from /input files."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "rubric_name": "Scientific Code Generation, Reproducible Execution, and Grounding Rubric",
+  "aligned_topic": "科研代码生成与执行 (challenge-9ec929fe)",
+  "scoring_dimensions": {
+    "practical_effectiveness": {
+      "weight": 40,
+      "subcriteria": {
+        "task_completion": 15,
+        "result_correctness_anti_silent_error": 15,
+        "result_completeness": 5,
+        "verifiability_and_reproducibility": 5
+      }
+    },
+    "usage_gain": {
+      "weight": 25,
+      "subcriteria": {
+        "quality_gain": 15,
+        "efficiency_gain": 5,
+        "verifiable_gain": 5
+      }
+    },
+    "innovation_gain": {
+      "weight": 15,
+      "subcriteria": {
+        "new_capability": 5,
+        "methodology_improvement": 5,
+        "evidence_of_boundary_and_value": 5
+      }
+    },
+    "reliability_and_ux": {
+      "weight": 10,
+      "subcriteria": {
+        "invocation_usability": 3,
+        "runtime_stability": 4,
+        "exception_handling": 3
+      }
+    },
+    "ecosystem_contribution": {
+      "weight": 10,
+      "subcriteria": {
+        "documentation_completeness": 3,
+        "reusable_assets": 4,
+        "sharing_value": 3
+      }
+    },
+    "github_public_link_bonus": {
+      "weight": 5,
+      "requirement": "Unauthenticated public GitHub URL in GITHUB_URL.txt line 1."
+    }
+  },
+  "engineering_pillars": [
+    {
+      "id": "P1_REPRODUCIBILITY",
+      "title": "Deterministic Execution & Cryptographic Provenance",
+      "checks": [
+        "All RNG streams seeded explicitly (random.seed, np.random.default_rng, random_state, PYTHONHASHSEED).",
+        "Single-threaded BLAS/OpenMP overrides (OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1) and SOURCE_DATE_EPOCH set.",
+        "No wall-clock timestamps embedded inside scientific data/metric artifacts (timestamps live in exec_manifest.json).",
+        "Input files under /input verified immutable via pre/post SHA-256 comparison.",
+        "Dual-run determinism check (--check-determinism) proves bit-identical output artifacts and stdout across reruns.",
+        "Exact command line, Python/package versions, exit code, duration, and stdout/stderr logs archived."
+      ],
+      "enforced_by": [
+        "scripts/repro_exec_runner.py",
+        "scripts/sci_code_grounding_verify.py"
+      ]
+    },
+    {
+      "id": "P2_NUMERICAL_SANITY",
+      "title": "Numerical Hygiene, Units & Analytical-Limit Cross-Checks",
+      "checks": [
+        "All reported and exported numeric outputs asserted finite (no NaN, Inf, -Inf, or string 'NaN'/'Infinity').",
+        "Column names, physical units, and significant figures aligned with input data dictionary before calculation.",
+        "At least one independent analytical-limit, conservation, or algebraic identity cross-check (e.g., OLS normal equations X^T r = 0, sum of subgroup counts == total N, probability mass sums to 1, known closed-form special case).",
+        "Numeric precision preserved during intermediate steps; rounding applied only for presentation with documented precision."
+      ],
+      "enforced_by": [
+        "resources/analysis_script_template.py",
+        "scripts/sci_code_grounding_verify.py"
+      ]
+    },
+    {
+      "id": "P3_ANTI_SILENT_ERROR",
+      "title": "Silent-Error Prevention in Cleaning, Statistics & SQLite",
+      "checks": [
+        "Missing sentinels ('', NA, N/A, NaN, NULL, '-') NEVER silently replaced with 0 in means/aggregations.",
+        "Exact duplicate rows explicitly counted; retain-as-replicates vs deduplicate policy justified against data dictionary and logged (with sensitivity comparison when ambiguous).",
+        "Statistical hypothesis tests check prerequisites (sample size, normality, variance homogeneity) before reporting p-values; use Welch t-test or non-parametric Mann-Whitney/Kruskal-Wallis when assumptions fail.",
+        "SQLite queries opened strictly read-only (file:<uri>?mode=ro), parameterized, and audited for row-count preservation, unintended Cartesian joins, NULL-comparison pitfalls, and empty result sets."
+      ],
+      "enforced_by": [
+        "scripts/sci_env_data_intake.py",
+        "scripts/repro_exec_runner.py",
+        "scripts/sci_code_grounding_verify.py"
+      ]
+    },
+    {
+      "id": "P4_ANTI_LEAKAGE_ANTI_HARDCODE",
+      "title": "Anti-Leakage & Anti-Hardcoded-Answer Discipline",
+      "checks": [
+        "Generated scripts must read actual /input files via real I/O primitives (AST audit blocks hardcoded-answer bypasses).",
+        "Supervised modeling / cross-validation fits scalers, imputers, and encoders strictly inside training folds (no train/test leakage).",
+        "Post-execution script tampering rejected via script SHA-256 verification.",
+        "Every numeric claim in result.json and report.md must ground to actually executed script artifacts or profiled raw inputs."
+      ],
+      "enforced_by": [
+        "scripts/repro_exec_runner.py",
+        "scripts/sci_code_grounding_verify.py"
+      ]
+    },
+    {
+      "id": "P5_VISUAL_ARTIFACT_VERIFICATION",
+      "title": "Headless Plotting & Real Preview Verification",
+      "checks": [
+        "Headless backend enforced (MPLBACKEND=Agg); interactive plt.show() rejected by static AST audit.",
+        "Axes labels, physical units, group legends, and sample sizes (n=...) match raw data dictionary verbatim.",
+        "Every plot or editable visual/document output accompanied by a real rendered PNG or PDF preview validated by binary signature and non-trivial pixel dimensions."
+      ],
+      "enforced_by": [
+        "scripts/repro_exec_runner.py",
+        "scripts/sci_code_grounding_verify.py"
+      ]
+    },
+    {
+      "id": "P6_HONEST_ERROR_HANDLING",
+      "title": "Honest Failure Reporting & Uncertainty Taxonomy",
+      "checks": [
+        "Nonzero exit codes or timeouts are NEVER masked as status='completed'.",
+        "Missing columns, type mismatches, missing packages, empty SQL queries, and numerical overflows trigger explicit diagnose -> degrade/fix -> re-verify or honest partial/failed reporting with preserved failure logs.",
+        "Explicit honesty tags used whenever evidence is unavailable: [NOT_REPORTED], [QUERY_EMPTY], [DEPENDENCY_UNAVAILABLE], [ASSUMPTION_VIOLATED], [REQUIRES_HUMAN_REVIEW].",
+        "Stage-2 early checkpointing preserves partial deliverables within the 64-request / 900-second Harbor budget."
+      ],
+      "enforced_by": [
+        "scripts/repro_exec_runner.py",
+        "scripts/sci_code_grounding_verify.py"
+      ]
+    }
+  ],
+  "honesty_tags": [
+    "[NOT_REPORTED]",
+    "[QUERY_EMPTY]",
+    "[DEPENDENCY_UNAVAILABLE]",
+    "[ASSUMPTION_VIOLATED]",
+    "[PARTIAL_RESULT]",
+    "[REQUIRES_HUMAN_REVIEW]"
+  ]
+}
