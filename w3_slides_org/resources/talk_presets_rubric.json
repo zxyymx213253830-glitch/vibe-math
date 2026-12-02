@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "academic-presentation-organizer",
+  "speaking_rates": {
+    "en_words_per_min": {
+      "slow": 115,
+      "target": 135,
+      "fast": 155
+    },
+    "zh_chars_per_min": {
+      "slow": 190,
+      "target": 220,
+      "fast": 255
+    },
+    "script_vs_slot_ratio": {
+      "min_ratio": 0.40,
+      "max_ratio": 1.35,
+      "exempt_stages": ["title", "qa_backup"]
+    }
+  },
+  "cognitive_load_limits": {
+    "max_on_slide_words_en_warn": 65,
+    "max_on_slide_words_en_error": 95,
+    "max_on_slide_chars_zh_warn": 120,
+    "max_on_slide_chars_zh_error": 170,
+    "max_effective_tokens_warn": 68,
+    "max_effective_tokens_error": 100,
+    "max_bullets_per_slide": 5,
+    "max_bullet_words_en": 24,
+    "max_bullet_chars_zh": 48,
+    "max_assertion_title_words_en": 20,
+    "max_assertion_title_chars_zh": 38,
+    "max_notes_slide_overlap_jaccard": 0.78,
+    "min_speaker_notes_chars_main": 25
+  },
+  "visual_quality_thresholds": {
+    "min_image_width_px": 300,
+    "min_image_height_px": 200,
+    "min_dpi_warn": 150,
+    "max_aspect_ratio": 5.0,
+    "blank_page_pixel_std_threshold": 2.0
+  },
+  "time_budget_tolerances": {
+    "overrun_error_ratio": 1.05,
+    "overrun_warn_ratio": 1.01,
+    "underrun_warn_ratio": 0.75
+  },
+  "generic_topic_titles": [
+    "introduction",
+    "background",
+    "motivation",
+    "related work",
+    "problem",
+    "problem statement",
+    "method",
+    "methods",
+    "methodology",
+    "approach",
+    "proposed method",
+    "architecture",
+    "model",
+    "experiment",
+    "experiments",
+    "experimental setup",
+    "setup",
+    "evaluation",
+    "result",
+    "results",
+    "main results",
+    "ablation",
+    "ablation study",
+    "analysis",
+    "discussion",
+    "limitation",
+    "limitations",
+    "conclusion",
+    "conclusions",
+    "summary",
+    "future work",
+    "overview",
+    "outline",
+    "agenda",
+    "table of contents",
+    "contents",
+    "引言",
+    "背景",
+    "研究背景",
+    "研究动机",
+    "相关工作",
+    "问题定义",
+    "研究问题",
+    "方法",
+    "研究方法",
+    "方法介绍",
+    "模型架构",
+    "实验",
+    "实验设置",
+    "实验结果",
+    "主要结果",
+    "结果",
+    "结果分析",
+    "消融实验",
+    "讨论",
+    "局限性",
+    "总结",
+    "结论",
+    "展望",
+    "未来工作",
+    "目录",
+    "大纲",
+    "汇报提纲"
+  ],
+  "evidence_strength_levels": [
+    {
+      "code": "STRONG_DIRECT",
+      "description": "Backed by direct quantitative experimental results, statistical significance, or formal proof in the source material."
+    },
+    {
+      "code": "MODERATE_CONDITIONAL",
+      "description": "Supported by source data under specific datasets, parameter regimes, or explicit assumptions."
+    },
+    {
+      "code": "PRELIMINARY_EXPLORATORY",
+      "description": "Pilot results, small-sample observations, ablation hints, or ongoing work requiring further validation."
+    },
+    {
+      "code": "QUALITATIVE_OBSERVATION",
+      "description": "Case study, error inspection, visual example, or conceptual/architectural argument."
+    },
+    {
+      "code": "EXTERNAL_CITED",
+      "description": "Attributed to prior literature cited inside the source paper rather than newly measured by the authors."
+    },
+    {
+      "code": "CONTEXT_FRAMING",
+      "description": "Title, framing, research question statement, or structural signpost not making a new empirical claim."
+    },
+    {
+      "code": "NOT_REPORTED",
+      "description": "Requested detail is absent or unreadable in the provided source material and explicitly disclosed."
+    }
+  ],
+  "overclaim_phrases": [
+    "conclusively proves",
+    "definitively proves",
+    "universally outperforms",
+    "always outperforms",
+    "completely solves",
+    "guarantees optimal",
+    "zero limitations",
+    "彻底解决",
+    "完全证明",
+    "绝对优于",
+    "在所有场景下均最优",
+    "毫无局限"
+  ],
+  "uncertainty_markers": [
+    "[NOT_REPORTED]",
+    "[FIGURE_UNAVAILABLE_PLACEHOLDER]",
+    "[LOW_RES_FIGURE]",
+    "[FORMULA_CHECK_REQUIRED]",
+    "[FONT_SUBSTITUTED]",
+    "[FONT_MISSING_IN_ENV]",
+    "[UNVERIFIED]",
+    "[MISSING_IN_SOURCE]"
+  ],
+  "talk_presets": {
+    "5min_lightning": {
+      "label": "5-Minute Lightning / Spotlight Talk",
+      "default_duration_sec": 300,
+      "qa_budget_sec": 60,
+      "recommended_main_slides": [5, 7],
+      "recommended_backup_slides": [2, 3],
+      "section_time_ratios": {
+        "title": 0.06,
+        "problem_context": 0.20,
+        "method_design": 0.28,
+        "evidence_results": 0.30,
+        "limitations_takeaway": 0.16
+      },
+      "guidance": "One core problem, one key mechanism, one decisive quantitative result, one honest boundary + takeaway. Cut all secondary ablations and extended related work to backup slides."
+    },
+    "10min_short": {
+      "label": "10-Minute Short Oral / Workshop Talk",
+      "default_duration_sec": 600,
+      "qa_budget_sec": 120,
+      "recommended_main_slides": [8, 11],
+      "recommended_backup_slides": [2, 4],
+      "section_time_ratios": {
+        "title": 0.05,
+        "problem_context": 0.20,
+        "method_design": 0.30,
+        "evidence_results": 0.30,
+        "limitations_takeaway": 0.15
+      },
+      "guidance": "Focus on research gap, core architectural/theoretical novelty, headline benchmark + 1 key ablation, and transparent scope limitations."
+    },
+    "12min_conference": {
+      "label": "12-Minute Conference Oral Presentation",
+      "default_duration_sec": 720,
+      "qa_budget_sec": 180,
+      "recommended_main_slides": [10, 14],
+      "recommended_backup_slides": [3, 5],
+      "section_time_ratios": {
+        "title": 0.04,
+        "problem_context": 0.18,
+        "method_design": 0.30,
+        "evidence_results": 0.33,
+        "limitations_takeaway": 0.15
+      },
+      "guidance": "Balance motivation with crisp methodological intuition, highlight primary quantitative gains with baselines and ablations, and close with boundaries + reproducible takeaway."
+    },
+    "15min_conference": {
+      "label": "15-Minute Full Conference / Symposium Talk",
+      "default_duration_sec": 900,
+      "qa_budget_sec": 300,
+      "recommended_main_slides": [12, 16],
+      "recommended_backup_slides": [3, 6],
+      "section_time_ratios": {
+        "title": 0.04,
+        "problem_context": 0.18,
+        "method_design": 0.30,
+        "evidence_results": 0.33,
+        "limitations_takeaway": 0.15
+      },
+      "guidance": "Include clean problem framing, method intuition plus one technical deep-dive slide, main results, ablation/error analysis, and explicit limitations."
+    },
+    "25min_defense": {
+      "label": "25-Minute Thesis Defense / Invited Seminar",
+      "default_duration_sec": 1500,
+      "qa_budget_sec": 600,
+      "recommended_main_slides": [16, 24],
+      "recommended_backup_slides": [4, 8],
+      "section_time_ratios": {
+        "title": 0.03,
+        "problem_context": 0.17,
+        "method_design": 0.32,
+        "evidence_results": 0.32,
+        "limitations_takeaway": 0.16
+      },
+      "guidance": "Emphasize originality, formal assumptions, rigorous experimental controls, failure-mode boundaries, and concrete scholarly contribution."
+    },
+    "group_meeting": {
+      "label": "Lab Group Meeting / Progress & Method Deep-Dive",
+      "default_duration_sec": 1200,
+      "qa_budget_sec": 600,
+      "recommended_main_slides": [10, 16],
+      "recommended_backup_slides": [2, 5],
+      "section_time_ratios": {
+        "title": 0.03,
+        "problem_context": 0.14,
+        "method_design": 0.38,
+        "evidence_results": 0.27,
+        "limitations_takeaway": 0.18
+      },
+      "guidance": "Minimize broad textbook intro; maximize implementation mechanics, diagnostic plots, failure cases, open risks, and next-step experiments."
+    },
+    "grant_review": {
+      "label": "Project / Grant / Milestone Review",
+      "default_duration_sec": 900,
+      "qa_budget_sec": 300,
+      "recommended_main_slides": [10, 14],
+      "recommended_backup_slides": [3, 6],
+      "section_time_ratios": {
+        "title": 0.04,
+        "problem_context": 0.20,
+        "method_design": 0.24,
+        "evidence_results": 0.36,
+        "limitations_takeaway": 0.16
+      },
+      "guidance": "Lead with verifiable milestones, claim-to-evidence strength, quantitative KPI comparisons, risk mitigation, and boundary conditions."
+    }
+  },
+  "audience_profiles": {
+    "conference_peers": {
+      "label": "Domain Conference Peers",
+      "prior_knowledge": "High familiarity with standard benchmarks and terminology; low patience for textbook background.",
+      "background_ratio_max": 0.22,
+      "jargon_policy": "Use standard subfield notation; define only newly introduced symbols and metrics.",
+      "primary_scrutiny": ["novelty vs closest baseline", "ablation attribution", "compute/fairness of comparison", "generalization limits"],
+      "qa_focus_categories": ["mechanism", "baselines_controls", "data_statistics", "limitations_scope"]
+    },
+    "thesis_committee": {
+      "label": "Thesis / Defense Committee",
+      "prior_knowledge": "Broad senior academic expertise; some members outside narrow sub-niche.",
+      "background_ratio_max": 0.25,
+      "jargon_policy": "Define niche acronyms on first mention; state formal assumptions and validity boundaries explicitly.",
+      "primary_scrutiny": ["original contribution", "theoretical/statistical rigor", "threats to validity", "scope boundaries"],
+      "qa_focus_categories": ["mechanism", "data_statistics", "baselines_controls", "limitations_scope"]
+    },
+    "research_group": {
+      "label": "Internal Lab / Research Group",
+      "prior_knowledge": "Shared context on project history and codebase; wants technical details and bottlenecks.",
+      "background_ratio_max": 0.18,
+      "jargon_policy": "Direct technical notation permitted; emphasize equations, hyperparameters, and failure diagnostics.",
+      "primary_scrutiny": ["implementation assumptions", "negative results & error bars", "bottlenecks & next experiments"],
+      "qa_focus_categories": ["mechanism", "data_statistics", "limitations_scope"]
+    },
+    "grant_reviewers": {
+      "label": "Review Panel / Grant & Milestone Evaluators",
+      "prior_knowledge": "Cross-disciplinary experts evaluating impact, evidence rigor, and feasibility.",
+      "background_ratio_max": 0.26,
+      "jargon_policy": "Translate niche jargon into measurable scientific/engineering stakes; tag evidence strength clearly.",
+      "primary_scrutiny": ["claim-to-evidence strength", "deliverable verification", "risks & limitations", "broader impact"],
+      "qa_focus_categories": ["data_statistics", "baselines_controls", "limitations_scope", "mechanism"]
+    },
+    "interdisciplinary_panel": {
+      "label": "Interdisciplinary / General Scientific Audience",
+      "prior_knowledge": "Strong scientific training but unfamiliar with subfield jargon or narrow benchmark names.",
+      "background_ratio_max": 0.30,
+      "jargon_policy": "Explain all domain acronyms and metric scales intuitively; prioritize visual intuition over raw equations.",
+      "primary_scrutiny": ["why the problem matters", "intuitive mechanism", "real-world significance", "limits of applicability"],
+      "qa_focus_categories": ["mechanism", "limitations_scope", "data_statistics"]
+    }
+  },
+  "qa_categories": [
+    "mechanism",
+    "data_statistics",
+    "baselines_controls",
+    "limitations_scope"
+  ],
+  "preferred_fallback_fonts": {
+    "latin": ["DejaVu Sans", "Liberation Sans", "Carlito", "Arial", "Helvetica"],
+    "cjk": [
+      "Noto Sans CJK SC",
+      "Noto Sans SC",
+      "WenQuanYi Zen Hei",
+      "WenQuanYi Micro Hei",
+      "Source Han Sans SC",
+      "Microsoft YaHei",
+      "SimHei",
+      "Droid Sans Fallback"
+    ]
+  }
+}
