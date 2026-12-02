@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "w2-logic-review",
+  "title": "Scientific Paper Logic & Argumentation Audit Rubric",
+  "scope": {
+    "in_scope": [
+      "Claim and qualifier extraction with strict epistemic attribution",
+      "Evidence-to-claim support verification across internal results and cited literature",
+      "Inferential chain integrity (modality inflation, correlation-to-causation, scope overgeneralization, circularity, missing alternatives)",
+      "Cross-section coherence (RQ-to-Results delivery, orphaned contributions, Method-to-Conclusion assumption fidelity, Table/Figure-to-Prose consistency)",
+      "Explainable three-axis severity calibration and sentence-level actionable revision guidance",
+      "Full-document coverage tracking and explicit uncertainty / unchecked-item disclosure"
+    ],
+    "out_of_scope": [
+      "Prose polishing, grammar, and stylistic language editing",
+      "Plagiarism detection and academic misconduct adjudication",
+      "Bibliography formatting style compliance (APA/IEEE/MLA punctuation)",
+      "Raw data re-analysis and statistical recomputation from raw datasets",
+      "Venue selection, acceptance prediction, and submission strategy"
+    ]
+  },
+  "six_review_dimensions": [
+    {
+      "id": "factual_grounding",
+      "zh_label": "事实核验",
+      "description": "Verbatim fidelity between manuscript claims and manuscript-reported observations, tables, figures, counts, and directions."
+    },
+    {
+      "id": "citation_support",
+      "zh_label": "引用支持",
+      "description": "Whether cited external literature is resolved in references, internally consistent across mentions, and appropriately bounded when full cited text is unavailable ([UNVERIFIED_EXTERNAL_REF])."
+    },
+    {
+      "id": "method_design",
+      "zh_label": "方法设计",
+      "description": "Whether the declared study design, controls, evaluation scope, and methodological assumptions are capable of answering the stated research questions and supporting the strength of the conclusions."
+    },
+    {
+      "id": "statistical_reporting",
+      "zh_label": "统计报告",
+      "description": "Alignment between reported quantitative metrics, directional changes, sample sizes, and uncertainty/significance qualifiers in Results/Tables versus verbal claims in Abstract/Discussion/Conclusion (without raw-data recomputation)."
+    },
+    {
+      "id": "argument_chain",
+      "zh_label": "论证链",
+      "description": "Logical validity of the inferential path from premise and evidence to conclusion: absence of correlation-to-causation leaps, universal overgeneralization, circular reasoning, unaddressed confounders, or ungrounded conclusions."
+    },
+    {
+      "id": "academic_norms",
+      "zh_label": "学术规范",
+      "description": "Transparent separation of author claims, cited third-party views, intentional controls, and explicit hypotheticals; fulfillment of promised contributions and honest preservation of limitations across sections."
+    }
+  ],
+  "four_issue_categories": [
+    {
+      "id": "factual_error",
+      "zh_label": "事实错误",
+      "definition": "Direct internal contradiction between a prose claim and reported tables, figures, numbers, or another author statement in the same manuscript."
+    },
+    {
+      "id": "insufficient_evidence",
+      "zh_label": "证据不足",
+      "definition": "Claim strength, causal status, or generalization scope exceeds what the presented methods, results, or citations can support."
+    },
+    {
+      "id": "normative_issue",
+      "zh_label": "规范问题",
+      "definition": "Unfulfilled research questions or orphaned contributions, dropped methodological assumptions, inconsistent operational definitions across sections, or unresolved citation references."
+    },
+    {
+      "id": "advisory_suggestion",
+      "zh_label": "建议性意见",
+      "definition": "Non-fatal clarity or strengthening opportunity where the core argument holds, explicitly separated from verified logical errors."
+    }
+  ],
+  "argument_node_types": [
+    "research_questions",
+    "hypotheses",
+    "method_assumptions",
+    "evidence_items",
+    "findings",
+    "conclusions",
+    "contributions",
+    "limitations",
+    "discourse_markers"
+  ],
+  "attribution_classes": {
+    "author_claim": "Direct assertion, finding, contribution, or conclusion made by the manuscript authors.",
+    "cited_other": "Position, result, or method explicitly attributed to prior work or external authors. Must NEVER be paired against an author_claim as a self-contradiction.",
+    "hypothetical_assumption": "Explicitly marked thought experiment, counterfactual, or simplifying mathematical/modeling assumption. Must NEVER be flagged as an empirical factual error.",
+    "intentional_control": "Explicit baseline, placebo, sham, negative/positive control, or ablation variant. Lower performance or null effect in an intentional control is expected behavior, NOT a contradiction.",
+    "limitation_caveat": "Author-acknowledged boundary condition, threat to validity, or disclaimer. Signals calibrated scientific honesty unless contradicted by an unqualified headline claim elsewhere."
+  },
+  "logic_gap_taxonomy": [
+    {
+      "issue_type": "quantitative_or_directional_contradiction",
+      "review_dimension": "factual_grounding",
+      "issue_category": "factual_error",
+      "default_severity": "critical",
+      "description": "Prose claim asserts a metric direction, zero degradation, or superiority that directly contradicts reported numbers in Tables, Figures, or Results."
+    },
+    {
+      "issue_type": "correlation_to_causation_leap",
+      "review_dimension": "argument_chain",
+      "issue_category": "insufficient_evidence",
+      "default_severity": "major",
+      "description": "Observational, retrospective, or correlational evidence in Methods/Results is escalated into unhedged causal claims in Abstract, Discussion, or Conclusion."
+    },
+    {
+      "issue_type": "unanswered_research_question",
+      "review_dimension": "academic_norms",
+      "issue_category": "normative_issue",
+      "default_severity": "major",
+      "description": "A research question or explicit promise posed in the Introduction is never addressed in Methods or Results and is not transparently deferred."
+    },
+    {
+      "issue_type": "orphaned_contribution",
+      "review_dimension": "academic_norms",
+      "issue_category": "normative_issue",
+      "default_severity": "major",
+      "description": "A headline contribution claimed in Abstract or Introduction lacks any backing body section, proof, algorithm, experiment, or evidence item."
+    },
+    {
+      "issue_type": "scope_overgeneralization",
+      "review_dimension": "argument_chain",
+      "issue_category": "insufficient_evidence",
+      "default_severity": "major",
+      "description": "Findings obtained under narrow conditions (single dataset, single species, small sample, synthetic regime) are stated as universal or domain-general truths without qualification."
+    },
+    {
+      "issue_type": "dropped_method_assumption",
+      "review_dimension": "method_design",
+      "issue_category": "normative_issue",
+      "default_severity": "major",
+      "description": "Critical assumptions or preconditions explicitly declared in Methods are silently omitted when stating unconditional claims in Abstract or Conclusion."
+    },
+    {
+      "issue_type": "ungrounded_conclusion",
+      "review_dimension": "argument_chain",
+      "issue_category": "insufficient_evidence",
+      "default_severity": "major",
+      "description": "Abstract or Conclusion introduces substantive findings, mechanisms, or performance claims absent from the Results section."
+    },
+    {
+      "issue_type": "circular_reasoning",
+      "review_dimension": "argument_chain",
+      "issue_category": "insufficient_evidence",
+      "default_severity": "major",
+      "description": "Argument relies on its own conclusion or a tautological definition/assumption as proof of the conclusion."
+    },
+    {
+      "issue_type": "missing_alternative_explanation",
+      "review_dimension": "method_design",
+      "issue_category": "insufficient_evidence",
+      "default_severity": "minor",
+      "description": "Exclusive or mechanistic explanation is claimed despite plausible confounders or competing mechanisms neither controlled nor discussed."
+    },
+    {
+      "issue_type": "limitation_contradicted_in_headline",
+      "review_dimension": "academic_norms",
+      "issue_category": "normative_issue",
+      "default_severity": "minor",
+      "description": "A caveat acknowledged in Limitations/Discussion is directly contradicted by an unqualified claim in the Abstract or Conclusion."
+    },
+    {
+      "issue_type": "citation_support_gap",
+      "review_dimension": "citation_support",
+      "issue_category": "insufficient_evidence",
+      "default_severity": "minor",
+      "description": "Unresolved citation key, internal inconsistency in how a cited work is characterized across sections, or core empirical premise relying solely on an unprovided external citation ([UNVERIFIED_EXTERNAL_REF])."
+    },
+    {
+      "issue_type": "statistical_direction_or_count_mismatch",
+      "review_dimension": "statistical_reporting",
+      "issue_category": "factual_error",
+      "default_severity": "critical",
+      "description": "Sample size, subset count, significance direction, or statistical summary reported in prose conflicts with another section or table."
+    }
+  ],
+  "severity_rubric": {
+    "axes": [
+      "affects_main_conclusion",
+      "remediability",
+      "affects_reproducibility_or_validity"
+    ],
+    "levels": {
+      "critical": {
+        "zh_label": "严重 (Critical)",
+        "criteria": "Directly invalidates or contradicts a core thesis, primary quantitative result, or causal headline; requires substantive reconciliation, experimental re-evaluation, or major retraction/rewrite of the main conclusion."
+      },
+      "major": {
+        "zh_label": "重要 (Major)",
+        "criteria": "Materially weakens an inferential link, leaves a promised RQ/contribution undelivered, inflates modality/scope beyond evidence, or drops a key methodological condition; affects validity or main claim calibration and requires targeted revision or added evidence."
+      },
+      "minor": {
+        "zh_label": "次要 (Minor)",
+        "criteria": "Localized logical gap, incomplete confounder discussion, minor cross-section framing drift, or unresolved secondary reference that does not overturn the main conclusion and can be fixed via targeted qualification."
+      },
+      "advisory": {
+        "zh_label": "建议 (Advisory)",
+        "criteria": "Optional clarity improvement where the underlying argument chain is sound; strictly separated from errors."
+      }
+    }
+  },
+  "false_positive_guardrails": [
+    "Never plant or force defects on a logically coherent manuscript; returning 0 verified flaws with an explicit Verified Sound Chains ledger is the expected output when no genuine gap exists.",
+    "Never pair a cited_other, hypothetical_assumption, or intentional_control sentence against an author_claim as a self-contradiction.",
+    "Never flag an explicit ablation or negative control degradation as a contradiction to main-model performance.",
+    "Never claim external citation misinterpretation as a confirmed factual error unless the cited document itself is present in /input/ or the manuscript contradicts its own characterization of that citation; otherwise mark needs_review with [UNVERIFIED_EXTERNAL_REF].",
+    "Never claim complete full-paper verification if any page was unreadable/scanned without OCR, garbled, truncated, or missing core sections; populate unchecked_items and uncertainty explicitly.",
+    "Never emit vague revision advice ('建议补充论证', '建议加强逻辑', 'improve clarity'); every revision must name the exact target sentence locator and concrete edit or evidence addition."
+  ],
+  "honesty_markers": {
+    "NOT_REPORTED": "[NOT_REPORTED] Information absent from all provided source files; never inferred or fabricated.",
+    "UNVERIFIED_EXTERNAL_REF": "[UNVERIFIED_EXTERNAL_REF] External cited source is not included in /input/; claim-to-citation fidelity requires external verification.",
+    "UNREADABLE": "[UNREADABLE] Source page, table, or glyph could not be decoded cleanly from the input artifact.",
+    "NEEDS_VERIFICATION": "[NEEDS_VERIFICATION] Potential ambiguity or cross-document dependency requiring human or external confirmation."
+  }
+}
