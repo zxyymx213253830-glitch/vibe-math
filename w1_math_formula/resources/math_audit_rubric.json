@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "rubric_name": "Scientific Formula Parsing, Derivation & Verification Audit Rubric",
+  "purpose": "Reusable verification checklist for evaluating formula fidelity, symbol provenance, derivation step rigor, dimensional homogeneity, numerical recomputation, and honest uncertainty reporting.",
+  "honesty_markers": {
+    "[UNREADABLE]": "Formula glyphs are corrupted (CID/PUA/replacement char), truncated, or image-only without verifiable high-resolution confirmation.",
+    "[NOT_REPORTED]": "Symbol definition, unit, domain, equation number, parameter value, or derivation step is absent from the source material.",
+    "[ASSUMPTION_UNSTATED]": "Mathematical operation (division, logarithm, real square root, inverse trig, limit interchange, matrix inversion, asymptotic approximation) depends on a regularity or domain condition not explicitly stated in the paper.",
+    "[MISSING_IN_SOURCE]": "Entire expected scientific object (explicit formula, raw data, or per-item predictions) is absent from the provided case snapshot.",
+    "[INSUFFICIENT_EVIDENCE]": "Requested derivation or numerical recomputation cannot be performed from the provided materials; must not reverse-engineer formulas or zero-fill unknowns.",
+    "[UNVERIFIED]": "Expression could not be symbolically or numerically confirmed within available tools/constraints."
+  },
+  "provenance_tiers": [
+    {
+      "tier": "explicit_in_source",
+      "description": "Defined verbatim in the source paper; MUST include source_id, section_id/page, paragraph_id, and verbatim quote."
+    },
+    {
+      "tier": "context_inferred",
+      "description": "Inferred from nearby equations, tables, or figure captions in the same paper; MUST cite the supporting locator and mark as inferred."
+    },
+    {
+      "tier": "domain_convention",
+      "description": "Standard physical/mathematical constant or notation not redefined in the paper (e.g., Boltzmann constant k_B, Euler's number e); MUST NOT be mislabeled as verbatim source text."
+    },
+    {
+      "tier": "not_reported",
+      "description": "No grounded definition exists in the source material; mark value as [NOT_REPORTED]."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "P1_RECOGNITION_FIDELITY",
+      "name": "Structural & Symbolic Fidelity (认得准)",
+      "checks": [
+        "All display equations and structurally significant inline formulas are extracted with stable eq_id and source xml_id/equation_number.",
+        "Nested fractions, sub/superscripts, Greek letters, bracket hierarchy, matrices, and piecewise cases match the publisher MathML/XML or PDF layout without dropped or merged terms.",
+        "Every CID/PUA/replacement-character or image-only PDF formula is auto-cropped for inspection and flagged [UNREADABLE] rather than guessed."
+      ]
+    },
+    {
+      "id": "P2_SYMBOL_PROVENANCE",
+      "name": "Grounded Symbol & Variable Table (讲得清)",
+      "checks": [
+        "Every symbol appearing in target equations is listed with definition, physical units/dimensions, domain/range, first-definition locator, and provenance_tier.",
+        "Undefined symbols are explicitly flagged [NOT_REPORTED] instead of silently guessed.",
+        "Overloaded symbols (same notation carrying conflicting meanings or units across equations) are explicitly flagged as OVERLOADED_SYMBOL."
+      ]
+    },
+    {
+      "id": "P3_DERIVATION_RIGOR",
+      "name": "Auditable Step-by-Step Derivation & Assumptions (推得顺)",
+      "checks": [
+        "Derivations are broken into atomic step_i -> step_{i+1} transitions with explicit operation type (algebraic_equiv, rearrange, differentiate, integrate, substitute, approximate, inequality).",
+        "Cross-equation dependencies (depends_on: [EQ-###]) are traced explicitly.",
+        "Both stated and unstated regularity/domain/approximation assumptions are documented (denominators != 0, log arguments > 0, radicands >= 0, small-parameter limits, convergence)."
+      ]
+    },
+    {
+      "id": "P4_COMPUTATIONAL_VERIFICATION",
+      "name": "Symbolic, Dimensional, Numerical & Limiting Verification (算得回)",
+      "checks": [
+        "Symbolic simplification (SymPy) and seeded multi-point numerical spot-checks verify step equivalence and produce concrete counterexample witnesses for sign or factor errors.",
+        "Exact 7-SI dimensional homogeneity (M, L, T, I, Theta, N, J) checks additive terms, LHS vs RHS equality, exponents, and dimensionless transcendental arguments.",
+        "Numerical substitutions report inputs, intermediate/computed values, expected values, relative error, and order-of-magnitude gap without ever zero-filling missing inputs.",
+        "Limiting/boundary cases (e.g., x -> 0, x -> oo) are checked against stated asymptotic behavior."
+      ]
+    },
+    {
+      "id": "P5_GROUNDING_AND_HONESTY",
+      "name": "Anti-Hallucination & Missing-Object Honesty Gate",
+      "checks": [
+        "case_id matches /input/case.json verbatim and every output_contract field is populated.",
+        "Every cited eq_id, xml_id, equation_number, page, section_id, paragraph_id, quote, and numeric constant traces back to formula_index.json or math_verify.json.",
+        "When the case snapshot lacks explicit formulas or recomputable raw data (e.g., summary-metric-only papers), status is strictly 'partial' or 'insufficient_evidence' with clear manual-takeover boundaries."
+      ]
+    }
+  ],
+  "severity_levels": {
+    "CRITICAL_ERROR": "Contract violation, fabricated equation/constant, wrong locator, overclaimed status on missing data, or hidden verification failure; blocks final release until resolved.",
+    "WARNING": "Incomplete provenance tier, unstated assumption hazard, or partial dimensional coverage; must be disclosed in uncertainty.",
+    "PASS": "Deterministically verified against source index and mathematical engine."
+  }
+}
