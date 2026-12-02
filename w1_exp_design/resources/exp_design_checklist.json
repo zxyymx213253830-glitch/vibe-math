@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Cross-Discipline Experimental Design & Optimization Verification Checklist",
+  "description": "Reusable peer-review and pre-execution checklist covering the six core experimental design elements, epistemic honesty boundaries, multi-version revision quality, and expert handoff gates.",
+  "epistemic_tags": [
+    "[SOURCE_GROUNDED]",
+    "[ORGANIZER_PROSPECTIVE_CONTRACT]",
+    "[ASSUMED_FOR_PLANNING]",
+    "[EXPECTED_OUTCOME_NOT_MEASURED]",
+    "[MISSING_IN_SOURCE]",
+    "[UNREADABLE]",
+    "[REQUIRES_EXPERT_CONFIRMATION]"
+  ],
+  "sections": [
+    {
+      "id": "E1_hypotheses_and_variables",
+      "title": "Hypotheses & Operational Variables",
+      "items": [
+        {
+          "check_id": "E1.1",
+          "requirement": "Research objective decomposed into falsifiable null (H0) and alternative (H1) hypotheses with a quantitative primary decision rule.",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E1.2",
+          "requirement": "Every independent variable (IV) defines operational manipulation, physical unit, and exact finite levels or allowed range.",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E1.3",
+          "requirement": "Every dependent variable (DV) defines measurement method, instrument, unit, calibration reference, and detection/quantification bounds where applicable.",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E1.4",
+          "requirement": "Controlled variables (CV) and potential confounders/nuisance factors (day, batch, operator, plate position, ambient drift) are explicitly enumerated with control or blocking strategies.",
+          "severity": "HIGH"
+        }
+      ]
+    },
+    {
+      "id": "E2_controls_and_randomization",
+      "title": "Controls, Blinding & Randomization",
+      "items": [
+        {
+          "check_id": "E2.1",
+          "requirement": "Negative, blank, vehicle, or sham control included with explicit statement of which background/matrix confounder it rules out.",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E2.2",
+          "requirement": "Positive, reference-standard, or benchmark control included to confirm assay sensitivity and rule out false-negative failure.",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E2.3",
+          "requirement": "Replicates distinguish biological/independent experimental units from technical/measurement replicates.",
+          "severity": "HIGH"
+        },
+        {
+          "check_id": "E2.4",
+          "requirement": "Run order is deterministically randomized (seeded) and checked for time-order drift correlation; blocking/crossover applied if batch effects are expected.",
+          "severity": "HIGH"
+        }
+      ]
+    },
+    {
+      "id": "E3_equipment_and_materials",
+      "title": "Equipment, Consumables & Reagent Binding",
+      "items": [
+        {
+          "check_id": "E3.1",
+          "requirement": "Protocol steps bind directly to source-grounded equipment models, operating ranges, and capacity/slot limits (never invented model numbers).",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E3.2",
+          "requirement": "Reagents and consumables specify concentration/grade, quantity per experimental unit, dead-volume overage factor, and pack size.",
+          "severity": "HIGH"
+        },
+        {
+          "check_id": "E3.3",
+          "requirement": "Critical reagents and instruments explicitly labeled substitutable vs non_substitutable with fallback alternatives if available.",
+          "severity": "HIGH"
+        }
+      ]
+    },
+    {
+      "id": "E4_time_cost_and_power",
+      "title": "Power Justification, Resource Arithmetic & Scheduling",
+      "items": [
+        {
+          "check_id": "E4.1",
+          "requirement": "Sample size and statistical power computed deterministically (two-sample t, paired t, one-way ANOVA, or two-proportion z) with ungrounded effect/SD inputs tagged [ASSUMED_FOR_PLANNING] and sensitivity-checked.",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E4.2",
+          "requirement": "Total experimental units = (DOE treatment runs x replicates) + all dedicated control units, reconciled with reagent packs (ceil) and equipment batches.",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E4.3",
+          "requirement": "Total prospective cost and critical-path parallel makespan verified against explicit budget and time ceilings (or conflict honestly declared).",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E4.4",
+          "requirement": "Step dependencies distinguish sequential bottlenecks from parallelizable tasks, showing critical path and booking slot alignment.",
+          "severity": "HIGH"
+        }
+      ]
+    },
+    {
+      "id": "E5_parameter_domains_and_provenance",
+      "title": "Finite Parameter Domains & Evidence Provenance",
+      "items": [
+        {
+          "check_id": "E5.1",
+          "requirement": "Every planned factor level lies strictly inside finite parameter domains and hardware/reagent safety limits from /input/.",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E5.2",
+          "requirement": "Each parameter states unit, allowed interval, out-of-range action, and provenance (equipment manual / pilot data / literature source / planning assumption).",
+          "severity": "HIGH"
+        },
+        {
+          "check_id": "E5.3",
+          "requirement": "Every baseline metric or prospective contract price traces to an actual /input/ source_id and locator.",
+          "severity": "CRITICAL"
+        }
+      ]
+    },
+    {
+      "id": "E6_fmea_risks_and_handoffs",
+      "title": "FMEA Risks, Stop-Loss Gates & Mandatory Confirmations",
+      "items": [
+        {
+          "check_id": "E6.1",
+          "requirement": "Failure modes (contamination/drift, no-signal/control failure, poor reproducibility, sample shortage, stockout/booking disruption) scored by Severity x Likelihood x Detectability (RPN).",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E6.2",
+          "requirement": "Every risk defines a quantitative trigger_metric, stop_loss/abort_criteria, preventive mitigation, and concrete fallback_path (zero generic platitudes).",
+          "severity": "CRITICAL"
+        },
+        {
+          "check_id": "E6.3",
+          "requirement": "Explicit go/no-go checkpoints prevent spending full budget if early QC/pilot criteria fail.",
+          "severity": "HIGH"
+        },
+        {
+          "check_id": "E6.4",
+          "requirement": "Explicit epistemic separation of source_grounded_facts, planning_assumptions, expected_outcomes, and confirmations_required; zero fabricated lab results, vendor quotes, or safety/ethics approvals.",
+          "severity": "CRITICAL"
+        }
+      ]
+    }
+  ]
+}
