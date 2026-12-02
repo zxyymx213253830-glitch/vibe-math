@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Unified Scientific Claim, Experimental Condition, and Quantitative Data Extraction Rubric",
+  "purpose": "Defines canonical field schemas, attribution taxonomies, epistemic strength levels, locator rules, conflict classification, and anti-hallucination tags for reproducible extraction and independent verification.",
+  "canonical_honesty_tags": {
+    "[NOT_REPORTED]": "Requested datum, unit, condition, error bar, or target field is genuinely absent across all provided source materials. Maps to status='not_reported' with scalar=null (never 0).",
+    "[FIGURE_ONLY_UNREADABLE]": "Quantity is referenced only as a visual plot/curve/bar in a figure with no printed numeric value in text or caption. Maps to status='extraction_failed' with scalar=null.",
+    "[CONFLICT_IN_SOURCE]": "Multiple locations in the provided sources report conflicting values for the same subject, metric, and condition (e.g., Abstract vs. Table 1 or Main vs. Supplement). Maps to status='source_conflict'; preserve both values and both locators.",
+    "[CITED_PRIOR_WORK]": "Conclusion or quantitative value originates from cited prior literature rather than the authors' own experiments. Must never be labeled author_finding or author_own.",
+    "[ERROR_TYPE_NOT_REPORTED]": "A ± dispersion value is reported, but the source does not specify whether it represents SD, SEM, IQR, or 95% CI.",
+    "[UNREADABLE_SCAN]": "Scanned/image-only PDF page without an embedded text layer where OCR is unavailable or failed. Maps to status='extraction_failed'."
+  },
+  "field_status_taxonomy": {
+    "reported": "Value is explicitly printed in the source material and grounded to an exact locator and verbatim quote.",
+    "not_reported": "After checking body text, tables, figure captions, and supplementary materials, the requested field is genuinely absent. scalar MUST be null (never 0).",
+    "source_conflict": "Two or more source locations report non-identical values for the same field/metric/condition. Preserve all conflicting readings and locators.",
+    "extraction_failed": "Source mentions or displays the item, but reliable text extraction is blocked (e.g., figure-only plot, scanned page without OCR, garbled CID/PUA font glyphs, or unsupported binary format). scalar MUST be null."
+  },
+  "claim_stance_taxonomy": {
+    "author_finding": "Empirical or theoretical finding established by the authors' own experiments/analysis in the present study.",
+    "cited_prior_work": "Result, baseline number, or claim reported by prior literature cited in the paper ([CITED_PRIOR_WORK]).",
+    "methodological_note": "Experimental design, dataset construction, protocol, or statistical test definition.",
+    "limitation": "Explicit caveat, scope restriction, negative/null result, or failure mode acknowledged by the authors.",
+    "speculative_hypothesis": "Unverified mechanism, future-work conjecture, or hedged interpretation ('may', 'might', 'could', 'speculate')."
+  },
+  "epistemic_strength_taxonomy": {
+    "definitive": "Authors state the result directly with direct empirical/statistical support and without hedging language.",
+    "qualified": "Authors state the result explicitly conditioned on specific regimes, subgroups, or caveats.",
+    "suggestive": "Authors use cautious/indicative phrasing ('suggests', 'indicates', 'appears to', 'consistent with', '提示').",
+    "speculative": "Authors express possibility or hypothesis ('may', 'might', 'could', 'possibly', 'hypothesize', '可能', '推测')."
+  },
+  "attribution_taxonomy": {
+    "author_own": "Measured or computed by the authors of the current paper.",
+    "cited_prior_work": "Quoted from an external cited reference or prior baseline publication.",
+    "mixed_comparison": "Sentence compares an author_own measurement against a cited_prior_work baseline; split into distinct records with exact attribution per value.",
+    "background_context": "General textbook/domain constant or contextual statistic not claimed as an experimental result."
+  },
+  "source_locator_rules": {
+    "source_file": "Required relative POSIX path inside /input/ matching an indexed document in source_index.json.",
+    "page": "1-based integer allowed ONLY when is_pdf=true in source_index.json. MUST be null for Markdown, LaTeX, JATS/XML, HTML, DOCX, CSV, TSV, and JSON files.",
+    "section_id": "Stable section identifier from source_index.json (e.g., D1_S3).",
+    "paragraph_id": "Stable paragraph identifier from source_index.json (e.g., D1_P12).",
+    "table_id": "Stable table identifier from source_index.json (e.g., D1_T1); cross-page tables share one table_id while retaining exact per-row page.",
+    "row_index": "1-based data row index inside table_id (excluding header row).",
+    "col_index": "0-based column index inside table_id.",
+    "figure_id": "Stable figure identifier from source_index.json (e.g., D1_F2)."
+  },
+  "record_schemas": {
+    "target_field_result": {
+      "required_keys": [
+        "field_id",
+        "status",
+        "scalar",
+        "raw_value",
+        "units",
+        "error_value",
+        "error_type",
+        "statistic",
+        "sample_size",
+        "experimental_condition",
+        "comparator",
+        "attribution",
+        "paragraph_id",
+        "source_locator",
+        "verbatim_quote"
+      ]
+    },
+    "claim_record": {
+      "required_keys": [
+        "claim_id",
+        "claim_text",
+        "claim_stance",
+        "epistemic_strength",
+        "conditions",
+        "scope_boundaries",
+        "linked_data_ids",
+        "evidence"
+      ]
+    },
+    "quantitative_data_record": {
+      "required_keys": [
+        "data_id",
+        "field_id",
+        "status",
+        "attribution",
+        "subject_or_method",
+        "metric",
+        "raw_value",
+        "numeric_value",
+        "unit",
+        "error_value",
+        "error_type",
+        "sample_size",
+        "baseline",
+        "delta_vs_baseline",
+        "p_value",
+        "condition",
+        "source_locator",
+        "verbatim_quote"
+      ]
+    }
+  },
+  "conflict_resolution_policy": {
+    "rounding_difference": "Difference <= 0.05 absolute and <= 1% relative (e.g., Abstract rounds 92.44% to 92.4%); log both values, note likely rounding, prefer higher-precision primary table value when summarizing while never hiding the discrepancy.",
+    "material_conflict": "Difference exceeds rounding threshold (e.g., Abstract says 94.5% vs. Table 1 says 91.2%, or conflicting sample sizes n=48 vs n=60); mark status='source_conflict', tag [CONFLICT_IN_SOURCE], retain both readings and locators."
+  },
+  "csv_export_contract": {
+    "encoding": "UTF-8 without BOM",
+    "line_ending": "LF",
+    "quoting": "RFC-4180 minimal quoting",
+    "forbidden_literals": ["NaN", "nan", "None", "null", "undefined", "#REF!", "#VALUE!", "#N/A"],
+    "columns": [
+      "data_id", "field_id", "status", "attribution", "subject_or_method", "metric",
+      "raw_value", "numeric_value", "unit", "error_value", "error_type", "sample_size",
+      "baseline", "delta_vs_baseline", "p_value", "condition", "source_file", "page",
+      "section_id", "paragraph_id", "table_id", "row_index", "col_index", "figure_id",
+      "verbatim_quote"
+    ]
+  }
+}
