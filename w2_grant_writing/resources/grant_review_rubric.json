@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.0",
+  "rubric_id": "multi-agency-grant-review-rubric-v1",
+  "title": "Multi-Agency & Organizer-Workorder Grant Proposal Review Rubric",
+  "scope": [
+    "NSFC (General / Young / Key Programs)",
+    "NIH (R01 / R21 / K-series)",
+    "NSF (Standard / CAREER)",
+    "Horizon Europe (RIA / ERC)",
+    "Organizer-Workorder Simulated Scientific Writing Cases (non-agency policy)"
+  ],
+  "core_four_principles": {
+    "grounded_rationale_li_de_zhu": {
+      "label_zh": "立得住",
+      "label_en": "Grounded Rationale",
+      "criteria": "Argue why the scientific problem matters and why it must be solved now from verified domain bottlenecks and source observations, not policy slogan stacking.",
+      "blocking_antipatterns": [
+        "Generic policy slogans disconnected from source documents",
+        "Unquantified claims of urgent crisis without literature evidence",
+        "Conflating domain importance with why this specific mechanism/method is needed"
+      ]
+    },
+    "precise_innovation_shuo_de_zhun": {
+      "label_zh": "说得准",
+      "label_en": "Precise Contrastive Innovation",
+      "criteria": "Define exact technical deltas against named prior works from source inputs: what is new, why it is technically difficult, and what makes it feasible.",
+      "blocking_antipatterns": [
+        "Unverifiable superlatives: 首次, 首创, 国际领先, 填补空白, first ever, world-leading, revolutionary, paradigm shift",
+        "Listing buzzword tool names instead of conceptual or methodological differences"
+      ]
+    },
+    "one_to_one_alignment_dui_de_shang": {
+      "label_zh": "对得上",
+      "label_en": "End-to-End 1-to-1 Alignment",
+      "criteria": "Maintain a closed traceability graph across Hypothesis/Scientific Question -> Specific Aim -> Research Content/WP -> Methodology -> Milestone/Timeline -> Deliverable/KPI -> Budget & Risk Contingency.",
+      "blocking_antipatterns": [
+        "3 Aims declared but only 2 Work Packages or 2 Technical Routes",
+        "Orphaned deliverables or KPIs not produced by any Work Package",
+        "Budget items disconnected from Work Packages or exceeding funding cap",
+        "Milestones scheduled outside project duration window"
+      ]
+    },
+    "verifiable_provenance_cha_de_dao": {
+      "label_zh": "查得到",
+      "label_en": "Three-Level Verifiable Provenance",
+      "criteria": "Every factual claim, citation, metric, prior achievement, and budget number maps via Paragraph -> Grant Element -> Exact Source Locator, explicitly separating Completed vs Proposed AND External Author vs Applicant.",
+      "blocking_antipatterns": [
+        "Attributing external source paper results to the applicant/PI",
+        "Fabricating preliminary experiments, PI publications, H-index, prior grants, or IRB/ethics approval codes",
+        "Treating organizer workorder instructions as real funding agency statutory policy",
+        "Omitting [MISSING_IN_SOURCE:<field>] or [TO_BE_CONFIRMED_BY_PI] for absent evidence"
+      ]
+    }
+  },
+  "seven_elements_map": [
+    {
+      "element_id": "E1",
+      "key": "E1_rationale",
+      "name_zh": "立项依据与研究意义",
+      "name_en": "Rationale, Background & Significance",
+      "required_questions_answered": [
+        "What has external prior work achieved (with exact source locators)?",
+        "What exact scientific or technical bottleneck remains unresolved?",
+        "Why is solving this bottleneck necessary now?"
+      ]
+    },
+    {
+      "element_id": "E2",
+      "key": "E2_scientific_questions",
+      "name_zh": "关键科学问题与核心假设",
+      "name_en": "Core Scientific Questions & Hypotheses",
+      "required_questions_answered": [
+        "Are broad research interests narrowed into falsifiable, bounded questions?",
+        "Does each scientific question map directly to Specific Aims and Methods?"
+      ]
+    },
+    {
+      "element_id": "E3",
+      "key": "E3_objectives",
+      "name_zh": "研究目标",
+      "name_en": "Specific Aims / Objectives",
+      "required_questions_answered": [
+        "Are aims concise (typically 2-4), hierarchically ordered, and measurable?",
+        "Does every aim have a unique ID (AIM-1, AIM-2, ...) linked downstream?"
+      ]
+    },
+    {
+      "element_id": "E4",
+      "key": "E4_research_contents",
+      "name_zh": "研究内容",
+      "name_en": "Research Contents / Work Packages",
+      "required_questions_answered": [
+        "Does each Work Package (WP-1, WP-2, ...) map cleanly to an Aim?",
+        "Are inputs, scope boundaries, and sub-tasks concrete rather than repetitive restatements of aims?"
+      ]
+    },
+    {
+      "element_id": "E5",
+      "key": "E5_innovation",
+      "name_zh": "特色与创新点",
+      "name_en": "Innovation & Distinctive Contributions",
+      "required_questions_answered": [
+        "Is every innovation point contrasted against specific named prior works from /input/?",
+        "Are superlative hype words eliminated in favor of verifiable technical differences?"
+      ]
+    },
+    {
+      "element_id": "E6",
+      "key": "E6_methodology_and_plan",
+      "name_zh": "技术路线、研究方案、进度与风险预案",
+      "name_en": "Methodology, Technical Route, Milestones & Risk Mitigation",
+      "required_questions_answered": [
+        "Are step-by-step inputs, methods, validation protocols, and outputs specified per WP?",
+        "Are all milestones inside project duration with quantifiable deliverables/KPIs?",
+        "Does every high-risk step include an explicit failure mode and fallback plan?"
+      ]
+    },
+    {
+      "element_id": "E7",
+      "key": "E7_foundation_and_feasibility",
+      "name_zh": "研究基础、工作条件、可行性与经费预算",
+      "name_en": "Research Foundation, Feasibility, Resources & Budget",
+      "required_questions_answered": [
+        "Are Completed vs Proposed activities cleanly separated?",
+        "Are External Author results cleanly distinguished from Applicant/PI verified evidence?",
+        "Are missing PI track record, platform conditions, ethics approvals, or budget caps tagged [MISSING_IN_SOURCE:<field>] / [TO_BE_CONFIRMED_BY_PI]?",
+        "Do budget subtotals, grand totals, overhead rates, and person-months verify exactly?"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D1_significance",
+      "name_zh": "立项依据与科学价值",
+      "name_en": "Significance & Rationale",
+      "weight": 20,
+      "agency_mappings": {
+        "NSFC": "立项依据与研究内容-立项依据",
+        "NIH": "Significance",
+        "NSF": "Intellectual Merit & Broader Impacts",
+        "Horizon": "Excellence - Objectives and Ambition"
+      },
+      "pass_checks": [
+        "Cites verified literature/bottlenecks from /input/ with exact source locators",
+        "Explicitly contrasts state-of-the-art vs remaining gap",
+        "Zero unsupported policy slogan stacking"
+      ]
+    },
+    {
+      "id": "D2_innovation",
+      "name_zh": "特色与创新性",
+      "name_en": "Innovation",
+      "weight": 15,
+      "agency_mappings": {
+        "NSFC": "本项目的特色与创新之处",
+        "NIH": "Innovation",
+        "NSF": "Creative, Original, or Potentially Transformative Concepts",
+        "Horizon": "Excellence - Beyond State of the Art"
+      },
+      "pass_checks": [
+        "Each innovation claim names specific baseline work(s) from /input/",
+        "Explains what differs, why it is non-trivial, and why it is achievable",
+        "Zero unverifiable superlative hype phrases"
+      ]
+    },
+    {
+      "id": "D3_research_plan_and_alignment",
+      "name_zh": "研究方案、可行性与计划一致性",
+      "name_en": "Research Plan, Feasibility & Structural Alignment",
+      "weight": 25,
+      "agency_mappings": {
+        "NSFC": "研究目标、研究内容、拟采取的研究方案及可行性分析",
+        "NIH": "Approach",
+        "NSF": "Well-reasoned, Well-organized Plan & Mechanism to Assess Success",
+        "Horizon": "Excellence - Methodology & Implementation - Work Plan"
+      },
+      "pass_checks": [
+        "100% closed graph: Aim -> WP -> Method -> Milestone -> Deliverable",
+        "All milestones fall within project duration window",
+        "Quantifiable success criteria / evaluation metrics defined per deliverable"
+      ]
+    },
+    {
+      "id": "D4_foundation_and_attribution",
+      "name_zh": "研究基础与来源真实性",
+      "name_en": "Research Foundation, Attribution & Grounding",
+      "weight": 20,
+      "agency_mappings": {
+        "NSFC": "研究基础与工作条件",
+        "NIH": "Investigators & Environment",
+        "NSF": "Qualifications & Resources",
+        "Horizon": "Implementation - Capacity of Participants"
+      },
+      "pass_checks": [
+        "External source papers are attributed to external authors, never misclaimed as applicant prior work",
+        "Completed vs Proposed work is clearly tagged throughout",
+        "All absent PI publications, preliminary data, lab resources, and ethics approvals carry [MISSING_IN_SOURCE:<field>] / [TO_BE_CONFIRMED_BY_PI]"
+      ]
+    },
+    {
+      "id": "D5_budget_and_compliance",
+      "name_zh": "经费预算与指南合规性",
+      "name_en": "Budget Arithmetic & Call Compliance",
+      "weight": 10,
+      "agency_mappings": {
+        "NSFC": "资金预算表与预算说明书",
+        "NIH": "Budget & Justification",
+        "NSF": "Budget & Budget Justification",
+        "Horizon": "Resources & Estimated Budget"
+      },
+      "pass_checks": [
+        "Exact category subtotals and grand total arithmetic (0 rounding discrepancy)",
+        "Grand total <= funding cap and indirect rate <= cap (when specified)",
+        "Every budget item traces to a Work Package or explicit overhead rule",
+        "Person-months within annual and project-duration ceilings"
+      ]
+    },
+    {
+      "id": "D6_risk_mitigation",
+      "name_zh": "风险识别与备选预案",
+      "name_en": "Risk Mitigation & Contingency",
+      "weight": 10,
+      "agency_mappings": {
+        "NSFC": "可行性分析与关键技术难点应对",
+        "NIH": "Potential Pitfalls & Alternative Approaches",
+        "NSF": "Risk Assessment & Mitigation",
+        "Horizon": "Critical Risks & Mitigation Measures"
+      },
+      "pass_checks": [
+        "High-risk aims/WPs list specific technical or data failure modes",
+        "Each risk has a trigger condition and concrete alternative/fallback protocol",
+        "No false guarantees of unconditional success"
+      ]
+    }
+  ],
+  "hype_blacklist": {
+    "zh": [
+      "首次提出",
+      "国内外首次",
+      "国际首创",
+      "国内首创",
+      "国际领先",
+      "世界领先",
+      "国内领先",
+      "填补空白",
+      "填补国内空白",
+      "填补国际空白",
+      "颠覆性创新",
+      "颠覆性突破",
+      "划时代",
+      "彻底解决",
+      "完美解决",
+      "必将产生重大影响",
+      "无可比拟",
+      "绝对领先"
+    ],
+    "en": [
+      "first ever",
+      "first-ever",
+      "world-leading",
+      "world leading",
+      "unprecedented breakthrough",
+      "revolutionary breakthrough",
+      "paradigm shift",
+      "fill the gap completely",
+      "solve once and for all",
+      "guarantee success",
+      "undoubtedly transform",
+      "unmatched performance"
+    ]
+  },
+  "slogan_blacklist": {
+    "zh": [
+      "积极响应国家重大战略",
+      "符合国家重大战略需求",
+      "具有极其重要的战略意义",
+      "迫在眉睫的重大需求",
+      "具有广阔的应用前景和显著的经济效益"
+    ],
+    "en": [
+      "of paramount strategic importance to the nation",
+      "urgent societal imperative",
+      "transformative impact across all of science"
+    ]
+  },
+  "honesty_tags": {
+    "missing_in_source": "[MISSING_IN_SOURCE:<field>]",
+    "pi_confirmation": "[TO_BE_CONFIRMED_BY_PI]",
+    "unverified_citation": "[UNVERIFIED_CITATION:<ref>]",
+    "unreadable_source": "[UNREADABLE_SOURCE:<locator>]",
+    "external_work_marker": "[EXTERNAL_WORK:<source_id>]",
+    "completed_marker": "[COMPLETED]",
+    "proposed_marker": "[PROPOSED]"
+  }
+}
