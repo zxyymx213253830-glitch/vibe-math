@@ -1,0 +1,149 @@
+{
+  "schema_version": "proposal_defense_rubric.v1",
+  "title": "Thesis Opening Report & Research Plan Defense Committee Rubric (开题报告与研究计划书评审锚点)",
+  "note": "Reusable internal diagnostic rubric for academic defense preparation and automated structural review. Not an official competition score.",
+  "four_core_pillars": {
+    "grounded_and_falsifiable": "立得住: Concrete, falsifiable RQs converged directly from Known-Unknown-To-Be-Verified source gaps.",
+    "closed_loop_alignment": "对得上: Strict 1-to-1 traceability across Gap -> RQ -> Objective -> Chapter -> Route -> Validation -> Schedule -> Outcome.",
+    "feasible_schedule_and_resources": "排得开: Milestones, dependency DAG, critical path, parallel tracks, and budget fit strictly within given constraints.",
+    "traceable_risk_and_citations": "说得清: 4-category risks with triggers/impact/fallbacks/decision gates; every claim and citation grounded in /input/."
+  },
+  "dimensions": [
+    {
+      "id": "D1_TOPIC_VALUE_AND_GAP_RIGOR",
+      "name_zh": "选题价值与缺口论证",
+      "name_en": "Topic Value & Gap Rigor",
+      "pillar": "立得住",
+      "weight_percent": 20,
+      "anchors": {
+        "excellent": "Scoped, specific title; background opens with grounded domain evidence (zero cliché filler); explicitly structured as Known-Unknown-To-Be-Verified gaps converging cleanly into 1-3 falsifiable RQs.",
+        "acceptable": "Clear research direction with mostly grounded gaps, minor verbosity in scope or mild weakness in falsifiability criteria.",
+        "revise_or_reject": "Overly broad title; generic boilerplate opener ('随着人工智能飞速发展...'); literature listing without gap synthesis; RQs unmotivated by gaps or unfalsifiable."
+      },
+      "automated_checks": [
+        "MISSING_TITLE",
+        "OVERLY_BROAD_TITLE",
+        "GENERIC_BOILERPLATE_OPENING",
+        "MISSING_GAPS",
+        "INCOMPLETE_GAP_TRIPLET",
+        "UNGROUNDED_GAP",
+        "NO_RESEARCH_QUESTIONS",
+        "UNMOTIVATED_RQ",
+        "MISSING_FALSIFIABILITY"
+      ]
+    },
+    {
+      "id": "D2_LITERATURE_SYNTHESIS_AND_GROUNDING",
+      "name_zh": "文献综述质量与引用溯源",
+      "name_en": "Literature Synthesis & Citation Grounding",
+      "pillar": "说得清",
+      "weight_percent": 15,
+      "anchors": {
+        "excellent": "100% of inline citations and bibliography entries trace directly to /input/ literature_pool; synthesis groups prior work by mechanism/limitation rather than chronological listing; literature duplicates/recency gaps explicitly noted.",
+        "acceptable": "All citations grounded with minor uncited bibliography entries or formatting inconsistencies.",
+        "revise_or_reject": "Any fabricated citation, dangling numeric reference, unverified pilot statistic attributed to prior work, or misleading literature claim unsupported by /input/."
+      },
+      "automated_checks": [
+        "FABRICATED_CITATION",
+        "FABRICATED_REFERENCE_ENTRY",
+        "DANGLING_CITATION",
+        "UNCITED_REFERENCE",
+        "INVALID_SOURCE_LOCATOR"
+      ]
+    },
+    {
+      "id": "D3_CONTENT_KEY_PROBLEMS_AND_INNOVATION",
+      "name_zh": "研究内容、关键科学问题与创新边界",
+      "name_en": "Research Content, Key Scientific Problems & Innovation Boundaries",
+      "pillar": "对得上",
+      "weight_percent": 20,
+      "anchors": {
+        "excellent": "Every RQ maps to concrete Objectives (metric, target threshold, sample/dataset, baseline, timepoint), Chapters/Contents, and Expected Outcomes (with assessment criteria); Key Scientific Problems (关键科学问题) and explicit non-goals/limits are stated; zero unsupported 'first/only' overclaims.",
+        "acceptable": "Most elements align across RQs, with minor gaps in non-goal boundary articulation.",
+        "revise_or_reject": "Disconnected chapters or unmapped RQs; missing Key Scientific Problems; vague objectives without baselines/metrics; unsubstantiated 'first-ever/completely solves' claims."
+      },
+      "automated_checks": [
+        "MISSING_KEY_SCIENTIFIC_PROBLEMS",
+        "MISSING_INNOVATION_BOUNDARIES",
+        "UNMAPPED_RQ_NO_OBJECTIVE",
+        "UNMAPPED_RQ_NO_CHAPTER",
+        "UNMAPPED_RQ_NO_OUTCOME",
+        "DISCONNECTED_CHAPTER",
+        "INCOMPLETE_OBJECTIVE_CRITERIA",
+        "MISSING_OUTCOME_ASSESSMENT",
+        "UNSUPPORTED_OVERCLAIM"
+      ]
+    },
+    {
+      "id": "D4_TECHNICAL_ROUTE_AND_FEASIBILITY",
+      "name_zh": "技术路线、验证设计与可行性",
+      "name_en": "Technical Route, Validation Design & Feasibility",
+      "pillar": "对得上 / 排得开",
+      "weight_percent": 20,
+      "anchors": {
+        "excellent": "Technical route decomposed into DAG steps with explicit inputs, outputs, upstream dependencies, resource needs, and validation specs (metrics + baselines + datasets); preliminary results accurately cited only when present in /input/ (otherwise explicitly tagged [MISSING_IN_SOURCE:preliminary_progress]).",
+        "acceptable": "Logical technical workflow with clear methods, minor omissions in secondary baseline details.",
+        "revise_or_reject": "Steps lack inputs/outputs or validation baselines; circular dependencies; fabricated preliminary accuracy/pilot experiments; claimed datasets/hardware unavailable in /input/ without acquisition plan."
+      },
+      "automated_checks": [
+        "MISSING_TECHNICAL_ROUTE",
+        "UNMAPPED_RQ_NO_TECH_STEP",
+        "UNMAPPED_RQ_NO_VALIDATION",
+        "INCOMPLETE_STEP_IO",
+        "DEPENDENCY_CYCLE",
+        "FABRICATED_PRELIMINARY_RESULT",
+        "FABRICATED_PRELIMINARY_METRIC"
+      ]
+    },
+    {
+      "id": "D5_SCHEDULE_BUDGET_AND_RISK_CONTROL",
+      "name_zh": "阶段计划、资源匹配与风险控制",
+      "name_en": "Schedule, Resource/Budget Fit & Risk Control",
+      "pillar": "排得开 / 说得清",
+      "weight_percent": 15,
+      "anchors": {
+        "excellent": "All steps scheduled chronologically inside the degree/project horizon; critical path and parallel tracks explicitly computed; every milestone has deliverables and acceptance criteria; itemized budget fits cap; risks cover all 4 mandatory categories (data_acquisition, method_feasibility, schedule_progress, ethics_compliance) with trigger, impact, fallback, and in-horizon decision gate.",
+        "acceptable": "Schedule fits horizon with minor fast-track overlap warnings; all 4 risk categories addressed.",
+        "revise_or_reject": "Timeline exceeds allowed horizon; chronological dependency inversions; budget exceeds cap or fails arithmetic; missing risk categories or vague risks lacking triggers/fallbacks/decision gates."
+      },
+      "automated_checks": [
+        "TIMELINE_EXCEEDS_HORIZON",
+        "DEPENDENCY_TIMELINE_INVERSION",
+        "UNSCHEDULED_STEP",
+        "INCOMPLETE_MILESTONE",
+        "BUDGET_EXCEEDS_CAP",
+        "BUDGET_ARITHMETIC_MISMATCH",
+        "MISSING_RISK_PLAN",
+        "MISSING_RISK_CATEGORY:data_acquisition",
+        "MISSING_RISK_CATEGORY:method_feasibility",
+        "MISSING_RISK_CATEGORY:schedule_progress",
+        "MISSING_RISK_CATEGORY:ethics_compliance",
+        "INCOMPLETE_RISK_ENTRY",
+        "RISK_GATE_OUT_OF_HORIZON"
+      ]
+    },
+    {
+      "id": "D6_NORMS_EDITABLE_DELIVERY_AND_HONESTY",
+      "name_zh": "学术规范、可编辑交付与诚实边界",
+      "name_en": "Academic Norms, Editable Delivery & Honest Uncertainty",
+      "pillar": "说得清",
+      "weight_percent": 10,
+      "anchors": {
+        "excellent": "Directly editable deliverable (.md/.tex/.docx) with clean section numbering, structured tables, diagrams, source-to-claim mapping, and change log; every missing input field and source conflict explicitly tagged ([MISSING_IN_SOURCE:<field>], [SOURCE_CONFLICT:<field>], [TO_BE_CONFIRMED]); result.json satisfies case_id and all output_contract fields with categorized uncertainty.",
+        "acceptable": "Clean editable output with minor metadata warnings.",
+        "revise_or_reject": "Silent omission of missing input fields; fabricated advisor/IRB approval; case_id mismatch; missing output_contract fields; unresolved Stage-2 placeholders."
+      },
+      "automated_checks": [
+        "FABRICATED_APPROVAL_OR_COMPLETION",
+        "UNDISCLOSED_SOURCE_GAP",
+        "UNDISCLOSED_SOURCE_CONFLICT",
+        "CASE_ID_MISMATCH",
+        "MISSING_OUTPUT_CONTRACT_FIELD",
+        "EMPTY_OUTPUT_CONTRACT_FIELD",
+        "UNFINISHED_CHECKPOINT_PLACEHOLDER",
+        "MISSING_HARBOR_METADATA",
+        "MISSING_DELIVERABLE_FILE"
+      ]
+    }
+  ]
+}
