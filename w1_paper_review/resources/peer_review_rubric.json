@@ -1,0 +1,114 @@
+{
+  "rubric_version": "1.0.0",
+  "name": "Evidence-Bound Scientific Paper Quality Review Rubric",
+  "calibration_principles": [
+    "No forced or planted defect verdicts: a clean, internally consistent manuscript receives verified strengths and zero fabricated defects.",
+    "Every finding must carry an exact source locator and verbatim excerpt (or an explicit [NOT_REPORTED] / [MISSING_IN_SOURCE] / [UNREADABLE] honesty tag).",
+    "Distinguish verified factual errors, insufficient evidence, methodological flaws, incomplete reporting, logical gaps, academic norm compliance issues, and non-blocking advisory suggestions.",
+    "Read actual input files as ground truth; never fabricate facts from misleading filenames or external domain labels.",
+    "Mark unverifiable items (such as external cited papers not bundled in /input/ or unreadable scanned figures) as [NEEDS_REVIEW] rather than guessing."
+  ],
+  "review_facets": [
+    {
+      "id": "factual_verification",
+      "label_zh": "事实核验",
+      "focus": "Cross-section numeric consistency (Abstract vs Body vs Tables vs Figures vs Conclusion), sample size reconciliation, probability/percentage bounds, table arithmetic, and terminology/definition consistency."
+    },
+    {
+      "id": "citation_support",
+      "label_zh": "引用支持",
+      "focus": "Structural resolution of in-text citations against bibliography entries, uncited references, and claim-to-cited-source correspondence when reference full text is provided (explicit [CITATION_SOURCE_UNAVAILABLE] when absent)."
+    },
+    {
+      "id": "methodology_design",
+      "label_zh": "方法设计",
+      "focus": "Baseline/control design, sample size and sampling protocol, data split and leakage safeguards, evaluation metric appropriateness, and ablation/sensitivity checks—strictly separating method_flaw from incomplete_reporting."
+    },
+    {
+      "id": "statistical_reporting",
+      "label_zh": "统计报告",
+      "focus": "Dispersion/uncertainty reporting (SD, SE, 95% CI, IQR), statistical test backing for significance claims (test name, p-value, multiple-testing correction, effect size), and replication/random-seed transparency."
+    },
+    {
+      "id": "argumentation_logic",
+      "label_zh": "论证链",
+      "focus": "Hypothesis-to-conclusion traceability, causal vs correlational claim alignment, avoidance of circularity and unsupported universal/superlative extrapolation, and explicit limitations/threats to validity."
+    },
+    {
+      "id": "academic_norms",
+      "label_zh": "学术规范",
+      "focus": "Structural completeness, absence of draft placeholders, bi-directional Table/Figure/Equation cross-reference integrity, data/code availability, ethics/IRB (when human/animal subjects apply), and conflict-of-interest/funding disclosures."
+    }
+  ],
+  "holistic_axes": [
+    {
+      "axis": "soundness",
+      "description": "Mathematical, factual, and logical validity of claims, derivations, and empirical evidence."
+    },
+    {
+      "axis": "novelty_and_positioning",
+      "description": "Clarity of contribution relative to prior work without overclaiming or omitting key context."
+    },
+    {
+      "axis": "experimental_rigor",
+      "description": "Appropriateness of baselines, controls, splits, statistical tests, variance reporting, and ablations (calibrated to manuscript type)."
+    },
+    {
+      "axis": "clarity_and_organization",
+      "description": "Section completeness, Abstract-to-Conclusion alignment, consistent notation/terminology, and intact Table/Figure/Equation cross-references."
+    },
+    {
+      "axis": "reproducibility_and_ethics",
+      "description": "Data/code availability, hyperparameters/seeds, ethics/IRB compliance where applicable, and transparent limitations."
+    }
+  ],
+  "issue_types": {
+    "factual_error": "Verifiable contradiction, impossible numeric bound, arithmetic error, broken Table/Figure/Citation reference, or misstated source fact.",
+    "insufficient_evidence": "Claim (e.g., significance, universal superiority, or core conclusion) lacks required quantitative, statistical, or cited backing.",
+    "method_flaw": "Structural defect in study design itself (e.g., data leakage, invalid control, circular evaluation) that undermines validity even if fully reported.",
+    "incomplete_reporting": "Methodology may be sound, but essential reproducibility details (exact n, split protocol, seeds, dispersion) are omitted [NOT_REPORTED].",
+    "logic_gap": "Broken inference chain, correlation-to-causation leap without causal design, circular argument, or conclusion unsupported by results.",
+    "norm_compliance": "Academic norm, structural, placeholder, disclosure, or bibliography-hygiene issue separated from scientific validity.",
+    "advisory_suggestion": "Optional improvement that could strengthen clarity or completeness without constituting a defect."
+  },
+  "severity_taxonomy": {
+    "critical": {
+      "definition": "Invalidates core claims or renders the study scientifically unreliable or unpublishable without fundamental rework (e.g., severe data leakage, fabricated/impossible primary results, gross ethical violation).",
+      "impact_on_decision": "Blocks acceptance; warrants reject or major rework."
+    },
+    "major": {
+      "definition": "Substantive defect requiring concrete author revision and re-verification before publication (e.g., Abstract vs Table primary metric contradiction, unsupported causal or statistical significance claim, dangling Table/Figure/Citation reference, missing baselines in comparative evaluation, missing IRB for human/animal study, unresolved draft placeholders).",
+      "impact_on_decision": "Warrants major_revision (1-2 major defects) or reject/major_rework (>=3 major defects)."
+    },
+    "minor": {
+      "definition": "Localized reporting omission, bounded overstatement, uncited reference, unreferenced visual, or norm gap fixable without redesigning core experiments.",
+      "impact_on_decision": "Warrants minor_revision or accept_with_minor_edits when zero critical/major defects exist."
+    },
+    "advisory": {
+      "definition": "Constructive optional suggestion (e.g., additional ablation, expanded discussion) not required to establish baseline soundness.",
+      "impact_on_decision": "Does not block acceptance."
+    }
+  },
+  "false_positive_guardrails": [
+    "Do NOT flag pure theoretical/mathematical papers for lacking datasets, random seeds, or train/test splits.",
+    "Do NOT flag non-human, non-animal benchmark studies as major ethics defects for lacking an IRB protocol.",
+    "Do NOT flag discipline-standard formatting variants, citation styles, or stylistic preferences as scientific defects.",
+    "Do NOT flag sample-size differences across sections as factual errors when sample filtering/attrition is explicitly documented; mark [NEEDS_REVIEW] if exact counts need confirmation.",
+    "Do NOT flag explicit author scope restrictions stated in Introduction/Limitations as missing scope defects.",
+    "Do NOT conflate incomplete_reporting with method_flaw."
+  ],
+  "decision_calibration_bands": {
+    "accept_or_minor_edits": "0 critical, 0 major, 0-2 minor defects; core claims well-supported and internally consistent.",
+    "minor_revision": "0 critical, 0 major, >=3 minor defects; substantive soundness intact but reporting/norm cleanup needed.",
+    "major_revision": "0 critical, 1-2 major defects (or localized substantive issues remediable via revision and verification).",
+    "reject_or_major_rework": ">=1 critical defect OR >=3 major defects undermining core factual, methodological, or logical validity.",
+    "blocked_or_partial": "Primary manuscript unreadable/corrupted or essential figures/tables unparseable; deliver honest partial audit with explicit uncertainty."
+  },
+  "honesty_tags": [
+    "[NOT_REPORTED]",
+    "[MISSING_IN_SOURCE]",
+    "[UNREADABLE]",
+    "[NEEDS_REVIEW]",
+    "[CITATION_SOURCE_UNAVAILABLE]"
+  ]
+}
