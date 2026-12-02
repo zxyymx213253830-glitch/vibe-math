@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0.0",
+  "description": "5-level epistemic claim-strength calibration ladder and forbidden escalation rules for scientific knowledge transfer writing (说得准).",
+  "levels": [
+    {
+      "level_id": "L1_exploratory_hypothesis",
+      "rank": 1,
+      "label_zh": "探索性/初步/模拟/假设阶段",
+      "label_en": "Exploratory, Pilot, Simulation, or Hypothesis-Generating",
+      "source_cues_en": [
+        "preliminary", "pilot study", "proof-of-concept", "proof of concept", "exploratory",
+        "hypothesis", "simulation", "in silico", "molecular dynamics", "dft calculation",
+        "finite element", "numerical simulation", "preprint", "small sample", "case report",
+        "first attempt", "initial test"
+      ],
+      "source_cues_zh": [
+        "初步", "探索性", "概念验证", "原理验证", "预实验", "模拟", "数值模拟", "仿真",
+        "理论预测", "第一性原理", "预印本", "小样本", "个案报告", "试探性", "尚处于实验室早期"
+      ],
+      "allowed_hedging_en": [
+        "preliminary results suggest", "provides initial proof-of-concept that",
+        "simulations indicate", "offers a potential pathway for", "warrants further validation"
+      ],
+      "allowed_hedging_zh": [
+        "初步结果表明", "在概念验证阶段显示", "数值模拟提示", "提供了一种潜在路径", "仍有待进一步实验验证"
+      ],
+      "max_claim_boundary": "Must explicitly state preliminary/simulated/pilot status and remaining validation gap."
+    },
+    {
+      "level_id": "L2_correlational_observational",
+      "rank": 2,
+      "label_zh": "相关性/观察性/回顾性研究",
+      "label_en": "Observational, Correlational, or Retrospective Association",
+      "source_cues_en": [
+        "associated with", "correlated with", "correlation", "observational", "retrospective",
+        "cross-sectional", "cohort study", "case-control", "regression analysis",
+        "non-causal", "cannot establish causality", "link between", "r =", "r2 ="
+      ],
+      "source_cues_zh": [
+        "相关", "相关性", "关联", "呈正相关", "呈负相关", "观察性研究", "回顾性",
+        "横断面", "队列研究", "病例对照", "回归分析", "不能推断因果", "尚不足以证明因果"
+      ],
+      "allowed_hedging_en": [
+        "is associated with", "correlates with", "co-occurs with",
+        "observational data link", "does not yet establish causation"
+      ],
+      "allowed_hedging_zh": [
+        "与……显著相关", "存在关联", "观察到伴随变化", "回顾性数据提示", "尚未证实因果关系"
+      ],
+      "max_claim_boundary": "Strictly forbid causal verbs (causes, drives, leads to, directly induces, 导致, 引起, 证实因果)."
+    },
+    {
+      "level_id": "L3_preclinical_lab_validated",
+      "rank": 3,
+      "label_zh": "体外/动物模型/实验室受控验证",
+      "label_en": "In Vitro, Animal Model, or Bench-Scale Lab Validation",
+      "source_cues_en": [
+        "in vitro", "in vivo", "cell line", "mouse", "mice", "murine", "rat", "rats",
+        "zebrafish", "animal model", "bench-scale", "lab-scale", "coin cell",
+        "single-center", "controlled laboratory", "prototype", "small-area"
+      ],
+      "source_cues_zh": [
+        "体外", "细胞系", "细胞实验", "小鼠", "大鼠", "动物模型", "动物实验",
+        "实验室规模", "扣式电池", "小面积器件", "单中心", "原理样机", "台架测试", "实验室条件下"
+      ],
+      "allowed_hedging_en": [
+        "demonstrates in vitro that", "in a mouse model, the approach reduced",
+        "at laboratory scale under controlled conditions", "has not yet been validated in human clinical trials or industrial scale-up"
+      ],
+      "allowed_hedging_zh": [
+        "在细胞/体外实验中表现出", "在小鼠模型中显著降低了", "在实验室受控条件下实现了", "尚未完成人体临床验证或工业化量产验证"
+      ],
+      "max_claim_boundary": "Must retain organism/cell/bench-scale qualifier; never promote to human cure, clinical standard, or mass-production readiness."
+    },
+    {
+      "level_id": "L4_controlled_mechanistic_or_rct",
+      "rank": 4,
+      "label_zh": "受控机制验证/随机对照试验/工程中试",
+      "label_en": "Controlled Mechanistic Experiment, RCT, or Pilot-Scale Engineering Validation",
+      "source_cues_en": [
+        "randomized controlled trial", "rct", "double-blind", "placebo-controlled",
+        "knockout", "rescue experiment", "causal mechanism", "field trial",
+        "pilot plant", "interventional study", "multi-site"
+      ],
+      "source_cues_zh": [
+        "随机对照试验", "双盲", "安慰剂对照", "敲除", "回补实验", "机制验证",
+        "田间试验", "中试", "干预性研究", "多中心临床"
+      ],
+      "allowed_hedging_en": [
+        "controlled experiments demonstrate", "the randomized trial showed",
+        "within the tested cohort/operating window, this mechanism drives"
+      ],
+      "allowed_hedging_zh": [
+        "受控实验表明", "随机对照试验显示", "在受试人群/工况窗口内证实了该机制的作用"
+      ],
+      "max_claim_boundary": "Causal statements are permitted ONLY within the tested intervention, cohort, and operating window; preserve eligibility/exclusion and side-effect boundaries."
+    },
+    {
+      "level_id": "L5_multi_center_consensus",
+      "rank": 5,
+      "label_zh": "多中心大样本系统综述/指南共识",
+      "label_en": "Multi-Center Large-Scale Meta-Analysis or Field Consensus",
+      "source_cues_en": [
+        "meta-analysis", "systematic review", "clinical guideline", "international standard",
+        "phase iii", "phase 3", "multi-country", "replicated across"
+      ],
+      "source_cues_zh": [
+        "荟萃分析", "系统综述", "临床指南", "国际标准", "III期临床", "三期临床", "多国多中心复现"
+      ],
+      "allowed_hedging_en": [
+        "systematic evidence across multiple centers establishes", "consistent with current clinical guidelines"
+      ],
+      "allowed_hedging_zh": [
+        "多中心系统证据表明", "与现行指南共识一致"
+      ],
+      "max_claim_boundary": "Still preserve population scope, heterogeneity, confidence intervals, and named guideline version."
+    }
+  ],
+  "forbidden_escalations": {
+    "correlation_to_causation": {
+      "description": "Source is observational/correlational (L2) without causal intervention, yet target asserts direct causation.",
+      "target_forbidden_en": [
+        "\\bcauses\\b", "\\bcaused\\b", "\\bdirectly causes\\b", "\\bproves? causality\\b",
+        "\\bleads directly to\\b", "\\btriggers\\b", "\\bresults directly in\\b",
+        "\\bis the root cause of\\b", "\\bdefinitively causes\\b"
+      ],
+      "target_forbidden_zh": [
+        "直接导致", "引起", "引发了", "造成", "证实了因果", "证明了因果", "决定了", "是……的根本原因", "必然导致"
+      ]
+    },
+    "preliminary_to_definitive": {
+      "description": "Source is exploratory/preliminary/simulated/small-sample (L1-L3), yet target uses definitive, universal, or breakthrough-hype phrasing.",
+      "target_forbidden_en": [
+        "\\bdefinitively proves?\\b", "\\bconclusively proves?\\b", "\\bcompletely solves?\\b",
+        "\\buniversally\\b", "\\bguaranteed\\b", "\\b100% effective\\b", "\\bwithout exception\\b",
+        "\\bdomain consensus\\b", "\\bestablished fact\\b", "\\bproves beyond doubt\\b"
+      ],
+      "target_forbidden_zh": [
+        "彻底解决", "完全攻克", "最终定论", "确凿证明", "毫无疑问", "学界公认",
+        "普遍适用", "全面替代", "完美解决", "百分之百有效", "必然实现"
+      ]
+    },
+    "preclinical_to_clinical_or_industrial": {
+      "description": "Source is in vitro / animal / lab-scale (L1-L3), yet target claims human clinical cure or immediate industrial mass production.",
+      "target_forbidden_en": [
+        "\\bcures? patients\\b", "\\bcures? cancer\\b", "\\bready for clinical use\\b",
+        "\\bclinically proven\\b", "\\bready for mass production\\b", "\\bimmediate commercialization\\b"
+      ],
+      "target_forbidden_zh": [
+        "治愈患者", "根治疾病", "可立即用于临床", "临床证实有效", "即可大规模量产", "直接实现产业化", "彻底治愈"
+      ]
+    }
+  },
+  "mandatory_qualifier_categories": [
+    {
+      "category": "model_system",
+      "source_patterns_en": ["\\bin vitro\\b", "\\bin vivo\\b", "\\bmouse\\b", "\\bmice\\b", "\\bmurine\\b", "\\brat\\b", "\\brats\\b", "\\bcell line\\b", "\\banimal model\\b", "\\bzebrafish\\b", "\\bsimulation\\b", "\\bin silico\\b"],
+      "source_patterns_zh": ["体外", "细胞实验", "细胞系", "小鼠", "大鼠", "动物模型", "动物实验", "斑马鱼", "数值模拟", "仿真"],
+      "required_target_any_en": ["in vitro", "cell", "mouse", "mice", "murine", "rat", "animal", "zebrafish", "simulat", "in silico", "preclinical", "lab"],
+      "required_target_any_zh": ["体外", "细胞", "小鼠", "大鼠", "动物", "斑马鱼", "模拟", "仿真", "临床前", "实验室"]
+    },
+    {
+      "category": "study_stage",
+      "source_patterns_en": ["\\bpreliminary\\b", "\\bpilot\\b", "\\bpreprint\\b", "\\bproof-of-concept\\b", "\\bproof of concept\\b", "\\bexploratory\\b", "\\bsingle-center\\b", "\\bretrospective\\b"],
+      "source_patterns_zh": ["初步", "预实验", "预印本", "概念验证", "原理验证", "探索性", "单中心", "回顾性", "早期阶段"],
+      "required_target_any_en": ["preliminary", "pilot", "preprint", "proof-of-concept", "proof of concept", "early-stage", "exploratory", "single-center", "retrospective", "initial", "further validation"],
+      "required_target_any_zh": ["初步", "预实验", "预印本", "概念验证", "原理验证", "探索", "单中心", "回顾性", "早期", "有待进一步", "仍需验证"]
+    },
+    {
+      "category": "observational_limit",
+      "source_patterns_en": ["\\bobservation(?:al)?\\b", "\\bcorrelat(?:ion|ed|es)\\b", "\\bassociated with\\b", "\\bcannot establish causality\\b", "\\bnon-causal\\b"],
+      "source_patterns_zh": ["观察性", "相关性", "正相关", "负相关", "显著相关", "关联", "不能推断因果", "非因果"],
+      "required_target_any_en": ["associat", "correlat", "observational", "link", "does not prove causation", "cannot establish causality", "non-causal"],
+      "required_target_any_zh": ["相关", "关联", "观察性", "不能直接推断因果", "尚未证实因果", "非因果"]
+    },
+    {
+      "category": "scale_or_operating_window",
+      "source_patterns_en": ["\\bcoin cell\\b", "\\blab-scale\\b", "\\bbench-scale\\b", "\\bsmall-area\\b", "\\bcontrolled laboratory\\b", "\\bprototype\\b"],
+      "source_patterns_zh": ["扣式电池", "实验室规模", "小试", "小面积", "受控实验室", "原理样机", "台架"],
+      "required_target_any_en": ["coin cell", "lab-scale", "laboratory", "bench-scale", "small-area", "prototype", "not yet scaled", "scale-up"],
+      "required_target_any_zh": ["扣式", "实验室", "小试", "小面积", "样机", "台架", "尚未量产", "放大验证"]
+    }
+  ]
+}

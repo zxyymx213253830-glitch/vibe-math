@@ -1,0 +1,399 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Reusable audience profiles, terminology policies, structural blueprints, and retention priorities for scientific knowledge transfer and translational writing (科研成果转化写作).",
+  "default_genre": "popular_science",
+  "universal_acronym_allowlist": [
+    "AI", "DNA", "RNA", "mRNA", "CT", "MRI", "PET", "WHO", "FDA", "NMPA",
+    "GDP", "COVID-19", "SARS-CoV-2", "HIV", "UV", "IR", "LED", "5G", "4G",
+    "3D", "2D", "1D", "USB", "CPU", "GPU", "pH", "CO2", "H2O", "O2", "N2",
+    "NOx", "PM2.5", "PM10", "IEEE", "ISO", "TRL", "NSFC", "NIH", "NSF",
+    "US", "UK", "EU", "UN", "CN", "RMB", "USD"
+  ],
+  "genres": {
+    "popular_science": {
+      "label_zh": "面向公众的科普文章",
+      "label_en": "Popular Science Article",
+      "aliases": [
+        "popular_science", "popsci", "science_communication", "public_article",
+        "科普", "科普文章", "公众科普", "大众科普", "科学传播", "公众号科普"
+      ],
+      "audience_profile": {
+        "knowledge_baseline": "educated_general_public",
+        "reading_goal": "Understand what was discovered, why it matters to everyday life or society, how it works conceptually, and what remains unproven without requiring specialist background.",
+        "abbreviation_policy": "expand_all_first_use",
+        "jargon_density": "low",
+        "analogy_policy": "recommended_bounded",
+        "analogy_boundary_rule": "Every analogy must explicitly note where the real scientific mechanism differs or stops, avoiding over-simplification that alters causal logic.",
+        "formula_policy": "conceptual_translation",
+        "citation_style": "inline_accessible_plus_source_note",
+        "tone": "engaging_accessible_yet_rigorous"
+      },
+      "length_defaults": {
+        "zh_chars": {"min": 600, "target": 1200, "max": 2500},
+        "en_words": {"min": 350, "target": 750, "max": 1600}
+      },
+      "required_sections": [
+        {
+          "id": "hook_and_takeaway",
+          "title_zh": "引子与核心发现",
+          "title_en": "Hook & Core Finding",
+          "goal": "Open with a relatable real-world problem and state the exact core finding with calibrated strength."
+        },
+        {
+          "id": "why_it_matters",
+          "title_zh": "为什么重要（背景与痛点）",
+          "title_en": "Why It Matters",
+          "goal": "Explain the prior bottleneck and benchmark baseline so the reader grasps the significance."
+        },
+        {
+          "id": "how_it_works",
+          "title_zh": "它是如何做到的（核心方法与通俗类比）",
+          "title_en": "How It Works",
+          "goal": "Translate method essentials into plain language using bounded analogies and expanded terms."
+        },
+        {
+          "id": "key_evidence",
+          "title_zh": "关键数据与证据支撑",
+          "title_en": "Key Data & Evidence",
+          "goal": "Preserve core numbers, units, comparison baselines, sample sizes, and figure/table pointers accurately."
+        },
+        {
+          "id": "boundaries_and_outlook",
+          "title_zh": "研究边界与下一步",
+          "title_en": "Limitations & What Comes Next",
+          "goal": "Keep qualifiers, experimental scope, uncertainties, and non-clinical/preliminary boundaries explicit."
+        }
+      ],
+      "retention_weights": {
+        "core_conclusion": "P0_MUST_KEEP",
+        "headline_metrics_units_baselines": "P0_MUST_KEEP",
+        "sample_size_and_scope": "P0_MUST_KEEP",
+        "limitations_and_qualifiers": "P0_MUST_KEEP",
+        "figure_table_refs": "P0_MUST_KEEP",
+        "method_core_idea": "P0_MUST_KEEP",
+        "step_by_step_protocol_parameters": "P1_COMPRESSIBLE",
+        "intermediate_derivations": "P1_COMPRESSIBLE",
+        "secondary_ablation_rows": "P2_DROPPABLE",
+        "funding_author_boilerplate": "P2_DROPPABLE"
+      },
+      "allow_raw_latex_formulas": false
+    },
+    "grant_application": {
+      "label_zh": "项目申报与立项材料",
+      "label_en": "Grant & Project Application Brief",
+      "aliases": [
+        "grant_application", "grant", "proposal", "project_application", "funding_brief",
+        "项目申报", "申报材料", "申报书", "立项建议书", "基金申报", "课题申报", "技术转化申报"
+      ],
+      "audience_profile": {
+        "knowledge_baseline": "cross_disciplinary_review_panel",
+        "reading_goal": "Evaluate scientific merit, technical innovation, feasibility backed by prior data, quantifiable milestones/KPIs, and risk control.",
+        "abbreviation_policy": "expand_all_first_use",
+        "jargon_density": "medium_controlled",
+        "analogy_policy": "minimal_functional_only",
+        "analogy_boundary_rule": "Prefer precise engineering/scientific framing over colloquial metaphors.",
+        "formula_policy": "preserve_key_with_variable_gloss",
+        "citation_style": "formal_inline_with_source_locator",
+        "tone": "formal_persuasive_evidence_anchored"
+      },
+      "length_defaults": {
+        "zh_chars": {"min": 800, "target": 1800, "max": 4000},
+        "en_words": {"min": 450, "target": 1000, "max": 2500}
+      },
+      "required_sections": [
+        {
+          "id": "background_and_pain_point",
+          "title_zh": "立项背景与关键痛点",
+          "title_en": "Background & Technical Bottleneck",
+          "goal": "Anchor problem urgency and current SOTA/baseline limits strictly in source data."
+        },
+        {
+          "id": "innovation_and_breakthrough",
+          "title_zh": "核心创新点与技术突破",
+          "title_en": "Core Innovations & Breakthroughs",
+          "goal": "Distill distinct verifiable innovations without inflating preliminary results into finished products."
+        },
+        {
+          "id": "technical_route_and_foundation",
+          "title_zh": "技术路线与前期工作基础",
+          "title_en": "Technical Route & Validated Foundation",
+          "goal": "Summarize method architecture, experimental setup, sample/scale info, and key validated outcomes."
+        },
+        {
+          "id": "metrics_and_benchmarks",
+          "title_zh": "核心性能指标与对比基准",
+          "title_en": "Quantitative Performance & Benchmarks",
+          "goal": "Present exact metrics, units, statistical significance, comparison baselines, and figure/table IDs."
+        },
+        {
+          "id": "risks_boundaries_and_plan",
+          "title_zh": "风险边界、局限性与推进计划",
+          "title_en": "Boundaries, Risks & Next-Phase Plan",
+          "goal": "Disclose current readiness level, limitations, unresolved gaps, and author-confirmation items honestly."
+        }
+      ],
+      "retention_weights": {
+        "core_conclusion": "P0_MUST_KEEP",
+        "headline_metrics_units_baselines": "P0_MUST_KEEP",
+        "sample_size_and_scope": "P0_MUST_KEEP",
+        "limitations_and_qualifiers": "P0_MUST_KEEP",
+        "figure_table_refs": "P0_MUST_KEEP",
+        "method_core_idea": "P0_MUST_KEEP",
+        "step_by_step_protocol_parameters": "P1_COMPRESSIBLE",
+        "intermediate_derivations": "P1_COMPRESSIBLE",
+        "secondary_ablation_rows": "P1_COMPRESSIBLE",
+        "funding_author_boilerplate": "P2_DROPPABLE"
+      },
+      "allow_raw_latex_formulas": true
+    },
+    "policy_or_clinical_brief": {
+      "label_zh": "政策/临床/管理决策简报",
+      "label_en": "Policy, Clinical, or Executive Brief",
+      "aliases": [
+        "policy_or_clinical_brief", "policy_brief", "clinical_brief", "executive_brief", "decision_brief",
+        "政策简报", "决策简报", "临床简报", "咨政报告", "管理简报", "决策参考"
+      ],
+      "audience_profile": {
+        "knowledge_baseline": "domain_adjacent_decision_maker",
+        "reading_goal": "Extract actionable evidence, population/system applicability, magnitude of effect, cost/risk trade-offs, and certainty grade rapidly.",
+        "abbreviation_policy": "expand_all_first_use",
+        "jargon_density": "low_to_medium",
+        "analogy_policy": "avoid_unless_clarifying_metric",
+        "analogy_boundary_rule": "Use concrete numerical comparisons rather than decorative metaphors.",
+        "formula_policy": "conceptual_translation",
+        "citation_style": "formal_inline_with_evidence_grade",
+        "tone": "objective_concise_decision_oriented"
+      },
+      "length_defaults": {
+        "zh_chars": {"min": 500, "target": 1200, "max": 2500},
+        "en_words": {"min": 300, "target": 700, "max": 1500}
+      },
+      "required_sections": [
+        {
+          "id": "executive_summary",
+          "title_zh": "核心要点与证据等级",
+          "title_en": "Executive Summary & Evidence Grade",
+          "goal": "State headline takeaway, effect magnitude, and explicit evidence strength up front."
+        },
+        {
+          "id": "evidence_and_metrics",
+          "title_zh": "关键事实、指标与对照基准",
+          "title_en": "Key Findings, Metrics & Baselines",
+          "goal": "Retain exact numbers, confidence intervals, sample composition, and table/figure sources."
+        },
+        {
+          "id": "applicability_and_limits",
+          "title_zh": "适用范围与论据边界",
+          "title_en": "Applicability Scope & Evidence Boundaries",
+          "goal": "Spell out target population, setting constraints, non-causal limits, and external validity gaps."
+        },
+        {
+          "id": "implications_and_actions",
+          "title_zh": "转化启示与审慎建议",
+          "title_en": "Implications & Calibrated Recommendations",
+          "goal": "Frame recommendations strictly within source evidence; tag policy extrapolations as author/human confirmation items."
+        }
+      ],
+      "retention_weights": {
+        "core_conclusion": "P0_MUST_KEEP",
+        "headline_metrics_units_baselines": "P0_MUST_KEEP",
+        "sample_size_and_scope": "P0_MUST_KEEP",
+        "limitations_and_qualifiers": "P0_MUST_KEEP",
+        "figure_table_refs": "P0_MUST_KEEP",
+        "method_core_idea": "P1_COMPRESSIBLE",
+        "step_by_step_protocol_parameters": "P2_DROPPABLE",
+        "intermediate_derivations": "P2_DROPPABLE",
+        "secondary_ablation_rows": "P2_DROPPABLE",
+        "funding_author_boilerplate": "P2_DROPPABLE"
+      },
+      "allow_raw_latex_formulas": false
+    },
+    "tech_transfer_pitch": {
+      "label_zh": "产业对接与成果转化推介材料",
+      "label_en": "Tech-Transfer & Industry Partner Brief",
+      "aliases": [
+        "tech_transfer_pitch", "tech_transfer", "industry_brief", "investor_brief", "commercialization",
+        "产业对接", "成果转化推介", "路演材料", "投资人简报", "企业合作材料", "技术推介"
+      ],
+      "audience_profile": {
+        "knowledge_baseline": "industry_rd_or_technical_investor",
+        "reading_goal": "Assess problem-solution fit, quantitative performance advantage over incumbent baselines, technical maturity (TRL), IP/confidentiality boundaries, and scale-up bottlenecks.",
+        "abbreviation_policy": "expand_all_first_use",
+        "jargon_density": "medium_controlled",
+        "analogy_policy": "functional_engineering_only",
+        "analogy_boundary_rule": "Never extrapolate lab-scale stability, yield, or cost into industrial mass-production promises unless explicitly verified in source.",
+        "formula_policy": "conceptual_translation",
+        "citation_style": "inline_source_and_figure_pointer",
+        "tone": "crisp_commercial_yet_scientifically_honest"
+      },
+      "length_defaults": {
+        "zh_chars": {"min": 600, "target": 1500, "max": 3000},
+        "en_words": {"min": 350, "target": 850, "max": 1800}
+      },
+      "required_sections": [
+        {
+          "id": "value_proposition",
+          "title_zh": "成果概览与应用场景",
+          "title_en": "Technology Overview & Target Application",
+          "goal": "State clearly what the technology achieves and which concrete bottleneck it addresses."
+        },
+        {
+          "id": "technical_advantage",
+          "title_zh": "核心技术原理与指标优势",
+          "title_en": "Core Mechanism & Quantified Advantage",
+          "goal": "Compare exact source performance metrics against named baselines without omitting test conditions."
+        },
+        {
+          "id": "validation_and_trl",
+          "title_zh": "验证证据与技术成熟度边界",
+          "title_en": "Validation Evidence & Maturity Boundaries",
+          "goal": "Clarify lab/pilot/field test conditions, sample scale, and what scale-up steps remain unvalidated."
+        },
+        {
+          "id": "ip_and_collaboration",
+          "title_zh": "知识产权、保密边界与转化待确认项",
+          "title_en": "IP, Confidentiality Boundaries & Author Confirmation",
+          "goal": "Flag confidential/unpublished parameters, missing cost/yield data, and items requiring inventor confirmation."
+        }
+      ],
+      "retention_weights": {
+        "core_conclusion": "P0_MUST_KEEP",
+        "headline_metrics_units_baselines": "P0_MUST_KEEP",
+        "sample_size_and_scope": "P0_MUST_KEEP",
+        "limitations_and_qualifiers": "P0_MUST_KEEP",
+        "figure_table_refs": "P0_MUST_KEEP",
+        "method_core_idea": "P0_MUST_KEEP",
+        "step_by_step_protocol_parameters": "P1_COMPRESSIBLE",
+        "intermediate_derivations": "P2_DROPPABLE",
+        "secondary_ablation_rows": "P1_COMPRESSIBLE",
+        "funding_author_boilerplate": "P2_DROPPABLE"
+      },
+      "allow_raw_latex_formulas": false
+    },
+    "media_press_release": {
+      "label_zh": "科研新闻通稿与媒体宣传稿",
+      "label_en": "Science News & Press Release",
+      "aliases": [
+        "media_press_release", "press_release", "news", "science_news",
+        "新闻稿", "新闻通稿", "科研新闻", "宣传稿", "媒体通稿"
+      ],
+      "audience_profile": {
+        "knowledge_baseline": "general_public_and_journalists",
+        "reading_goal": "Grasp the newsworthy discovery immediately via inverted pyramid while preserving strict factual fidelity so journalists do not sensationalize the claim.",
+        "abbreviation_policy": "expand_all_first_use",
+        "jargon_density": "low",
+        "analogy_policy": "recommended_bounded",
+        "analogy_boundary_rule": "Headline and lead must match the exact evidence ceiling; avoid clickbait causal or cure exaggerations.",
+        "formula_policy": "conceptual_translation",
+        "citation_style": "journal_and_institution_attribution",
+        "tone": "clear_inverted_pyramid_accurate"
+      },
+      "length_defaults": {
+        "zh_chars": {"min": 400, "target": 900, "max": 1800},
+        "en_words": {"min": 250, "target": 550, "max": 1100}
+      },
+      "required_sections": [
+        {
+          "id": "headline_and_lead",
+          "title_zh": "标题与导语（核心突破）",
+          "title_en": "Headline & Inverted-Pyramid Lead",
+          "goal": "Who, what, key metric, and scope qualifier in the opening paragraph."
+        },
+        {
+          "id": "context_and_method",
+          "title_zh": "研究背景与核心方法",
+          "title_en": "Background & Method Essentials",
+          "goal": "Explain the prior gap and core mechanism in accessible language."
+        },
+        {
+          "id": "key_results",
+          "title_zh": "主要发现与数据证据",
+          "title_en": "Key Results & Verified Data",
+          "goal": "State verified numbers, baselines, and sample scope accurately."
+        },
+        {
+          "id": "caveats_and_source",
+          "title_zh": "局限性说明与成果来源",
+          "title_en": "Caveats & Source Attribution",
+          "goal": "Prevent misinterpretation by stating current stage, limitations, and exact publication/source attribution."
+        }
+      ],
+      "retention_weights": {
+        "core_conclusion": "P0_MUST_KEEP",
+        "headline_metrics_units_baselines": "P0_MUST_KEEP",
+        "sample_size_and_scope": "P0_MUST_KEEP",
+        "limitations_and_qualifiers": "P0_MUST_KEEP",
+        "figure_table_refs": "P1_COMPRESSIBLE",
+        "method_core_idea": "P0_MUST_KEEP",
+        "step_by_step_protocol_parameters": "P2_DROPPABLE",
+        "intermediate_derivations": "P2_DROPPABLE",
+        "secondary_ablation_rows": "P2_DROPPABLE",
+        "funding_author_boilerplate": "P2_DROPPABLE"
+      },
+      "allow_raw_latex_formulas": false
+    },
+    "structured_academic_adaptation": {
+      "label_zh": "结构化摘要/双语转化/跨学科导读",
+      "label_en": "Structured Academic Digest or Bilingual Adaptation",
+      "aliases": [
+        "structured_academic_adaptation", "structured_abstract", "bilingual_adaptation",
+        "cross_disciplinary_digest", "technical_summary",
+        "结构化摘要", "双语改写", "跨学科导读", "学术导读", "图文摘要文案", "技术摘要"
+      ],
+      "audience_profile": {
+        "knowledge_baseline": "adjacent_field_researchers",
+        "reading_goal": "Quickly verify problem, methodology, quantitative findings, statistical validity, and scope boundaries across disciplinary or language boundaries.",
+        "abbreviation_policy": "expand_all_first_use",
+        "jargon_density": "medium",
+        "analogy_policy": "optional_minimal",
+        "analogy_boundary_rule": "Preserve canonical technical terminology with bilingual glosses when converting between ZH and EN.",
+        "formula_policy": "preserve_key_with_variable_gloss",
+        "citation_style": "formal_inline_with_figure_table_refs",
+        "tone": "precise_structured_scholarly"
+      },
+      "length_defaults": {
+        "zh_chars": {"min": 300, "target": 900, "max": 2500},
+        "en_words": {"min": 200, "target": 550, "max": 1600}
+      },
+      "required_sections": [
+        {
+          "id": "objective_and_background",
+          "title_zh": "研究目标与背景",
+          "title_en": "Background & Objective",
+          "goal": "Frame research question and baseline gap concisely."
+        },
+        {
+          "id": "methods_and_scope",
+          "title_zh": "方法要点与样本/实验条件",
+          "title_en": "Methods & Experimental Scope",
+          "goal": "Keep core design, sample size, instruments/models, and control setup."
+        },
+        {
+          "id": "key_results",
+          "title_zh": "核心结果与指标",
+          "title_en": "Key Results & Metrics",
+          "goal": "Preserve exact metrics, units, statistical parameters, and figure/table IDs."
+        },
+        {
+          "id": "conclusions_and_limitations",
+          "title_zh": "结论与论据边界",
+          "title_en": "Conclusions & Limitations",
+          "goal": "State calibrated conclusion strictly bound to experimental conditions and caveats."
+        }
+      ],
+      "retention_weights": {
+        "core_conclusion": "P0_MUST_KEEP",
+        "headline_metrics_units_baselines": "P0_MUST_KEEP",
+        "sample_size_and_scope": "P0_MUST_KEEP",
+        "limitations_and_qualifiers": "P0_MUST_KEEP",
+        "figure_table_refs": "P0_MUST_KEEP",
+        "method_core_idea": "P0_MUST_KEEP",
+        "step_by_step_protocol_parameters": "P1_COMPRESSIBLE",
+        "intermediate_derivations": "P1_COMPRESSIBLE",
+        "secondary_ablation_rows": "P1_COMPRESSIBLE",
+        "funding_author_boilerplate": "P2_DROPPABLE"
+      },
+      "allow_raw_latex_formulas": true
+    }
+  }
+}
