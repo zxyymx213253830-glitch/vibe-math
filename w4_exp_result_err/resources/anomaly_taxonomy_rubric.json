@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "exp-result-err-diagnosis",
+  "purpose": "Reusable taxonomy, decision thresholds, differential root-cause diagnosis matrix, sensitivity reporting rules, and epistemic honesty markers for scientific experimental result interpretation and anomaly analysis.",
+  "statistical_and_physical_thresholds": {
+    "tukey_iqr": {
+      "mild_multiplier": 1.5,
+      "extreme_multiplier": 3.0,
+      "min_n": 4,
+      "fallback_when_insufficient_n": "Tag [INSUFFICIENT_REPLICATES]; do not assert absence of outliers based on IQR."
+    },
+    "modified_z_mad": {
+      "scale_constant": 0.6745,
+      "default_threshold": 3.5,
+      "min_n": 3,
+      "zero_mad_policy": "When MAD == 0 and n >= 4 with >= 75% identical values, flag any observation != median as ZERO_DISPERSION_DEVIATION with exact delta rather than dividing by zero."
+    },
+    "grubbs_esd": {
+      "alpha": 0.05,
+      "two_sided": true,
+      "min_n": 3,
+      "formula": "G = max(|x_i - mean|) / sd; compare against exact Student-t critical value G_crit(n, alpha)"
+    },
+    "run_order_or_time_drift": {
+      "min_n": 5,
+      "spearman_abs_threshold": 0.65,
+      "pearson_abs_threshold": 0.65,
+      "p_value_threshold": 0.05
+    },
+    "batch_or_operator_shift": {
+      "min_groups": 2,
+      "min_total_n": 6,
+      "eta_squared_threshold": 0.25,
+      "p_value_threshold": 0.05
+    },
+    "data_entry_and_unit_errors": {
+      "power_of_ten_factors": [0.001, 0.01, 0.1, 10.0, 100.0, 1000.0],
+      "ratio_relative_tolerance": 0.15,
+      "sign_flip_peer_majority": 0.75,
+      "non_negative_keywords": [
+        "conc", "concentration", "mass", "weight", "absorbance", "od", "time", "duration",
+        "force", "load", "stress", "area", "count", "rmse", "mae", "loss", "latency",
+        "runtime", "yield", "recovery", "dissolution", "purity", "peak", "intensity",
+        "thickness", "width", "length", "modulus", "energy", "voltage_rms", "current_rms"
+      ],
+      "percentage_bounded_keywords": [
+        "percent", "pct", "%", "efficiency", "accuracy", "precision", "recall", "f1",
+        "auc", "purity", "dissolution_pct", "recovery_pct", "yield_pct", "survival_pct"
+      ]
+    },
+    "sensor_saturation_and_curve_integrity": {
+      "min_repeated_rail_points": 3,
+      "trace_truncation_ratio": 0.5,
+      "flatline_std_epsilon": 1e-12
+    },
+    "control_qc": {
+      "blank_to_signal_warn_ratio": 0.10,
+      "positive_control_cv_warn_pct": 15.0,
+      "positive_control_drop_warn_ratio": 0.70
+    }
+  },
+  "dual_track_sensitivity_policy": {
+    "anti_silent_deletion": true,
+    "mandatory_tracks": [
+      "all_data",
+      "excluding_flagged_outliers"
+    ],
+    "required_metrics": [
+      "n", "mean", "sd", "median", "iqr", "mad", "cv_pct", "min", "max"
+    ],
+    "stability_classes": {
+      "ROBUST": "Group ranking, direction of treatment-vs-control effect, and threshold pass/fail remain unchanged, and mean shifts by < 10%.",
+      "QUANTITATIVELY_SENSITIVE": "Qualitative direction/ranking holds, but group mean or SD changes by >= 10% when flagged anomalies are excluded.",
+      "QUALITATIVELY_FLIPPED": "Treatment-vs-control sign, top estimator/group ranking, or pass/fail acceptance status reverses upon excluding flagged anomalies."
+    },
+    "exclusion_rule": "Never exclude suspect observations from primary results unless an explicit, logged physical, instrumental, or transcription cause exists in /input/; even when logged, report both tracks transparently."
+  },
+  "differential_root_cause_taxonomy": [
+    {
+      "category": "instrument_drift_or_calibration",
+      "label": "Instrument Drift, Calibration Shift, or Sensor Saturation",
+      "typical_signatures": [
+        "Monotonic upward or downward trend across run order, injection sequence, or elapsed timestamp",
+        "QC standards or baseline readings drifting alongside unknown samples",
+        "Repeated ceiling/floor clipping rails or flatlined trace segments",
+        "Calibration curve slope/intercept shift or R^2 degradation",
+        "Device log warnings mentioning calibration, zeroing, overheat, saturation, or sensor fault"
+      ],
+      "disfavoring_evidence": [
+        "Stable blank/QC standards across the entire run sequence",
+        "Anomaly isolated to a single sample while immediate neighbors in run order remain normal",
+        "No significant correlation (|rho| < 0.35) between residuals and run order"
+      ],
+      "correlation_vs_causation_risk": "If treatment groups or batches were run sequentially rather than randomized, true biological/batch differences are confounded with temporal instrument drift.",
+      "minimal_discriminating_checks": [
+        "Inspect instrument calibration/zeroing logs and raw baseline traces around the flagged timestamp.",
+        "Run interleaved QC/reference standards before, between, and after sample blocks in randomized order.",
+        "Verify ADC/load-cell/detector upper range limits against the observed ceiling values."
+      ]
+    },
+    {
+      "category": "batch_or_operator_effect",
+      "label": "Batch, Reagent Lot, Plate, Split, or Operator Effect",
+      "typical_signatures": [
+        "Statistically significant shift across batches, plates, reagent lots, operators, channels, or data splits",
+        "Multiple samples sharing the same batch/operator/channel deviate in the same direction",
+        "Variance inflation confined to one specific batch, channel, or cross-validation split"
+      ],
+      "disfavoring_evidence": [
+        "Anomalies occur evenly across all batches/operators with negligible between-batch eta^2",
+        "Anomaly affects only one isolated observation inside an otherwise normal batch"
+      ],
+      "correlation_vs_causation_risk": "Batch ID often co-varies with execution date, ambient lab conditions, or specimen preparation sequence; batch association alone does not prove reagent lot fault vs operator technique.",
+      "minimal_discriminating_checks": [
+        "Cross-tabulate anomalous samples against reagent lot numbers, operator IDs, plate/channel map, and prep timestamps.",
+        "Run a balanced split-lot bridging design: test identical reference aliquots across both suspect and reference batches/operators."
+      ]
+    },
+    {
+      "category": "sample_contamination_or_degradation",
+      "label": "Sample Contamination, Carryover, Degradation, or Specimen Defect",
+      "typical_signatures": [
+        "Elevated blank/negative control or unexpected signal following a high-concentration injection (carryover)",
+        "Isolated sample/well spike or depressed activity relative to same-group replicates",
+        "Time-since-preparation decay in stored specimens",
+        "Truncated, fractured, noisy, or physically premature failure curve in raw traces"
+      ],
+      "disfavoring_evidence": [
+        "Clean blank and negative controls throughout the sequence",
+        "Uniform shift across every sample in a batch rather than localized specimens",
+        "Exact 10x/100x magnitude factor pointing to transcription/unit error instead of chemical/physical decay"
+      ],
+      "correlation_vs_causation_risk": "A localized high/low reading could be biological heterogeneity or sample mislabeling rather than chemical contamination or degradation.",
+      "minimal_discriminating_checks": [
+        "Check sample run adjacency (was the suspect sample immediately preceded by a high-concentration or positive sample?).",
+        "Re-assay a retained backup aliquot (if available) alongside fresh solvent blanks.",
+        "Inspect physical specimen records/logs for storage duration, freeze-thaw cycles, or mechanical grip slip."
+      ]
+    },
+    {
+      "category": "control_failure",
+      "label": "Assay / Experimental Control Failure or Reference Mismatch",
+      "typical_signatures": [
+        "Negative/blank control significantly above noise floor or exceeding acceptance limit",
+        "Positive control failing to reach expected signal or exhibiting high CV%",
+        "Missing negative, positive, or baseline control making effect magnitude unverifiable",
+        "Non-monotonic calibration/dose-response curve contradicting known assay physics"
+      ],
+      "disfavoring_evidence": [
+        "Negative, blank, and positive controls all within documented acceptance criteria with tight replicate CV%"
+      ],
+      "correlation_vs_causation_risk": "Control failure invalidates quantitative interpretation of the entire run, even if test-group trends appear visually plausible.",
+      "minimal_discriminating_checks": [
+        "Audit control preparation records (stock concentration, dilution factor, expiration date) and plate/run placement.",
+        "Repeat control-only verification run (fresh blank, negative, positive, and calibration standards) before repeating full experimental matrix."
+      ]
+    },
+    {
+      "category": "data_entry_or_unit_error",
+      "label": "Data Entry, Decimal Shift, Unit Conversion, Sign, or Parsing Error",
+      "typical_signatures": [
+        "Observation differs from peer median by ~10x, 100x, 1000x, or 0.1x/0.01x/0.001x",
+        "Physically or mathematically impossible value (e.g., negative concentration/mass, efficiency/accuracy > 100%)",
+        "Sign inversion relative to same-condition peers",
+        "Duplicate timestamps/sample IDs, shifted spreadsheet columns, mixed units across sheets, or formula/parsing artifacts"
+      ],
+      "disfavoring_evidence": [
+        "Raw instrument export trace directly reproduces the anomalous scalar without spreadsheet transformation",
+        "Gradual continuous drift across many rows rather than discrete order-of-magnitude jump"
+      ],
+      "correlation_vs_causation_risk": "A value slightly above 100% (e.g., 102% recovery) can arise from calibration noise rather than a transcription mistake; never overwrite raw numbers without checking the primary instrument file.",
+      "minimal_discriminating_checks": [
+        "Compare the flagged table cell directly against the raw instrument export, lab notebook, or upstream parsing script.",
+        "Audit spreadsheet formulas, unit conversion constants, and decimal/delimiter parsing code at the exact flagged line."
+      ]
+    },
+    {
+      "category": "genuine_scientific_phenomenon_or_regime_shift",
+      "label": "Genuine Scientific Phenomenon, Nonlinearity, or Regime Shift",
+      "typical_signatures": [
+        "Reproducible across independent replicates, batches, splits, or orthogonal measurement channels",
+        "All negative, positive, and calibration controls pass acceptance checks",
+        "Smooth physical transition (inflection, threshold, saturation plateau, phase/yield onset) or consistent algorithmic inductive-bias difference across splits",
+        "No confounding run-order drift, unit error, or log fault"
+      ],
+      "disfavoring_evidence": [
+        "Phenomenon vanishes upon excluding a single un-replicated point or one defective batch",
+        "Confounded with control failure, sensor clipping, or order-of-magnitude unit error"
+      ],
+      "correlation_vs_causation_risk": "Even reproducible patterns in observational or small-n runs can stem from unmeasured systematic confounders until confirmed by randomized replication.",
+      "minimal_discriminating_checks": [
+        "Replicate the suspected regime boundary with denser sampling around the inflection point and randomized run order.",
+        "Test an orthogonal measurement method or alternative estimator/model family on independent splits."
+      ]
+    }
+  ],
+  "epistemic_honesty_markers": {
+    "[HYPOTHESIS_UNCONFIRMED]": "Plausible root cause inferred from data patterns but not directly confirmed by instrument logs, raw trace audit, or a diagnostic rerun.",
+    "[NOT_REPORTED]": "Metadata, unit, control group, acceptance threshold, or log absent from /input/.",
+    "[NEEDS_DIAGNOSTIC_RUN]": "Competing hypotheses remain indistinguishable from existing files and require a targeted follow-up check.",
+    "[AMBIGUOUS_UNIT_OR_METHOD]": "Source files contain unspecified or conflicting units, normalization bases, fitting rules, or thresholds; preserved verbatim without silent assumption.",
+    "[INSUFFICIENT_REPLICATES]": "Group sample size is too small (n < 3, or n < 4 for IQR) for reliable dispersion/outlier inference.",
+    "[CORRELATION_NOT_CAUSATION]": "Observational association or experimental confounding prevents isolated causal attribution."
+  },
+  "required_five_sections": [
+    "Result Trends",
+    "Anomalies and Control QC",
+    "Ranked Differential Root-Cause Hypotheses",
+    "Executable Verification Checklist",
+    "Follow-Up Experimental Design and Confirmation Items"
+  ],
+  "required_six_design_elements": [
+    "hypotheses_and_variables",
+    "controls",
+    "equipment_and_materials",
+    "time_and_cost_constraints",
+    "parameter_ranges",
+    "risks_and_exception_handling"
+  ]
+}
